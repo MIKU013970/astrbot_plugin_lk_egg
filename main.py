@@ -222,7 +222,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.5.5"
+VERSION = "2.5.6"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -464,7 +464,7 @@ def _hard_save_state(state: Dict[str, Any]) -> None:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克小肥鱼全功能 + 炫彩花种订阅",
-    "2.5.5",
+    "2.5.6",
 )
 class LkMarketNotify(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -7436,6 +7436,12 @@ class LkMarketNotify(Star):
         "用法：洛克 遗传 <精灵> <公|母> <体重kg>\n"
         "例：  洛克 遗传 呆呆铃 公 2.08\n"
         "　　  洛克 遗传 小夜 母 4.9\n\n"
+        "也可以直接发（不用指令）：\n"
+        "　　  治愈兔100%          单个数字=身高%，配偶自动补同种满阶\n"
+        "　　  治愈兔0.82          写真实身高（米），自动反推成 %\n"
+        "　　  治愈兔 100% 100%    身高% + 体重%\n"
+        "　　  治愈兔 100% 火红尾 0%   两只一起写\n"
+        "百分号写 ％ / ﹪ / ٪ 都认（自动当 %）。\n\n"
         "说明：奖牌是子代出生时按【身高档 + 体重%】判的，一次配对就能定，\n"
         "　　　这份规则里没有「繁育几代」的模型，所以算的是「这一对能不能出奖牌」。")
 
@@ -7461,7 +7467,8 @@ class LkMarketNotify(Star):
         if g is None or not g.ready:
             return
         try:
-            res = g.parse_pair(raw)
+            res = g.parse_pair(
+                raw, single_height=bool(self._cfg("genetics_single_height", True)))
         except Exception as e:                               # noqa: BLE001
             logger.warning(f"[遗传] 解析异常: {type(e).__name__}: {e}")
             return
@@ -7509,6 +7516,22 @@ class LkMarketNotify(Star):
             return f"（{' / '.join(_bits)}）" if _bits else ""
         lines.append(f"父 {a['name']}　{_fmt(a)}{_real(a)}")
         lines.append(f"母 {b['name']}　{_fmt(b)}{_real(b)}")
+        # 单值输入（治愈兔100% / 治愈兔0.82）→ 明写「身高% ⇄ 米」的反推，
+        # 省得用户自己对区间算（关掉 genetics_height_reverse 就不印）
+        if b.get("auto_mate") and bool(self._cfg("genetics_height_reverse", True)):
+            _rr = []
+            for _x in (a,):
+                _rng = (g.get(_x["name"]) or {}).get("h_stage1")
+                _m = g.height_m(_x["name"], _x["h"]) if hasattr(g, "height_m") else None
+                if _m is not None:
+                    _rr.append(f"身高 {float(_x['h']):g}% ⇄ {_m:g} m"
+                               + (f"（区间 {_rng[0]}~{_rng[1]} m）" if _rng else ""))
+                _wr = (g.get(_x["name"]) or {}).get("w_mon")
+                if _wr and _x["w"] is not None:
+                    _kg = _wr[0] + (float(_x["w"]) / 100.0) * (_wr[1] - _wr[0])
+                    _rr.append(f"体重 {float(_x['w']):g}% ⇄ {_kg:.3g} kg")
+            if _rr:
+                lines.append(f"反推　{a['name']}　" + "　".join(_rr))
         for x in (a, b):
             for n in (x.get("notes") or []):
                 lines.append(f"　　· {x['name']}：{n}")
@@ -7627,9 +7650,15 @@ class LkMarketNotify(Star):
         for _t in ("big", "small"):
             _ph, _pw = (100.0, 100.0) if _t == "big" else (0.0, 0.0)
             _base = r.get("child_species") or ""
+            # 起点用**子代真实孵出的身高%**（hatch_pct），不要用父母平均的那个中间值：
+            # 平均 87.5% 量化后可能就是满档 100%，拿 87.5% 往下推会把「这一胎已经满身高」
+            # 的情况算慢一代，和下面「等效」的判定自相矛盾（v2.5.6 修）。
+            _hpct = r.get("hatch_pct")
+            _start_h = (float(_hpct) / 100.0 if _hpct is not None
+                        else r["child_h_pct_mean"] / 100.0)
             start = {
                 "name": _base, "rec": g.get(_base) or {},
-                "p_h": r["child_h_pct_mean"] / 100.0,
+                "p_h": _start_h,
                 "p_w": r["child_w_pct_mean"] / 100.0,
                 "egg": list((g.get(_base) or {}).get("egg") or []),
             }
@@ -7650,7 +7679,6 @@ class LkMarketNotify(Star):
                 _g = gi["gen"] + 1
             else:
                 _g = None
-            _raw_g = gi["gen"]
             _ok = f"第{_g}代 ✓" if _g else "未达"
             _g_body = gi["gen"]
 
@@ -7740,24 +7768,30 @@ class LkMarketNotify(Star):
                     _bits.append(f"→ {_cname} 第{_cg}代 ✓")
                 else:
                     _bits.append(f"→ {_cname} 不可达")
-            # 「等效达标」提示：前面某一代身高已到端、但体重没过线 → 不带牌
-            # 先看**这一胎**（用户口径里的第 1 代）
-            _near = None
+            # 「等效达标」提示：**只有「下一代真的能出牌」才算**（v2.5.6 修）
+            #
+            # 老口径：只要某一代身高到了端（满档 / 空档）就挂「（第N代等效大块头）」，
+            #   哪怕它再配一代也出不了牌（例：这一胎身高满档、体重 91.5% → 老代码写
+            #   「第一代等效」，但下面推演说第 3 代才带牌，自相矛盾）。
+            # 新口径：等效的那一只 = **紧挨着带牌那一代的前一代**，
+            #   而且它自己确实「身高到端 + 体重没过线」。这样就等价于「下一代能出」。
             _this_at_edge = (r.get("height_at_extreme") == ("max" if _t == "big"
                                                            else "min"))
-            if _this_at_edge and not _this_ok:
-                _near = {"gen": 0, "w_pct": r.get("child_w_pct_mean") or 0.0}
-            else:
-                _near = next((s for s in gi["steps"]
-                              if _raw_g and s["gen"] != _raw_g and
-                              ((s["at_max"] if _t == "big" else s["at_min"]))
-                              and not s["ok"]), None)
-            if _near is not None:
-                _cn = "一二三四五六七八九十"
-                _n = _near["gen"] + 1
-                _ntxt = f"第{_cn[_n - 1]}代" if 1 <= _n <= 10 else f"第{_n}代"
-                _bits.append(f"（{_ntxt}等效"
-                             f"{'大块头' if _t == 'big' else '小不点'}）")
+            _chain = [{"gen": 1, "edge": _this_at_edge, "ok": _this_ok}]
+            for _s in gi["steps"]:
+                _chain.append({"gen": _s["gen"] + 1,
+                               "edge": bool(_s["at_max"] if _t == "big"
+                                            else _s["at_min"]),
+                               "ok": bool(_s.get("maybe"))})
+            if _g is not None and _g >= 2 and (_g - 1) < len(_chain):
+                _prev = _chain[_g - 2]
+                _now = _chain[_g - 1]
+                if _now["ok"] and _prev["edge"] and not _prev["ok"]:
+                    _cn = "一二三四五六七八九十"
+                    _n = _prev["gen"]
+                    _ntxt = f"第{_cn[_n - 1]}代" if 1 <= _n <= 10 else f"第{_n}代"
+                    _bits.append(f"（{_ntxt}等效"
+                                 f"{'大块头' if _t == 'big' else '小不点'}）")
             out.append(f"{self._gen_tname(_t)}：" + "　".join(_bits))
         return out
 
@@ -7772,12 +7806,15 @@ class LkMarketNotify(Star):
         _ph, _pw = (0.0, 0.0) if target == "small" else (100.0, 100.0)
         _tname = self._gen_tname(target)
         _base = (g.get(mo["name"]) or {}).get("base") or mo["name"]
-        out.append(f"起点：这一胎（身高 {r['child_h_pct_mean']:.2f}% / "
+        out.append(f"起点：这一胎（身高 "
+                   f"{r.get('hatch_pct') if r.get('hatch_pct') is not None else r['child_h_pct_mean']:.2f}% / "
                    f"体重 {r['child_w_pct_mean']:.2f}%）")
         start = {
             "name": _base,
             "rec": g.get(_base) or {},
-            "p_h": r["child_h_pct_mean"] / 100.0,
+            "p_h": ((float(r["hatch_pct"]) / 100.0)
+                    if r.get("hatch_pct") is not None
+                    else r["child_h_pct_mean"] / 100.0),
             "p_w": r["child_w_pct_mean"] / 100.0,
             "egg": list((g.get(_base) or {}).get("egg") or []),
         }
@@ -7823,7 +7860,9 @@ class LkMarketNotify(Star):
         db_f: Optional[int] = None
         db_m: Optional[int] = None
         _nums: List[float] = []
+        _norm = getattr(_genetics(), "normalize_pct", lambda x: str(x))
         for a in args[1:]:
+            a = _norm(a).strip()
             if a in ("公", "雄", "male", "M", "m"):
                 gender = "公"
             elif a in ("母", "雌", "female", "F", "f"):
@@ -7837,6 +7876,9 @@ class LkMarketNotify(Star):
                     except (TypeError, ValueError):
                         pass
                     continue
+                if _s.lower().endswith("db"):
+                    _s = _s[:-2]
+                _s = _s.replace("%", "")      # 100％ 也当 100 用（这个口子是 kg）
                 try:
                     _nums.append(float(_s))
                 except (TypeError, ValueError):

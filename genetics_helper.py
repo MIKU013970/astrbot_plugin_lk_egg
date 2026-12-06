@@ -51,6 +51,37 @@ RULE2_NOISE = 1.17        # 规则2 也统一成 ±2%（体重和蛋走同一个
 #: 用户公式：蛋% = (父身高% + 母身高%) / 2 ± 2%
 EGG_PCT_NOISE = 2.0
 
+# ---------------------------------------------------------------- 输入字符归一
+#: 用户手打「百分号」时，中文 / 日文 / 阿拉伯文输入法可能给出这些写法。
+#: 不统一的话 `100％` 会过不了 `\d+%` 的数字匹配 → 整条消息静默不响应（v2.5.6 修）。
+_PCT_TRANS: Dict[int, str] = {
+    ord("%"): "%",
+    ord("％"): "%",      # U+FF05 全角百分号（中文输入法最常见）
+    ord("﹪"): "%",      # U+FE6A 小号百分号
+    ord("٪"): "%",      # U+066A 阿拉伯百分号
+    ord("ꝑ"): "%",      # 冷僻写法，顺手一起收
+    ord("．"): ".",      # U+FF0E 全角小数点
+    ord("　"): " ",      # 全角空格
+}
+for _d in range(10):                        # 全角数字 ０〜９ → 0~9
+    _PCT_TRANS[ord("０") + _d] = str(_d)
+
+#: 「100 %」这种数字和百分号之间夹空格的写法
+_PCT_SPACE_RE = re.compile(r"(?<=\d)\s+%")
+#: 「100 percent」「100pct」也认
+_PCT_WORD_RE = re.compile(r"(?<=\d)\s*(?:percent|pct)\b", re.I)
+
+
+def normalize_pct(text: Any) -> str:
+    """把所有「百分号写法 / 全角数字」统一成半角，解析入口先过一遍。"""
+    s = str(text or "")
+    if not s:
+        return s
+    s = s.translate(_PCT_TRANS)
+    s = _PCT_SPACE_RE.sub("%", s)
+    s = _PCT_WORD_RE.sub("%", s)
+    return s
+
 #: 子代体重% 相对双亲平均的随机包络（±pp）。
 #:
 #: 依据源 skill（medal-inherit/SKILL.md 第 251 行）的实测：
@@ -580,14 +611,28 @@ class Genetics:
                 return max(0.0, min(100.0, (v - lo) / (hi - lo) * 100.0)), True
         return float(v), False
 
-    def _one(self, name: str, toks: List[str]) -> Dict[str, Any]:
+    def height_m(self, name: str, pct: float) -> Optional[float]:
+        """反推：身高% → 一阶段真实身高（米）。没有区间就返回 None。"""
+        rng = (self.get(name) or {}).get("h_stage1")
+        if not rng or len(rng) < 2:
+            return None
+        lo, hi = float(rng[0]), float(rng[1])
+        p = max(0.0, min(100.0, float(pct))) / 100.0
+        return round(lo + p * (hi - lo), 3)
+
+    def _one(self, name: str, toks: List[str],
+             single_as_height: bool = False) -> Dict[str, Any]:
         """解析「名字后面那串 token」→ {h, w, db, notes}。
 
         **带 % 的按百分比**（0~100），**不带的按真实数据**（米 / kg）去比区间。
+
+        `single_as_height=True`（v2.5.6 新增，1 只精灵 + 1 个数字）：
+        数字既不在身高区间也不在体重区间、但落在 0~100 时，按**身高%** 处理
+        （「治愈兔100%」和「治愈兔100」一个意思）。两只精灵的老口径不变。
         """
         items: List[Tuple[float, bool]] = []
         for t in toks:
-            s = str(t).strip()
+            s = normalize_pct(t).strip()
             # 支持连写：0%1.37%  →  0% + 1.37%
             # 纯符号（#, +, /, 、 等）直接跳过，别把整条搞成错误
             if s and not any(ch.isalnum() or ch in ".%" or "\u4e00" <= ch <= "\u9fff" for ch in s):
@@ -660,6 +705,10 @@ class Genetics:
             elif self.fits_weight(name, v):
                 w, _conv = self.value_to_pct(name, v, "w")
                 notes.append(f"按体重处理" + (f"（{v:g} kg → {w:.2f}%）" if _conv else ""))
+            elif single_as_height and 0 <= v <= 100:
+                # 新口径：只有一只精灵 + 单个数字 → 身高%（和「治愈兔100%」同一套）
+                h = v
+                notes.append(f"单个数字按身高%处理（{h:g}%）")
             elif self.is_voice(v):
                 db = v
                 notes.append("按声音处理")
@@ -728,13 +777,16 @@ class Genetics:
                 out2.append(_x)
         return out2
 
-    def parse_pair(self, text: str) -> Dict[str, Any]:
+    def parse_pair(self, text: str, single_height: bool = True) -> Dict[str, Any]:
         """整条消息 → 两只精灵。成功 {"ok":True,"a":..,"b":..}；否则 {"error":..}。
 
         分段方式：从左扫 token，第一个已知精灵名 = 第一只的起点，
         下一个已知精灵名 = 第二只的起点。
+
+        `single_height`（v2.5.6）：只写一只精灵 + 一个数字时，把这个数字按身高%
+        处理（「治愈兔100%」「治愈兔0.82」），配偶自动补同种满阶。
         """
-        raw = str(text or "").replace("+", " ").strip()
+        raw = normalize_pct(str(text or "")).replace("+", " ").strip()
         if not raw:
             return {"error": "", "looks_like": False}
         _raw = [t for t in raw.replace("　", " ").replace("＋", "+").split(" ") if t]
@@ -751,18 +803,18 @@ class Genetics:
                 break
         if not _head:
             return {"error": "", "looks_like": False}
-        # ② 最低判定：**名字 + 数字 + 数字**（% 可有可无）
-        #    治愈兔 100 100     → 触发
-        #    治愈兔 100% 100%   → 触发
-        #    治愈兔 100         → 只有 1 个数字，不触发
+        # ② 最低判定：**名字 + 数字**（% 可有可无）
+        #    治愈兔 100 100     → 触发（身高+体重）
+        #    治愈兔 100%        → 触发（单个数字按身高%，v2.5.6 新增）
+        #    治愈兔 0.82        → 触发（真实身高，反推成 %）
         #    治愈兔好可爱 / 治愈兔 火红尾 → 无数字，不触发
         _num_cnt = sum(
             1 for t in toks
             if re.fullmatch(r"-?\d+(?:\.\d+)?%?", str(t).strip()))
         _name_cnt = sum(1 for t in toks if self.get(t))
-        # 1 只精灵：要 2 个数字（名字 + 数字 + 数字）
+        # 1 只精灵：`single_height` 打开时 1 个数字就够（按身高%），关掉要 2 个数字
         # 2 只以上精灵：1 个数字就够（已经明确是遗传输入了）
-        _need = 2 if _name_cnt < 2 else 1
+        _need = 1 if (_name_cnt >= 2 or single_height) else 2
         if _num_cnt < _need:
             return {"error": "", "looks_like": False}
         idx = [i for i, t in enumerate(toks) if self.get(t)]
@@ -778,7 +830,7 @@ class Genetics:
             tail = toks[idx[0] + 1:]
             if not tail:
                 return {"error": "", "looks_like": False}
-            one = self._one(nm, tail)
+            one = self._one(nm, tail, single_as_height=single_height)
             if one.get("error"):
                 # 只有 tail 里至少有一个**数字**，才算「像遗传输入」；
                 # 「治愈兔好可爱」这种纯闲聊要静默（群里乱回会被骂）
