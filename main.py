@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.6.1"
+VERSION = "2.6.2"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -289,7 +289,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.6.1",
+    "2.6.2",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -487,6 +487,119 @@ class LkEggPlugin(Star):
         if hit:
             return hit
         return None
+
+
+    # ---------------------------------------------------------------- 单性别
+    def _species_gender(self, name: str) -> str:
+        """'female' / 'male' / ''（普通可公可母）。
+
+        数据来自 ranges.json 的「公母」字段：只有雌性（100% ♀）/ 只有雄性（100% ♂）。
+        目前图鉴里只有 6 只「只有雌性」：水蓝蓝 / 乖乖鹄 / 一窝蜂 / 甜田螺 / 小夜 / 大耳帽兜。
+        """
+        cache = getattr(self, "_GENDER_CACHE", None)
+        if cache is None:
+            cache = {}
+            _sp = self.ranges.get("species") or {}
+            _recs = _sp.values() if isinstance(_sp, dict) else _sp
+            for rec in _recs:
+                if not isinstance(rec, dict):
+                    continue
+                gm = str(rec.get("公母") or "")
+                for v in (rec.get("variants") or []):
+                    gm = gm or str(v.get("公母") or "")
+                tag = ("female" if ("只有雌" in gm or "100% ♀" in gm)
+                       else "male" if ("只有雄" in gm or "100% ♂" in gm) else "")
+                if not tag:
+                    continue
+                for nm in [rec.get("精灵")] + [v.get("精灵") for v in (rec.get("variants") or [])]:
+                    if nm:
+                        cache[str(nm)] = tag
+                for v in (rec.get("variants") or []):
+                    if v.get("蛋名"):
+                        cache[str(v["蛋名"])] = tag
+                for nm in str(rec.get("进化链") or "").split("→"):
+                    nm = nm.strip()
+                    if nm:
+                        cache.setdefault(nm, tag)
+            self._GENDER_CACHE = cache
+        return cache.get(str(name or "").strip(), "")
+
+    @staticmethod
+    def _gender_word(tag: str) -> str:
+        return {"female": "雌性（100% ♀）", "male": "雄性（100% ♂）"}.get(str(tag or ""), "")
+
+    def _single_gender_mates(self, g: Any, name: str, want: str,
+                             limit: int = 4) -> List[str]:
+        """单性别精灵能配谁（want='male' 要父本 / 'female' 要母本）。
+
+        只从**同蛋组**里挑，并排掉同样单性别、方向不对的精灵；
+        排序按图鉴号（稳定、可复现），名字兜底。
+        """
+        me = g.resolve(name)
+        rows = g.partners(me, "母" if want == "male" else "公", limit=80)
+        out: List[str] = []
+        for r in rows:
+            nm = str((r.get("father") if want == "male" else r.get("mother")) or "")
+            if not nm or nm == name or nm in out:
+                continue
+            gd = self._species_gender(nm)
+            if want == "male" and gd == "female":
+                continue
+            if want == "female" and gd == "male":
+                continue
+            out.append(nm)
+        out.sort(key=lambda n: (str((g.get(n) or {}).get("dex") or "ZZZ"), n))
+        return out[:max(1, limit)]
+
+    def _fix_auto_mate(self, g: Any, res: Dict[str, Any]) -> None:
+        """单值输入自动补的配偶：如果这只精灵是单性别，配偶不能还是同种。"""
+        a, b = res.get("a") or {}, res.get("b") or {}
+        if not a or not b or str(a.get("name")) != str(b.get("name")):
+            return
+        sex = self._species_gender(str(a.get("name")))
+        if not sex:
+            return
+        want = "male" if sex == "female" else "female"
+        picks = self._single_gender_mates(g, str(a["name"]), want)
+        if not picks:
+            return
+        mate = dict(b)
+        mate["name"] = picks[0]
+        mate["notes"] = ["自动补的配偶（同蛋组，图鉴号靠前优先）"]
+        mate["gender_note"] = (f"⚠ {a['name']} 只有{self._gender_word(sex)}，不能自己配自己 → "
+                               f"配偶换成同蛋组的「{picks[0]}」"
+                               + (f"（也可换：{' / '.join(picks[1:])}）" if len(picks) > 1 else ""))
+        if sex == "female":                 # 只有雌性的那只必须是母本（子代跟母本走）
+            res["a"], res["b"] = mate, a
+        else:
+            res["a"], res["b"] = a, mate
+        res["auto_gender"] = True
+
+    def _fix_genetics_roles(self, g: Any, a: Dict[str, Any], b: Dict[str, Any]):
+        """按性别摆正父/母。返回 (a, b, 提示行, 还能不能算)。"""
+        notes: List[str] = []
+        sa = self._species_gender(str(a.get("name") or ""))
+        sb = self._species_gender(str(b.get("name") or ""))
+        if str(a.get("name")) == str(b.get("name")) and sa:
+            picks = self._single_gender_mates(
+                g, str(a["name"]), "male" if sa == "female" else "female")
+            notes.append(f"⚠ {a['name']} 只有{self._gender_word(sa)}，自己配不了自己")
+            if picks:
+                notes.append(f"　同蛋组可用的{'父本' if sa == 'female' else '母本'}："
+                             + " / ".join(picks))
+                notes.append(f"　例：{a['name']} 100% {picks[0]} 100%")
+            return a, b, notes, False
+        if sa == "female" and sb != "female":
+            notes.append(f"⚠ {a['name']} 只有雌性，已把它挪到母本（父本用 {b['name']}）")
+            return b, a, notes, True
+        if sb == "male" and sa != "male":
+            notes.append(f"⚠ {b['name']} 只有雄性，已把它挪到父本（母本用 {a['name']}）")
+            return b, a, notes, True
+        if sa and sa == sb:
+            notes.append(f"⚠ {a['name']}、{b['name']} 都是只有"
+                         f"{'雌' if sa == 'female' else '雄'}性，配不了")
+            return a, b, notes, False
+        return a, b, notes, True
 
     # ---------------------------------------------------------------- 拼音/缩写匹配
     #: 汉字 → 拼音首字母（表由 build_pinyin_initials.py 生成，纯标准库，不依赖拼音包）
@@ -3624,7 +3737,8 @@ class LkEggPlugin(Star):
         "治愈兔100%              单值身高（体重按同体型补齐，配偶补极值）\n"
         "治愈兔 100% 100%        身高% + 体重%\n"
         "火红尾 0% 火红尾 0%     两只都写（直接发，不用指令）\n"
-        "百分号写 ％ / ﹪ / ٪ 都认"
+        "百分号写 ％ / ﹪ / ٪ 都认\n"
+        "⚠ 只有雌性的（大耳帽兜 / 小夜 / 水蓝蓝…）不能自配，父本自动换同蛋组"
     )
 
     MENU_TAIL = (
@@ -3744,6 +3858,11 @@ class LkEggPlugin(Star):
                     pass
                 yield await self._say(event, res["error"])
             return
+        if res.get("auto_mate"):
+            try:
+                self._fix_auto_mate(g, res)
+            except Exception as e:                           # noqa: BLE001
+                logger.warning(f"[遗传] 性别校正失败: {type(e).__name__}: {e}")
         try:
             text = self._genetics_pair_text(g, res["a"], res["b"])
         except Exception as e:                               # noqa: BLE001
@@ -3765,7 +3884,15 @@ class LkEggPlugin(Star):
         _fmt = lambda x: (f"身高 {_num(x['h'])}%{'（默认）' if x['h_default'] else ''}"
                           f"　体重 {_num(x['w'])}%{'（默认）' if x['w_default'] else ''}"
                           f"　声音 {x['db']}{'（默认）' if x['db_default'] else ''}")
+        _gn_mate = str((b or {}).get("gender_note") or (a or {}).get("gender_note") or "")
+        a, b, _gn, _calc_ok = self._fix_genetics_roles(g, a, b)
         lines.append(f"🧬 遗传 · {a['name']} × {b['name']}")
+        if _gn_mate and _gn_mate not in _gn:
+            lines.insert(1, _gn_mate)
+        lines.extend(_gn)
+        if not _calc_ok:
+            return "\n".join(lines)
+
         def _real(x: Dict[str, Any]) -> str:
             """按百分比反算成米/kg，挂在括号里方便对游戏面板。"""
             _r = g.get(x["name"]) or {}
@@ -4161,6 +4288,17 @@ class LkEggPlugin(Star):
             rn = me["name"]
             w_rng = me["w_range"]
             lines: List[str] = []
+            _sex = self._species_gender(rn)
+            if _sex == "female" and gender == "公":
+                return (f"「{rn}」只有雌性（100% ♀），当不了公本。\n"
+                        f"用「洛克 遗传 {rn} 母 <体重kg>」算它的母本侧，"
+                        f"父本要换同蛋组的其它精灵（直接发「{rn}100%」也会自动帮你换）。")
+            if _sex == "male" and gender == "母":
+                return (f"「{rn}」只有雄性（100% ♂），当不了母本。\n"
+                        f"用「洛克 遗传 {rn} 公 <体重kg>」算它的父本侧。")
+            if _sex:
+                lines.append(f"ℹ {rn} 只有{'雌' if _sex == 'female' else '雄'}性"
+                             f"（{'100% ♀' if _sex == 'female' else '100% ♂'}）")
             if weight is None:
                 if not w_rng:
                     return f"「{rn}」缺体重区间，也还没给体重，算不出来。\n用法：洛克 遗传 {rn} {gender} <体重kg>"
@@ -4239,6 +4377,11 @@ class LkEggPlugin(Star):
                 lines.append("（多代推演失败，先看下面的单代结果）")
 
             rows = g.partners(me, gender, limit=8)
+            # 单性别精灵不能当对面那一端（只有雌性的不能当公本，反之亦然）
+            _need = "female" if gender == "公" else "male"
+            rows = [r for r in rows
+                    if self._species_gender(str(r.get("mother") if gender == "公"
+                                                else r.get("father") or "")) != _need]
             if not rows:
                 lines.append("")
                 lines.append("和谁都不在同一蛋组，配不了。")
