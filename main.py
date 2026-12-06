@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.6.2"
+VERSION = "2.6.3"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -289,7 +289,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.6.2",
+    "2.6.3",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3907,25 +3907,9 @@ class LkEggPlugin(Star):
             return f"（{' / '.join(_bits)}）" if _bits else ""
         lines.append(f"父 {a['name']}　{_fmt(a)}{_real(a)}")
         lines.append(f"母 {b['name']}　{_fmt(b)}{_real(b)}")
-        # 单值输入（治愈兔100% / 治愈兔0.82）→ 明写「身高% ⇄ 米」的反推，
-        # 省得用户自己对区间算（关掉 genetics_height_reverse 就不印）
-        if b.get("auto_mate") and bool(self._cfg("genetics_height_reverse", True)):
-            _rr = []
-            for _x in (a,):
-                _rng = (g.get(_x["name"]) or {}).get("h_stage1")
-                _m = g.height_m(_x["name"], _x["h"]) if hasattr(g, "height_m") else None
-                if _m is not None:
-                    _rr.append(f"身高 {float(_x['h']):g}% ⇄ {_m:g} m"
-                               + (f"（区间 {_rng[0]}~{_rng[1]} m）" if _rng else ""))
-                _wr = (g.get(_x["name"]) or {}).get("w_mon")
-                if _wr and _x["w"] is not None:
-                    _kg = _wr[0] + (float(_x["w"]) / 100.0) * (_wr[1] - _wr[0])
-                    _rr.append(f"体重 {float(_x['w']):g}% ⇄ {_kg:.3g} kg")
-            if _rr:
-                lines.append(f"反推　{a['name']}　" + "　".join(_rr))
-        for x in (a, b):
-            for n in (x.get("notes") or []):
-                lines.append(f"　　· {x['name']}：{n}")
+        # 输出只留「父 / 母 / 蛋组 / 子代 / 推演」，解析过程那些说明（反推行、
+        # 「带 % 按身高% 处理」「体重按同一体型补齐」「配偶按方向补极值」）不再打，
+        # 需要原理看 更新说明/CHANGELOG 就行（v2.6.3 按用户要求精简）。
         # 身高% 与体重% 是同一个「体型百分位」的两种显示（源 skill 实测 corr=0.997，
         # 90.8% 的个体两者差在 ±5pp 内）。差太多说明这组输入现实中不存在，提示一下。
         for _x in (a, b):
@@ -3962,21 +3946,24 @@ class LkEggPlugin(Star):
                      f"（{r['child_w_pct_lo']:.1f}~{r['child_w_pct_hi']:.1f}）")
         _dist = r.get("egg_w_dist")      # 母本缺蛋尺子时是 None，后面统一判空
         if _dist:
-            if len(_dist) <= 5:
+            # 概率四舍五入成 0% 的档位不列（看着像坏数据）；全滤掉就退回范围模式
+            _full = list(_dist)
+            _dist = [(g, p) for g, p in _full if p * 100 >= 0.5]
+            if _dist and len(_dist) <= 5:
                 # 档数少：逐档列概率（菇菇丁这种 3 档很适合）
                 _fr = self._full_weight_rate(r)
                 _fr_txt = f"　满重率 {_fr * 100:.2f}%" if _fr is not None else ""
                 lines.append("蛋重　" + "　".join(
-                    f"{g} g（{p * 100:.0f}%）" for g, p in _dist) + _fr_txt)
+                    f"{g} g（{p * 100:.1f}%）" for g, p in _dist) + _fr_txt)
             else:
-                # 档数多（蛋尺子大）：只给范围 + 中心，不刷屏
-                _gs = [g for g, _ in _dist]
+                # 档数多（蛋尺子大）或全被滤掉：只给范围 + 中心，不刷屏
+                _gs = [g for g, _ in _full]
                 _g_lo, _g_hi = min(_gs), max(_gs)
                 _g_mid = r.get("egg_w_g")
                 _fr = self._full_weight_rate(r)
                 _fr_txt = f"，满重率 {_fr * 100:.2f}%" if _fr is not None else ""
                 lines.append(f"蛋重　{_g_mid} g（{_g_lo}~{_g_hi} g，"
-                             f"{len(_dist)} 档{_fr_txt}）")
+                             f"{len(_full)} 档{_fr_txt}）")
         else:
             _eg = r.get("egg_w_g")
             _ekg = r.get("child_egg_w_kg")

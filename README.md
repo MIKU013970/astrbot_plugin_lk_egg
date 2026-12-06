@@ -103,7 +103,6 @@ html_render 就用 HTML 模板，失败自动退回 Pillow。
 - **单性别**：只有雌性的（大耳帽兜 / 小夜 / 水蓝蓝 / 乖乖鹄 / 一窝蜂 / 甜田螺）不能自配，
   自动把父本换成同蛋组的精灵（`大耳帽兜100%` → `喵喵 × 大耳帽兜`）；显式写两只时会提示并摆正父/母
 - 自己缺的那项按同一体型补（猴麦仔13.64% → 13.64%/13.64%），配偶按方向补极值（<50%→0 端）
-- 输出里有「反推」行：`身高 100% ⇄ 0.82 m（区间 0.57~0.82 m）`
 - 「第N代等效大块头 / 小不点」= **下一代真的能出牌**那一只（紧挨带牌那一代）
 
 ### 3.7 发图还是发文字
@@ -126,7 +125,6 @@ html_render 就用 HTML 模板，失败自动退回 Pillow。
 | | `identify_timeout` / `identify_show_special` | 接口超时 / 是否显示特殊精灵 |
 | 遗传 | `genetics_enabled` / `genetics_auto` | 总开关 / 直接发也响应 |
 | | `genetics_single_height` | 单只 + 一个数字按身高算（关掉＝老口径要两个数字） |
-| | `genetics_height_reverse` | 结果里印「身高% ⇄ 米」的反推行 |
 | | `genetics_predict_enabled` / `genetics_weight_noise` | 多代推演 / P子 包络（±%） |
 | 出图 | `reply_as_image` `card_theme` `card_width` `card_font_size` `card_font_path` | 图片开关、配色、宽度、字号、字体 |
 | 网格图 | `grid_enabled` `grid_engine` `grid_cols` `grid_per_page` `grid_max_pages` `grid_width` `grid_theme` `grid_avatar` `grid_show_ride` `grid_elem_tint` `grid_special_pets` `grid_season_titles` `grid_cache` `grid_prewarm` `grid_timeout` | 见配置页说明 |
