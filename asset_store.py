@@ -9,7 +9,7 @@
 取素材的两条路（按顺序，全失败就降级成没有图标，不影响文字/版面）：
     1. 蛋神助手控制台 `{api_base}/api/plugin-assets/zip` —— 本机，最快；
        控制台可以预先把 wiki / 官方资源全部下好（“先把模型全部下载”就在这一步）。
-    2. 配置里的 `asset_url`（GitHub Release 的 icons.zip 之类），给没装控制台的用户兜底。
+    2. 配置里的 `asset_url`（GitHub Release 的 icons.zip 之类）—— v2.6.0 起只剩这一条。
 
 设计要点：
     * 只发**一个** zip 请求，不做 1500 次小请求；

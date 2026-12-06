@@ -704,7 +704,7 @@ class Genetics:
                     notes.append(f"按身高处理（{v:g} 米 → {h:.2f}%）")
             elif self.fits_weight(name, v):
                 w, _conv = self.value_to_pct(name, v, "w")
-                notes.append(f"按体重处理" + (f"（{v:g} kg → {w:.2f}%）" if _conv else ""))
+                notes.append("按体重处理" + (f"（{v:g} kg → {w:.2f}%）" if _conv else ""))
             elif single_as_height and 0 <= v <= 100:
                 # 新口径：只有一只精灵 + 单个数字 → 身高%（和「治愈兔100%」同一套）
                 h = v
@@ -719,6 +719,16 @@ class Genetics:
                                   f"　声音 −100~100 整数\n"
                                   f"　（想按百分比就写 50%）")}
 
+            # 单值输入：补齐的另一半按**输入的那个百分位**补（身高% 与体重% 是同一个
+            # 体型百分位）—— 不能补 100%，那样拼出来的「13.64% 身高 + 100% 体重」
+            # 现实中不存在，算出来的奖牌也没意义。
+            if single_as_height:
+                if h is not None and w is None:
+                    w = h
+                    notes.append(f"体重按同一体型补齐 {w:g}%")
+                elif w is not None and h is None:
+                    h = w
+                    notes.append(f"身高按同一体型补齐 {h:g}%")
         return {"name": name,
                 # 一律填成实际生效值（默认 100 / 100 / 100），下游不用再判 None
                 "h": float(h) if h is not None else self.DEFAULT_PCT,
@@ -838,14 +848,14 @@ class Genetics:
                     re.fullmatch(r"-?\d+(?:\.\d+)?%?", str(x).strip())
                     for x in tail)
                 return {"error": one["error"], "looks_like": _has_digit}
-            # 配偶按**输入的方向**补极值（用户口径）：
-            #   身高 / 体重：≥50% → 100（大块头端）；<50% → 0（小不点端）
-            #   声音：>0 → 100；<0 → -100；=0 → 0
+            # 配偶按**同一体型**补齐（v2.5.7 修）：
+            #   以前按方向补极值（≥50% → 100，<50% → 0），会拼出「13.64% 身高 +
+            #   100% 体重」这种现实里不存在的组合。现在直接照抄输入的那一组百分位。
             _oh = one.get("h")
             _ow = one.get("w")
             _od = one.get("db")
-            _mate_h = (100.0 if (_oh is None or _oh >= 50) else 0.0)
-            _mate_w = (100.0 if (_ow is None or _ow >= 50) else 0.0)
+            _mate_h = float(_oh if _oh is not None else self.DEFAULT_PCT)
+            _mate_w = float(_ow if _ow is not None else self.DEFAULT_PCT)
             if _od is None:
                 _mate_db = self.DEFAULT_DB
             elif _od > 0:
@@ -858,7 +868,7 @@ class Genetics:
                 "name": nm,
                 "h": _mate_h, "w": _mate_w, "db": _mate_db,
                 "h_default": True, "w_default": True, "db_default": True,
-                "notes": [f"配偶按方向补极值（身高 {_mate_h:g}% / "
+                "notes": [f"配偶按同体型补齐（身高 {_mate_h:g}% / "
                           f"体重 {_mate_w:g}% / 声音 {_mate_db:+g}）"],
                 "auto_mate": True,
             }

@@ -1,88 +1,4 @@
 {
-  "enabled": {
-    "description": "总开关",
-    "type": "bool",
-    "default": true,
-    "hint": "关闭后不再轮询与推送"
-  },
-  "market_paused": {
-    "description": "市场服务暂停（关闭所有依赖终端的功能）",
-    "type": "bool",
-    "default": false,
-    "hint": "打开这个开关 = 关闭市场功能：所有访问蛋神助手控制台的请求（行情/头像/花种/商家/素材）都会直接跳过，不会再等超时。关着 = 正常使用。图鉴查询两种状态都不受影响"
-  },
-  "api_base": {
-    "description": "市集控制台地址",
-    "type": "string",
-    "default": "http://127.0.0.1:8777",
-    "hint": "本机跑的就是这个；AstrBot 在别的机器上就填那台机器的 IP:8777"
-  },
-  "platform": {
-    "description": "AstrBot 平台 id",
-    "type": "string",
-    "default": "aiocqhttp",
-    "hint": "SnowLuma 是 OneBot v11，接 AstrBot 用 aiocqhttp 适配器，保持默认即可"
-  },
-  "target_qq": {
-    "description": "推送给谁（QQ 号，多个用逗号分隔）",
-    "type": "string",
-    "default": "",
-    "hint": "也可以留空，改用 /蛋推送绑定 指令绑定会话（更稳，不怕 umo 格式不对）"
-  },
-  "umo_template": {
-    "description": "会话标识模板",
-    "type": "string",
-    "default": "{platform}:FriendMessage:{qq}",
-    "hint": "群聊改成 {platform}:GroupMessage:群号；用 /蛋推送绑定 的话这里不用管"
-  },
-  "poll_interval": {
-    "description": "轮询间隔（秒）",
-    "type": "int",
-    "default": 20,
-    "hint": "最小 3 秒。控制台自己缓存 60 秒，20~30 秒足够"
-  },
-  "only_unclaimed": {
-    "description": "只推还没领取的蛋",
-    "type": "bool",
-    "default": true,
-    "hint": "关掉后已领取/已退款也会推"
-  },
-  "max_candidates": {
-    "description": "可能精灵最多显示几个",
-    "type": "int",
-    "default": 4,
-    "hint": "查蛋接口一般给 1~4 个候选"
-  },
-  "include_special": {
-    "description": "额外推送「特殊精灵」那一段",
-    "type": "bool",
-    "default": false,
-    "hint": "接口会单独给一段特殊精灵，默认不推"
-  },
-  "notify_existing": {
-    "description": "首次运行也推送已有记录",
-    "type": "bool",
-    "default": false,
-    "hint": "默认关闭，避免一装插件就把几十条历史全推一遍"
-  },
-  "template": {
-    "description": "消息模板（购买播报）",
-    "type": "text",
-    "default": "🥚 购买成功\n蛋名：{name}\n消耗：{points} 积分\n可能孵出：{pets}\n尺寸：{size}\n卖家：{seller}\n时间：{time}",
-    "hint": "占位符：{name} {points} {pets} {size} {seller} {courier} {code} {time}（多行会自动拆成多段发送）。注意：留空 = 用内置排版、照常推送；想关掉购买播报，这里填「关」（或发指令 蛋推送买关）"
-  },
-  "watch_sellers": {
-    "description": "监控的商家助手ID（逗号分隔，如 Z10014514,Z10020486）；留空则不监控任何商家。",
-    "type": "string",
-    "default": "",
-    "hint": "也可以在群里发「新上架 添加 Z10014514 / 新上架 删除 Z10014514 / 新上架 列表」管理。指令里的「删除」会记住删除时间，压过这里填的 ID（删了就是删了，不会下一轮又被配置加回来）。注意：这里只管「新上架提醒」一条线，买到的蛋播报走 buy_notify_target。"
-  },
-  "listing_template": {
-    "description": "新上架提醒模板（留空用内置排版），可用 {nickname} {seller} {items} {total}",
-    "type": "string",
-    "default": "",
-    "hint": "重要：留空 ≠ 关闭。留空只是换成内置排版，新上架提醒照样会推。真要停推送：清空 watch_sellers、或这里填「关」、或在群里发「蛋推送新关」。"
-  },
   "bare_name_private": {
     "description": "私聊里直接发精灵名字就查（群聊始终需要 / 前缀）",
     "type": "bool",
@@ -104,65 +20,11 @@
     "default": true,
     "hint": "从一阶段列到最高阶段（呆呆铃 → 跳跳铃 → 铃兰夫人），每只都给 小不点/大块头 的过线值和极限值"
   },
-  "skills_enabled": {
-    "description": "查蛋时显示技能（自学 / 技能石 / 血脉）",
-    "type": "bool",
-    "default": true,
-    "hint": "数据来自 wiki 精灵页的技能面板，按学习来源分三段。查不到就不显示"
-  },
-  "skills_max": {
-    "description": "技能每类最多显示几个（已废弃）",
-    "type": "int",
-    "default": 0,
-    "hint": "v2.1.34 起技能改成独立查询（技能 精灵名），一次最多 20 条一页，这个配置不再生效"
-  },
   "hatch_time_enabled": {
     "description": "显示孵化时间（原始 / 风场×6 / 周末×5 / 叠加×30）",
     "type": "bool",
     "default": true,
     "hint": "基础时长取图鉴的孵蛋时间（本阶段没有就沿进化链找），四种口径自动换算；源数据没有时显示「暂无数据」"
-  },
-  "hatch_wind_mult": {
-    "description": "风场加速倍速",
-    "type": "int",
-    "default": 6.0,
-    "hint": "固定 6 倍速；旧配置里的值已不再生效"
-  },
-  "hatch_weekend_mult": {
-    "description": "周末加速倍速",
-    "type": "float",
-    "default": 5.0,
-    "hint": "固定 5 倍速；和风场叠加 = 30 倍；旧配置里的值已不再生效"
-  },
-  "market_quote_enabled": {
-    "description": "查蛋时附带实时行情",
-    "type": "bool",
-    "default": true,
-    "hint": "显示大婉 / 小婉 / 大粗 / 小粗 的今日成交与最低积分（只锁极限声线）"
-  },
-  "market_quote_cache_min": {
-    "description": "行情缓存时间（分钟）",
-    "type": "int",
-    "default": 60,
-    "hint": "同一只蛋在这段时间内复用缓存、不再请求接口；0 = 每次都打实时"
-  },
-  "market_quote_timeout": {
-    "description": "行情请求超时（秒）",
-    "type": "int",
-    "default": 6,
-    "hint": "超时就只发图鉴正文、不显示行情，不会卡住查蛋"
-  },
-  "api_timeout": {
-    "description": "控制台单次请求超时（秒）",
-    "type": "int",
-    "default": 4,
-    "hint": "所有访问蛋神助手控制台的请求共用这个超时。控制台在本机 2 秒够；跨设备给 4~6 秒。地址填错时不会再一卡 60 秒"
-  },
-  "api_cooldown": {
-    "description": "控制台连不上后的冷却时间（秒）",
-    "type": "int",
-    "default": 120,
-    "hint": "连续 2 次连不上就判定控制台挂了，这段时间内所有请求直接短路、秒返回，查蛋出图不会再被拖慢。恢复控制台后到点自动重试"
   },
   "reply_as_image": {
     "description": "查蛋结果发图片",
@@ -284,34 +146,11 @@
     "default": 30,
     "hint": "超时就自动改用 Pillow 复刻版，不会卡住回复。范围 5~120"
   },
-  "rocom_api_key": {
-    "description": "洛克魔法书 API Key（可选）",
-    "type": "string",
-    "default": "",
-    "hint": "查ID 时用来查这个玩家的等级 / 注册时间 / 家园等级 / 家园好感。在 https://rocom.shallow.ink 申请；不填就完全跳过，不影响其它功能"
-  },
-  "rocom_api_base": {
-    "description": "洛克魔法书 API 地址（一般不用改）",
-    "type": "string",
-    "default": "",
-    "hint": "留空用默认 https://wegame.shallow.ink"
-  },
-  "admin_ids": {
-    "description": "管理员 QQ 号（逗号分隔）；留空则仅私聊可用",
-    "type": "string",
-    "default": ""
-  },
-  "show_activity_changes": {
-    "type": "bool",
-    "default": false,
-    "description": "商家卡显示「上次变动」",
-    "hint": "售出/好评/粉丝/在售/差评 数字最近一次变化的时间。这个时间是从数据变动倒推的「上次操作时间」，平台没有直接的「助手上次登录」字段。默认关闭。"
-  },
   "identify_use_remote": {
     "description": "身高体重查蛋用实时孵化概率",
     "type": "bool",
     "default": true,
-    "hint": "查身高体重时问控制台要真实概率（需要市集控制台在线）；关掉就退回本地区间匹配"
+    "hint": "查身高体重时问公开孵蛋预测接口（cinene.cloud）要真实概率；关掉就只用本地区间匹配。（v2.6.0 起不再走市集控制台）"
   },
   "identify_min_pct": {
     "description": "低于这个百分比不显示",
@@ -325,47 +164,17 @@
     "default": 10,
     "hint": "超时就退回本地区间匹配，不会卡住查蛋"
   },
-  "console_admin_qq": {
-    "description": "市场控制台管理员 QQ（可看换绑/改名记录）",
-    "type": "string",
-    "default": "1877811952",
-    "hint": "多个用逗号隔开；填了就在这里改，也会优先读市场控制台配置里的 admin_qq"
-  },
-  "buy_notify_target": {
-    "description": "购买成功通知发到哪",
-    "type": "string",
-    "default": "",
-    "hint": "留空=只私聊发给管理员（默认）；填 QQ 号=私聊他；填 g:群号=发群；填 bind=沿用旧行为（发到 /蛋推送绑定 的会话）。多个用逗号隔开"
-  },
-  "listing_notify_target": {
-    "description": "新上架提醒发到哪",
-    "type": "string",
-    "default": "bind",
-    "hint": "默认 bind（发到 /蛋推送绑定 的会话）；写法同购买成功：留空/admin=管理员私聊，g:群号=发群"
-  },
   "identify_show_special": {
     "description": "查蛋时也显示「特殊精灵」",
     "type": "bool",
     "default": false,
     "hint": "特殊精灵是活动/特殊途径获取的品种，不属于普通蛋池。默认关闭；打开后会把它们一起列出来并标注「特殊」"
   },
-  "flower_enabled": {
-    "description": "开启花种订阅推送",
-    "type": "bool",
-    "default": true,
-    "hint": "开着才会轮询花种市场、按订阅推送新上架的花种。订阅用「花种订阅 颜色/粒子/精灵 xxx」"
-  },
-  "flower_poll_every": {
-    "description": "花种轮询间隔（每几轮市场轮询扫一次）",
-    "type": "int",
-    "default": 3,
-    "hint": "市场轮询默认 20 秒一轮，填 3 = 每 60 秒扫一次。填 1 = 每轮都扫（请求会多）"
-  },
   "asset_url": {
     "description": "图标素材包地址（可选）",
     "type": "string",
     "default": "",
-    "hint": "安装包不含图标 PNG（包体从 7.6MB 降到 0.4MB）。首次运行会先向控制台 /api/plugin-assets/zip 取，取不到再用这里的地址。填 GitHub Release 上的 icons.zip 链接即可；留空也行。"
+    "hint": "安装包不含图标 PNG（包体 0.59 MB）。首次运行从这里的 icons.zip 拉一次存本地；留空就只用包内 icons/index.json 的映射（卡片上没有精灵图，不影响文字结果）"
   },
   "genetics_predict_enabled": {
     "description": "显示子代预测（多代推演）",
@@ -373,17 +182,17 @@
     "default": true,
     "hint": "关掉后只显示这一胎的结果（身高/体重/蛋重/声音/奖牌），不再推演几代能出双牌"
   },
-  "uid_recall_seconds": {
-    "description": "查 UID 结果多少秒后自动撤回（0 = 不撤回）",
-    "type": "int",
-    "default": 0,
-    "hint": "填 60 表示 60 秒后撤回。需要机器人有撤回权限（撤回自己的消息一般都可以；群聊里超过 2 分钟可能被平台拒绝）"
-  },
   "genetics_enabled": {
     "description": "启用遗传计算",
     "type": "bool",
     "default": true,
     "hint": "关掉后「直接发两只精灵」的遗传计算完全不响应，这类消息按普通聊天处理"
+  },
+  "genetics_auto": {
+    "description": "直接发「精灵名 + 数值」就自动算遗传（不用指令）",
+    "type": "bool",
+    "default": true,
+    "hint": "关掉后只有「洛克 遗传 …」指令能用；群聊里发「治愈兔100%」不会被插件抢答"
   },
   "genetics_weight_noise": {
     "description": "P子 的随机包络（±%）",
@@ -395,7 +204,7 @@
     "description": "只写一只精灵 + 一个数字时按身高算",
     "type": "bool",
     "default": true,
-    "hint": "打开后「治愈兔100%」「治愈兔0.82」都能直接算：单个数字 = 身高%，写米就自动反推成 %，配偶自动补同种满阶。关掉回到老口径：单只精灵至少要两个数字（身高 + 体重）才响应"
+    "hint": "打开后「治愈兔100%」「治愈兔0.82」都能直接算：单个数字 = 身高%，写米就自动反推成 %，另一项（体重%）按同一体型补齐，配偶也按同体型补齐。关掉回到老口径：单只精灵至少要两个数字"
   },
   "genetics_height_reverse": {
     "description": "遗传结果里显示身高反推（% ⇄ 米）",

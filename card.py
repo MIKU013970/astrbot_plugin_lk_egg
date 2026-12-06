@@ -222,7 +222,7 @@ def paint_sheet(width: int, height: int, theme=None,
                 margin: int = 10, radius: int = 22):
     """给自定义画图函数铺「天空渐变 + 羊皮纸卡 + 金边」底。
 
-    返回 (RGB 图, 配色表)。main.py 里的商家卡 / 花种卡等手绘画布
+    返回 (RGB 图, 配色表)。main.py 里的图鉴卡 / 查蛋卡等手绘画布
     统一走这里，和 render_card / render_grid 同一套皮肤。
     """
     Image, ImageDraw, _ = _pil()  # type: ignore[misc]
@@ -608,9 +608,8 @@ def render_card(
     rows  : [(左, 右), ...]                       普通键值行
             左栏为空、右栏是「—— 标题 ——」这类 → 画成分组标题行
     boxes : [(标签, 内容, (r,g,b)), ...]          两列色块（大小头那种）
-    table : {"columns": [...], "items": [...]}    行情表
     head_icons : 标题**前面**的图（精灵图 / 蛋图），最多 4 张
-    tiles : [(图标路径, [说明行...]), ...]         图标格（货架用，说明最多 3 行）
+    tiles : [(图标路径, [说明行...]), ...]         图标格（说明最多 3 行）
     hits  : [(图标路径, 名字, 首行值, [子行...]), ...]
             名字在左栏，图标塞在**名字下面**那块空白里，子行排在右边
     type_badges : [(图标路径, 文字), ...]          标题行下面的系别球（萌系 / 草系…）
@@ -972,7 +971,7 @@ def render_card(
                         font=fonts["正文"], fill=colors["正文"])
             y += hh
 
-    # ---- 图标格（货架）
+    # ---- 图标格
     if tl:
         y += 12
         for i, tile in enumerate(tl):
