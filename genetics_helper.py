@@ -848,14 +848,16 @@ class Genetics:
                     re.fullmatch(r"-?\d+(?:\.\d+)?%?", str(x).strip())
                     for x in tail)
                 return {"error": one["error"], "looks_like": _has_digit}
-            # 配偶按**同一体型**补齐（v2.5.7 修）：
-            #   以前按方向补极值（≥50% → 100，<50% → 0），会拼出「13.64% 身高 +
-            #   100% 体重」这种现实里不存在的组合。现在直接照抄输入的那一组百分位。
+            # 配偶按**方向补极值**（v2.6.1 恢复；「同一体型」那条只对输入的那一只生效）：
+            #   身高 / 体重：≥50% → 100（大块头端）；<50% → 0（小不点端）
+            #   声音：>0 → 100；<0 → -100；=0 → 0
+            # 这样「猴麦仔13.64%」= 自己补成 13.64%/13.64%，配偶补 0%/0%，
+            # 推演的就是「拿这只去和 0% 端的配偶生」的结果。
             _oh = one.get("h")
             _ow = one.get("w")
             _od = one.get("db")
-            _mate_h = float(_oh if _oh is not None else self.DEFAULT_PCT)
-            _mate_w = float(_ow if _ow is not None else self.DEFAULT_PCT)
+            _mate_h = (100.0 if (_oh is None or _oh >= 50) else 0.0)
+            _mate_w = (100.0 if (_ow is None or _ow >= 50) else 0.0)
             if _od is None:
                 _mate_db = self.DEFAULT_DB
             elif _od > 0:
@@ -868,7 +870,7 @@ class Genetics:
                 "name": nm,
                 "h": _mate_h, "w": _mate_w, "db": _mate_db,
                 "h_default": True, "w_default": True, "db_default": True,
-                "notes": [f"配偶按同体型补齐（身高 {_mate_h:g}% / "
+                "notes": [f"配偶按方向补极值（身高 {_mate_h:g}% / "
                           f"体重 {_mate_w:g}% / 声音 {_mate_db:+g}）"],
                 "auto_mate": True,
             }

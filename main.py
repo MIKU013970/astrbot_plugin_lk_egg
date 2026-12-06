@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.6.0"
+VERSION = "2.6.1"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -289,7 +289,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.6.0",
+    "2.6.1",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3621,7 +3621,7 @@ class LkEggPlugin(Star):
     MENU_GEN = (
         "—————— 遗传（子代奖牌）——————\n"
         "洛克 遗传 小夜 母 4.9    一只 + 体重，看能配谁\n"
-        "治愈兔100%              单值身高，配偶自动补齐\n"
+        "治愈兔100%              单值身高（体重按同体型补齐，配偶补极值）\n"
         "治愈兔 100% 100%        身高% + 体重%\n"
         "火红尾 0% 火红尾 0%     两只都写（直接发，不用指令）\n"
         "百分号写 ％ / ﹪ / ٪ 都认"
@@ -3701,7 +3701,7 @@ class LkEggPlugin(Star):
         "例：  洛克 遗传 呆呆铃 公 2.08\n"
         "　　  洛克 遗传 小夜 母 4.9\n\n"
         "也可以直接发（不用指令）：\n"
-        "　　  治愈兔100%          单个数字=身高%，配偶自动补同种满阶\n"
+        "　　  治愈兔100%          单个数字=身高%，体重按同体型补齐、配偶补极值\n"
         "　　  治愈兔0.82          写真实身高（米），自动反推成 %\n"
         "　　  治愈兔 100% 100%    身高% + 体重%\n"
         "　　  治愈兔 100% 火红尾 0%   两只一起写\n"
