@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.6.4"
+VERSION = "2.6.5"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -289,7 +289,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.6.4",
+    "2.6.5",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3945,10 +3945,9 @@ class LkEggPlugin(Star):
                     else "空档" if r.get("height_at_extreme") == "min" else "")
             _tag = f"，{_ext}" if _ext else ""
             lines.append(f"身高　档位 {r.get('hatch_pct', 0):.0f}%"
-                         f"（{r['hatch_h']} m{_tag}）"
-                         f"· 父母平均 {r['child_h_pct_mean']:.2f}%")
+                         f"（{r['hatch_h']} m{_tag}）")
         else:
-            lines.append(f"身高　父母平均 {r['child_h_pct_mean']:.2f}%（无档位数据）")
+            lines.append("身高　无档位数据（该物种缺一阶段身高区间）")
         lines.append(f"体重　{r['child_w_pct_mean']:.2f}%"
                      f"（{r['child_w_pct_lo']:.1f}~{r['child_w_pct_hi']:.1f}）")
         _dist = r.get("egg_w_dist")      # 母本缺蛋尺子时是 None，后面统一判空
@@ -3964,13 +3963,17 @@ class LkEggPlugin(Star):
                     f"{g} g（{p * 100:.1f}%）" for g, p in _dist) + _fr_txt)
             else:
                 # 档数多（蛋尺子大）或全被滤掉：只给范围 + 中心，不刷屏
+                # 范围用 ±2% 包络的两个端点（egg_w_g_lo/hi），不要拿 dist 的
+                # min~max —— 宽尺子时 dist 会被 min_prob 截到中心附近几克，
+                # 中心值反而落在范围外面（v2.6.5 修）
                 _gs = [g for g, _ in _full]
-                _g_lo, _g_hi = min(_gs), max(_gs)
+                _g_lo = r.get("egg_w_g_lo") or min(_gs)
+                _g_hi = r.get("egg_w_g_hi") or max(_gs)
                 _g_mid = r.get("egg_w_g")
                 _fr = self._full_weight_rate(r)
                 _fr_txt = f"，满重率 {_fr * 100:.2f}%" if _fr is not None else ""
                 lines.append(f"蛋重　{_g_mid} g（{_g_lo}~{_g_hi} g，"
-                             f"{len(_full)} 档{_fr_txt}）")
+                             f"{_g_hi - _g_lo + 1} 档{_fr_txt}）")
         else:
             _eg = r.get("egg_w_g")
             _ekg = r.get("child_egg_w_kg")
@@ -3994,13 +3997,18 @@ class LkEggPlugin(Star):
             lines.append("奖牌　" + "　".join(_medals))
 
         # ---- 多代推演（一行式，含声音奖牌代数）----
-        r2 = self._gen_pair(g, b, a) if a["name"] != b["name"] else None
+        # 反向顺序只在两边都能互换性别时才推：只有雌性的当不了父本（v2.6.5）
+        r2 = None
+        if a["name"] != b["name"]:
+            if (self._species_gender(b["name"]) != "female"
+                    and self._species_gender(a["name"]) != "male"):
+                r2 = self._gen_pair(g, b, a)
         if not bool(self._cfg("genetics_predict_enabled", True)):
             lines.append("")
             lines.append(f"—— 公式与实测数据：{SOURCE_BILI_GENETICS} ——")
             return "\n".join(lines)          # 关掉子代预测：只给这一胎的结果
         lines.append("")
-        lines.append("━━━ 多代推演 ━━━")
+        lines.append("━━━ 多代推演 （每代换一个极值配偶，不是同一对反复生）━━━")
         lines.append(f" 父={a['name']}　母={b['name']} ")
         lines.extend(self._gen_line(g, r))
         if r2 is not None:
