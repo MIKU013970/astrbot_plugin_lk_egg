@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.7.0"
+VERSION = "2.7.1"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -297,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.7.0",
+    "2.7.1",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -4160,6 +4160,8 @@ class LkEggPlugin(Star):
                                "edge": bool(_s["at_max"] if _t == "big"
                                             else _s["at_min"]),
                                "ok": bool(_s.get("maybe"))})
+            # 行尾说明：这条推演用的是哪种「默认配偶」（v2.7.1 加上，方便对账）
+            _suffix = f"默认配偶 {_ph:g}%/{_pw:g}%"
             if _g is not None and _g >= 2 and (_g - 1) < len(_chain):
                 _prev = _chain[_g - 2]
                 _now = _chain[_g - 1]
@@ -4167,8 +4169,9 @@ class LkEggPlugin(Star):
                     _cn = "一二三四五六七八九十"
                     _n = _prev["gen"]
                     _ntxt = f"第{_cn[_n - 1]}代" if 1 <= _n <= 10 else f"第{_n}代"
-                    _bits.append(f"（{_ntxt}等效"
-                                 f"{'大块头' if _t == 'big' else '小不点'}）")
+                    _suffix += (f" · {_ntxt}等效"
+                                f"{'大块头' if _t == 'big' else '小不点'}")
+            _bits.append(f"（{_suffix}）")
             out.append(f"{self._gen_tname(_t)}：" + "　".join(_bits))
         return out
 
