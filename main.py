@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.6.5"
+VERSION = "2.6.6"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -289,7 +289,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.6.5",
+    "2.6.6",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3884,11 +3884,8 @@ class LkEggPlugin(Star):
         _fmt = lambda x: (f"身高 {_num(x['h'])}%{'（默认）' if x['h_default'] else ''}"
                           f"　体重 {_num(x['w'])}%{'（默认）' if x['w_default'] else ''}"
                           f"　声音 {x['db']}{'（默认）' if x['db_default'] else ''}")
-        _gn_mate = str((b or {}).get("gender_note") or (a or {}).get("gender_note") or "")
         a, b, _gn, _calc_ok = self._fix_genetics_roles(g, a, b)
         lines.append(f"🧬 遗传 · {a['name']} × {b['name']}")
-        if _gn_mate and _gn_mate not in _gn:
-            lines.insert(1, _gn_mate)
         lines.extend(_gn)
         if not _calc_ok:
             return "\n".join(lines)
@@ -3910,17 +3907,6 @@ class LkEggPlugin(Star):
         # 输出只留「父 / 母 / 蛋组 / 子代 / 推演」，解析过程那些说明（反推行、
         # 「带 % 按身高% 处理」「体重按同一体型补齐」「配偶按方向补极值」）不再打，
         # 需要原理看 更新说明/CHANGELOG 就行（v2.6.3 按用户要求精简）。
-        # 身高% 与体重% 是同一个「体型百分位」的两种显示（源 skill 实测 corr=0.997，
-        # 90.8% 的个体两者差在 ±5pp 内）。差太多说明这组输入现实中不存在，提示一下。
-        for _x in (a, b):
-            try:
-                _d = abs(float(_x["h"]) - float(_x["w"]))
-            except (TypeError, ValueError):
-                continue
-            if _d > 15:
-                lines.append(f"⚠ {_x['name']}：身高 {_x['h']:g}% 与体重 {_x['w']:g}% "
-                             f"相差 {_d:.0f}pp —— 身高和体重是同一个体型，"
-                             f"现实里不会有这种组合")
         _nb = [x["name"] for x in (a, b) if not g.breedable(x["name"])]
         if _nb:
             lines.append(f"⚠ {'、'.join(dict.fromkeys(_nb))} 源数据标了不可繁殖")
@@ -4008,7 +3994,7 @@ class LkEggPlugin(Star):
             lines.append(f"—— 公式与实测数据：{SOURCE_BILI_GENETICS} ——")
             return "\n".join(lines)          # 关掉子代预测：只给这一胎的结果
         lines.append("")
-        lines.append("━━━ 多代推演 （每代换一个极值配偶，不是同一对反复生）━━━")
+        lines.append("━━━ 多代推演 ━━━")
         lines.append(f" 父={a['name']}　母={b['name']} ")
         lines.extend(self._gen_line(g, r))
         if r2 is not None:
