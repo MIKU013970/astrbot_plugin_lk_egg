@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.6.3"
+VERSION = "2.6.4"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -289,7 +289,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.6.3",
+    "2.6.4",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3938,10 +3938,17 @@ class LkEggPlugin(Star):
         lines.append("")
         lines.append("━━━ 子代 ━━━")
         if r.get("hatch_h") is not None:
-            lines.append(f"身高　{r['child_h_pct_mean']:.2f}% → 孵出 {r['hatch_h']} m"
-                         f"（档位 {r.get('hatch_pct', 0):.0f}%）")
+            # 「档位」才是子代**实际**孵出的身高%（游戏里量出来的那个），
+            # 「父母平均」只是公式中间值 —— 量化会把它抬到满档/空档，
+            # 奖牌和「等效」都按档位判，所以档位放前面（v2.6.4）。
+            _ext = ("满档" if r.get("height_at_extreme") == "max"
+                    else "空档" if r.get("height_at_extreme") == "min" else "")
+            _tag = f"，{_ext}" if _ext else ""
+            lines.append(f"身高　档位 {r.get('hatch_pct', 0):.0f}%"
+                         f"（{r['hatch_h']} m{_tag}）"
+                         f"· 父母平均 {r['child_h_pct_mean']:.2f}%")
         else:
-            lines.append(f"身高　{r['child_h_pct_mean']:.2f}%")
+            lines.append(f"身高　父母平均 {r['child_h_pct_mean']:.2f}%（无档位数据）")
         lines.append(f"体重　{r['child_w_pct_mean']:.2f}%"
                      f"（{r['child_w_pct_lo']:.1f}~{r['child_w_pct_hi']:.1f}）")
         _dist = r.get("egg_w_dist")      # 母本缺蛋尺子时是 None，后面统一判空
