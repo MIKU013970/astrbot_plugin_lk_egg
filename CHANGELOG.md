@@ -1,5 +1,25 @@
 # 更新日志
 
+## v2.8.1
+
+### 插件更新：把 asset_store 里控制台的死代码删干净
+
+v2.6.0 去掉控制台时，`asset_store.py` 只把 `console_base` 传成空串（代码短路、不真连），
+但 `_from_console()` / `console_guard` / `console_base` 这些还在。现在彻底删掉：
+
+- `AssetStore.__init__` 去掉 `console_base` / `console_guard` 两个参数（`main.py` 调用同步改）
+- 删除 `_from_console()`（`{api_base}/api/plugin-assets/zip` 那一路）
+- `ensure()` 只剩 `asset_url` 一个来源；失败提示改成「没配 asset_url（或拉取失败）」
+- 文件头注释同步（不再写「两条路」）
+- 顺手清掉 pyflakes 报的两个无用变量（`pet` / `old`，来自恢复的 rocom 代码）
+
+现在 `main.py` / `asset_store.py` 里搜 `console`、`8777`、`_from_console` 都**零命中**
+（只有一行注释说明历史）。
+
+### 页面更新
+
+无
+
 ## v2.8.0
 
 ### 插件更新：把「查 UID」单独加回来（走洛克魔法书，不经控制台）

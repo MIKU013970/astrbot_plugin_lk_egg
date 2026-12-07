@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.8.0"
+VERSION = "2.8.1"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -300,7 +300,7 @@ _ROCOM_CACHE_PATH = _data_dir() / "rocom_roles.json"
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.8.0",
+    "2.8.1",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -315,7 +315,6 @@ class LkEggPlugin(Star):
             if am is not None:
                 self.assets = am.AssetStore(
                     data_root=_data_dir(), plugin_dir=_PLUGIN_DIR,
-                    console_base="",
                     asset_url=str(self._cfg("asset_url", "") or ""),
                     timeout=10.0,
                     logger=logger)
@@ -5511,8 +5510,6 @@ class LkEggPlugin(Star):
             (player.get("home_info") if isinstance(player.get("home_info"), dict) else {})
         brief = card.get("player_card_brief_info") if isinstance(
             card.get("player_card_brief_info"), dict) else {}
-        pet = brief.get("card_pet_info") if isinstance(
-            brief.get("card_pet_info"), dict) else {}
         out: List[tuple] = []
 
         def add(label: str, val: Any, ts: bool = False, unit: str = "") -> None:
@@ -5710,7 +5707,6 @@ class LkEggPlugin(Star):
                     fields = self._rocom_fields({"card": card})
                     if fields:
                         c = self._rocom_cache()
-                        old = (c.get(gid) or {}).get("fields") or []
                         c[gid] = {"at": time.time(), "fields": fields, "full": False}
                         self._rocom_save(c)
             except Exception as e:

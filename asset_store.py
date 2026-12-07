@@ -6,10 +6,9 @@
     包体只留 `icons/index.json`（名字→slug 映射，17 KB），
     PNG 在**首次运行时**一次性拉一个 zip 解到 data/icons/，之后永久命中本地缓存。
 
-取素材的两条路（按顺序，全失败就降级成没有图标，不影响文字/版面）：
-    1. 蛋神助手控制台 `{api_base}/api/plugin-assets/zip` —— 本机，最快；
-       控制台可以预先把 wiki / 官方资源全部下好（“先把模型全部下载”就在这一步）。
-    2. 配置里的 `asset_url`（GitHub Release 的 icons.zip 之类）—— v2.6.0 起只剩这一条。
+取素材只有一条路（失败就降级成没有图标，不影响文字/版面）：
+    配置里的 `asset_url`（GitHub Release 的 icons.zip 之类）。
+    v2.6.0 起不再连蛋神助手控制台；v2.8.1 把 `_from_console()` 等死代码也删了。
 
 设计要点：
     * 只发**一个** zip 请求，不做 1500 次小请求；
@@ -23,9 +22,9 @@ import asyncio
 import json
 import time
 import zipfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 #: 包内只保留这个文件（名字 → slug 的映射）
 INDEX_NAME = "index.json"
@@ -60,19 +59,13 @@ class AssetStore:
     """图标缓存仓库。只管「文件在不在」「要不要拉一次」。"""
 
     def __init__(self, data_root: Path, plugin_dir: Path,
-                 console_base: str = "http://127.0.0.1:8777",
                  asset_url: str = "", timeout: float = 10.0,
-                 logger: Any = None,
-                 console_guard: Optional[Callable[[], bool]] = None) -> None:
+                 logger: Any = None) -> None:
         self.data_root = Path(data_root)          # 一般是插件 data/ 目录
         self.plugin_dir = Path(plugin_dir)        # 插件安装目录（包内 icons/index.json 在这）
-        self.console_base = (console_base or "").rstrip("/")
         self.asset_url = (asset_url or "").strip()
         self.timeout = float(timeout)
         self.logger = logger
-        #: 控制台可用性探针。市场暂停 / 控制台已被判定不可达时返回 False，
-        #: 直接跳过控制台这一路，省掉一次 10 秒的等待。asset_url 兜底照常走。
-        self.console_guard = console_guard
         self._lock = asyncio.Lock()
         self._done = False
 
@@ -124,8 +117,7 @@ class AssetStore:
                                  source=str(m.get("source") or "cache"))
 
             errors: List[str] = []
-            for name, getter in (("控制台", self._from_console),
-                                 ("asset_url", self._from_url)):
+            for name, getter in (("asset_url", self._from_url),):
                 try:
                     data = await getter()
                 except Exception as e:
@@ -139,7 +131,7 @@ class AssetStore:
                     return st
                 errors.append(f"{name}: {st.message}")
 
-            msg = "；".join(errors) if errors else "控制台与 asset_url 都不可用"
+            msg = "；".join(errors) if errors else "没配 asset_url（或拉取失败）"
             self._warn(f"[素材] 同步失败：{msg}")
             return SyncStats(ok=False, message=msg)
 
@@ -194,18 +186,6 @@ class AssetStore:
                 shutil.rmtree(tmp, ignore_errors=True)
             except Exception:
                 pass
-
-    async def _from_console(self) -> Optional[bytes]:
-        if not self.console_base:
-            return None
-        if self.console_guard is not None:
-            try:
-                if not self.console_guard():
-                    return None
-            except Exception:
-                return None
-        url = f"{self.console_base}/api/plugin-assets/zip"
-        return await self._http_get(url)
 
     async def _from_url(self) -> Optional[bytes]:
         if not self.asset_url:
