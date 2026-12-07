@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.6.6"
+VERSION = "2.7.0"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -230,6 +230,14 @@ SOURCE_WIKI_URL = "biligame wiki https://wiki.biligame.com/nrc"
 
 #: 遗传计算的公式与实测数据出处
 SOURCE_BILI_GENETICS = "B站 Glacier625"
+
+
+def _g2kg(g: Any) -> str:
+    """克 → kg 的显示文本（4269 → "4.269"，22048 → "22.048"）。"""
+    try:
+        return f"{round(float(g) / 1000.0, 3):g}"
+    except (TypeError, ValueError):
+        return str(g)
 
 
 def _cand_dirs() -> List[Path]:
@@ -289,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.6.6",
+    "2.7.0",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3946,7 +3954,7 @@ class LkEggPlugin(Star):
                 _fr = self._full_weight_rate(r)
                 _fr_txt = f"　满重率 {_fr * 100:.2f}%" if _fr is not None else ""
                 lines.append("蛋重　" + "　".join(
-                    f"{g} g（{p * 100:.1f}%）" for g, p in _dist) + _fr_txt)
+                    f"{_g2kg(g)} kg（{p * 100:.1f}%）" for g, p in _dist) + _fr_txt)
             else:
                 # 档数多（蛋尺子大）或全被滤掉：只给范围 + 中心，不刷屏
                 # 范围用 ±2% 包络的两个端点（egg_w_g_lo/hi），不要拿 dist 的
@@ -3958,13 +3966,14 @@ class LkEggPlugin(Star):
                 _g_mid = r.get("egg_w_g")
                 _fr = self._full_weight_rate(r)
                 _fr_txt = f"，满重率 {_fr * 100:.2f}%" if _fr is not None else ""
-                lines.append(f"蛋重　{_g_mid} g（{_g_lo}~{_g_hi} g，"
+                lines.append(f"蛋重　{_g2kg(_g_mid)} kg"
+                             f"（{_g2kg(_g_lo)}~{_g2kg(_g_hi)} kg，"
                              f"{_g_hi - _g_lo + 1} 档{_fr_txt}）")
         else:
             _eg = r.get("egg_w_g")
             _ekg = r.get("child_egg_w_kg")
             if _eg is not None:
-                lines.append(f"蛋重　{_eg} g")
+                lines.append(f"蛋重　{_g2kg(_eg)} kg")
             elif _ekg is not None:
                 lines.append(f"蛋重　{_ekg} kg")
             else:
@@ -4388,7 +4397,8 @@ class LkEggPlugin(Star):
                     _glo = r.get("egg_w_g_lo")
                     _ghi = r.get("egg_w_g_hi")
                     if _g is not None and _glo is not None and _ghi is not None:
-                        bits.append(f"蛋重 {_g} g（{_glo}~{_ghi} g）")
+                        bits.append(f"蛋重 {_g2kg(_g)} kg"
+                                    f"（{_g2kg(_glo)}~{_g2kg(_ghi)} kg）")
                     elif _egg is not None:
                         bits.append(f"蛋重 {_egg} kg")
                 lines.append(f"{i}. {r['mother'] if gender == '公' else r['father']}"
