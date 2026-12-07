@@ -705,10 +705,11 @@ class Genetics:
             elif self.fits_weight(name, v):
                 w, _conv = self.value_to_pct(name, v, "w")
                 notes.append("按体重处理" + (f"（{v:g} kg → {w:.2f}%）" if _conv else ""))
-            elif single_as_height and 0 <= v <= 100:
-                # 新口径：只有一只精灵 + 单个数字 → 身高%（和「治愈兔100%」同一套）
+            elif 0 <= v <= 100:
+                # v2.7.9：裸数字 0~100 优先按身高%（以前会被当成声音）。
+                # 要写声音就放到第 3 个数，或者写负数（-30）。
                 h = v
-                notes.append(f"单个数字按身高%处理（{h:g}%）")
+                notes.append(f"裸数字按身高%处理（{h:g}%）")
             elif self.is_voice(v):
                 db = v
                 notes.append("按声音处理")

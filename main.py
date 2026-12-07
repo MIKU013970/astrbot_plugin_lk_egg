@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.7.8"
+VERSION = "2.7.9"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -297,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.7.8",
+    "2.7.9",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3753,7 +3753,8 @@ class LkEggPlugin(Star):
         "—————— 其它 ——————\n"
         "帮助 / 菜单              看这张卡片\n"
         "诊断图标 蹦蹦种子        这个形态用的是哪几张图\n"
-        "回复默认都是图片         配置里关掉 reply_as_image 就发文字"
+        "回复默认都是图片         配置里关掉 reply_as_image 就发文字\n"
+        f"版本                     v{VERSION}（市集推送/查ID/查UID/花种已删）"
     )
 
     #: 完整版菜单（所有本地功能都在，不按权限裁剪）
