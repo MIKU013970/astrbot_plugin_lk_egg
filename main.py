@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.7.6"
+VERSION = "2.7.7"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -297,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.7.6",
+    "2.7.7",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -4172,7 +4172,9 @@ class LkEggPlugin(Star):
         _rows.sort(key=lambda x: (x[0], x[1]))
         # 显式两只：只留最近的那一边（「数据已经有一个目标」就别再列另一头）
         if not both:
-            _rows = _rows[:1]
+            # 只留最近的一边；两边一样近就都留（v2.7.7）
+            _best = _rows[0][0]
+            _rows = [r for r in _rows if r[0] == _best]
         out = [x[2] for x in _rows]
         return out
 
