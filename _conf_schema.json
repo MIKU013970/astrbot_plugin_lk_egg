@@ -205,5 +205,23 @@
     "type": "bool",
     "default": true,
     "hint": "打开后「治愈兔100%」「治愈兔0.82」都能直接算：单个数字 = 身高%，写米就自动反推成 %，另一项（体重%）按同一体型补齐，配偶也按同体型补齐。关掉回到老口径：单只精灵至少要两个数字"
+  },
+  "rocom_api_key": {
+    "description": "查 UID 用的 rocom API Key（洛克魔法书）",
+    "type": "string",
+    "default": "",
+    "hint": "在 https://rocom.shallow.ink 申请。填了才启用「UID 503671642」查角色（注册时间/家园/收集度）。这个 key 只发给 wegame.shallow.ink，不经过市集控制台。"
+  },
+  "rocom_api_base": {
+    "description": "rocom 接口地址（一般不用改）",
+    "type": "string",
+    "default": "https://wegame.shallow.ink",
+    "hint": "洛克魔法书的接口域名；换镜像时才改"
+  },
+  "uid_recall_seconds": {
+    "description": "查 UID 结果多少秒后自动撤回（0 = 不撤回）",
+    "type": "int",
+    "default": 0,
+    "hint": "填 60 表示 60 秒后撤回；需要机器人有撤回权限"
   }
 }
