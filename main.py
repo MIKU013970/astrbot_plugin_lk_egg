@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.7.1"
+VERSION = "2.7.2"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -297,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.7.1",
+    "2.7.2",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -4032,10 +4032,14 @@ class LkEggPlugin(Star):
         return g.pair(_f, _m, noise=_nz)
 
     def _gen_line(self, g: Any, r: Dict[str, Any]) -> List[str]:
-        """一行式推演：大块头/小不点各一行，后面带 100 和 −100 的声音代数。"""
+        """一行式推演（紧凑）：小不点在前、大块头在后。
+
+        格式：`小不点 5代 小婉5代 配0/0 · 4代等效`
+          名称  代数  组合奖牌 默认配偶  等效提示
+        """
         out: List[str] = []
         _db0 = int(r.get("child_db", 0) or 0)
-        for _t in ("big", "small"):
+        for _t in ("small", "big"):
             _ph, _pw = (100.0, 100.0) if _t == "big" else (0.0, 0.0)
             _base = r.get("child_species") or ""
             # 起点用**子代真实孵出的身高%**（hatch_pct），不要用父母平均的那个中间值：
@@ -4070,88 +4074,49 @@ class LkEggPlugin(Star):
             # 声音单独推演（配偶固定「同种满阶」= 100 dB）：
             #   ⌊(x + 100)/2⌋ 只会往 100 收敛，几代到 96 就是声音奖牌的代数。
             #   粗嗓门：配偶是 +100，压不下来 —— 只有子代本身 ≤−96 才算（0 代）。
-            _gr = 0 if _db0 <= -96 else None
 
             # 体重奖牌代数（原有逻辑，不动）
             # gi["gen"] 为 None 有两种：① 母本 base 压根没档位数据 ② 20 代内没堆到
             _has_stage = bool((g.get(_base) or {}).get("h_stage1"))
-            if _g is not None:
-                _bits = [f"第{_g}代"]
-            else:
-                _bits = ["缺档位数据" if not _has_stage else "20代内未达"]
 
             # 声音**跟着迭代**：每代和「离 0 更远」的那个亲本生（搭档固定）。
-            #   91 + 100 → 子代 95（第1代，不够 96）
-            #   → 再和 100 生 97（第2代，达标）
+            #   91 + 100 → 子代 95 → 再和 100 生 97 … 收敛到 100
             #   双方 −100 → 搭档也是 −100，子代恒定 −100，不会变正。
             _fa_db = int(r.get("father_db") or 0)
             _mo_db = int(r.get("mother_db") or 0)
             # 父母一正一负时，子代声音卡在中间 —— 两种牌子都要判
             _mixed = (_fa_db > 0 > _mo_db) or (_fa_db < 0 < _mo_db)
             _pdb = _fa_db if abs(_fa_db) >= abs(_mo_db) else _mo_db
+
+            # 组合奖牌：大块头/小不点 × 婉转声/粗嗓门 = 大婉/大粗/小婉/小粗
+            _cname = ""
+            _cg = None
             if _mixed:
-                # 一正一负：往两端各算一条
                 _vp, _gp = g.voice_iter(_db0, 100)
                 _vn, _gn = g.voice_iter(_db0, -100)
-                _parts = []
-                for _vv, _gg in ((_vp, _gp), (_vn, _gn)):
-                    if _vv is not None:
-                        _gr = (_gg or 0) + 1
-                        _parts.append(f"{_vv}dB ✓"
-                                      + ("" if _gr <= 1 else f"（第{_gr}代够）"))
-                _v_snd, _sg, _snd_ok = (_vp, _gp, bool(_parts))
-                if _parts:
-                    _bits.append(" / ".join(_parts))
+                _names: List[str] = []
+                _cgs: List[int] = []
+                if _vp is not None:
+                    _names.append("大婉" if _t == "big" else "小婉")
+                    _cgs.append((_gp or 0) + 1)
+                if _vn is not None:
+                    _names.append("大粗" if _t == "big" else "小粗")
+                    _cgs.append((_gn or 0) + 1)
+                _snd_ok = bool(_names)
+                if _g is not None and _names:
+                    _cname = "/".join(_names)
+                    _cg = max([_g] + _cgs)
             else:
                 _v_snd, _sg = g.voice_iter(_db0, _pdb)
                 _snd_ok = _v_snd is not None
-                if _snd_ok:
-                    _sg_real = (_sg or 0) + 1
-                    _bits.append(f"{_v_snd}dB ✓"
-                                 + ("" if _sg_real <= 1 else f"（第{_sg_real}代够）"))
-
-            # 组合奖牌按声音方向四选一（源 skill）：
-            #   大块头+婉转声=大婉　大块头+粗嗓门=大粗
-            #   小不点+婉转声=小婉　小不点+粗嗓门=小粗
-            _pos_name = "大婉" if _t == "big" else "小婉"
-            _neg_name = "大粗" if _t == "big" else "小粗"
-            _fallback = ("大块头双牌" if _t == "big" else "小不点双牌")
-            if _mixed:
-                # 一正一负：两个方向都可能可达 → 组合名都列出来
-                _names = []
-                _cgs = []
-                if _vp is not None:
-                    _names.append(_pos_name)
-                    _cgs.append((_gp or 0) + 1)
-                if _vn is not None:
-                    _names.append(_neg_name)
-                    _cgs.append((_gn or 0) + 1)
-                _cname = " / ".join(_names) if _names else _fallback
-                if _g is not None and _names:
-                    _cg = max([_g] + _cgs)
-                    _bits.append(f"→ {_cname} 第{_cg}代 ✓")
-                else:
-                    _bits.append(f"→ {_cname} 不可达")
-            else:
-                if _snd_ok and _v_snd >= 96:
-                    _cname = _pos_name
-                elif _snd_ok and _v_snd <= -96:
-                    _cname = _neg_name
-                else:
-                    _cname = _fallback
-                # 双牌 = 体型代数（声音这一项要么 0 代，要么永远没有）
-                if _g is not None and _snd_ok:
+                if _snd_ok and _g is not None:
+                    _up = _v_snd >= 96
+                    _cname = (("大婉" if _up else "大粗") if _t == "big"
+                              else ("小婉" if _up else "小粗"))
                     _cg = max(_g, (_sg or 0) + 1)
-                    _bits.append(f"→ {_cname} 第{_cg}代 ✓")
-                else:
-                    _bits.append(f"→ {_cname} 不可达")
+
             # 「等效达标」提示：**只有「下一代真的能出牌」才算**（v2.5.6 修）
-            #
-            # 老口径：只要某一代身高到了端（满档 / 空档）就挂「（第N代等效大块头）」，
-            #   哪怕它再配一代也出不了牌（例：这一胎身高满档、体重 91.5% → 老代码写
-            #   「第一代等效」，但下面推演说第 3 代才带牌，自相矛盾）。
-            # 新口径：等效的那一只 = **紧挨着带牌那一代的前一代**，
-            #   而且它自己确实「身高到端 + 体重没过线」。这样就等价于「下一代能出」。
+            # 等效的那一只 = 紧挨着带牌那一代的前一代，且它自己「身高到端 + 体重没过线」。
             _this_at_edge = (r.get("height_at_extreme") == ("max" if _t == "big"
                                                            else "min"))
             _chain = [{"gen": 1, "edge": _this_at_edge, "ok": _this_ok}]
@@ -4160,19 +4125,31 @@ class LkEggPlugin(Star):
                                "edge": bool(_s["at_max"] if _t == "big"
                                             else _s["at_min"]),
                                "ok": bool(_s.get("maybe"))})
-            # 行尾说明：这条推演用的是哪种「默认配偶」（v2.7.1 加上，方便对账）
-            _suffix = f"默认配偶 {_ph:g}%/{_pw:g}%"
+            _eq_txt = ""
             if _g is not None and _g >= 2 and (_g - 1) < len(_chain):
                 _prev = _chain[_g - 2]
                 _now = _chain[_g - 1]
                 if _now["ok"] and _prev["edge"] and not _prev["ok"]:
                     _cn = "一二三四五六七八九十"
                     _n = _prev["gen"]
-                    _ntxt = f"第{_cn[_n - 1]}代" if 1 <= _n <= 10 else f"第{_n}代"
-                    _suffix += (f" · {_ntxt}等效"
-                                f"{'大块头' if _t == 'big' else '小不点'}")
-            _bits.append(f"（{_suffix}）")
-            out.append(f"{self._gen_tname(_t)}：" + "　".join(_bits))
+                    _ntxt = f"{_cn[_n - 1]}代" if 1 <= _n <= 10 else f"{_n}代"
+                    _eq_txt = f"{_ntxt}等效"
+
+            # ---- 组一行（紧凑，不换行）----
+            # 例：小不点 5代 小婉5代 配0/0 · 4代等效
+            _bits: List[str] = []
+            if _g is not None:
+                _bits.append(f"{_g}代")
+            else:
+                _bits.append("缺档位" if not _has_stage else "20代未达")
+            if _cg is not None:
+                _bits.append(f"{_cname}{_cg}代")
+            else:
+                _bits.append("双牌✗")
+            _bits.append(f"配{_ph:g}/{_pw:g}")
+            if _eq_txt:
+                _bits.append(f"·{_eq_txt}")
+            out.append(f"{self._gen_tname(_t)} " + " ".join(_bits))
         return out
 
     @staticmethod
