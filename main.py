@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.7.2"
+VERSION = "2.7.3"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -297,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.7.2",
+    "2.7.3",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3928,6 +3928,12 @@ class LkEggPlugin(Star):
                 lines.append(f"蛋组交集　{'/'.join(sorted(_ea & _eb))}")
 
         r = self._gen_pair(g, a, b)
+        # 反向顺序只在两边都能互换性别时才推：只有雌性的当不了父本（v2.6.5）
+        r2 = None
+        if a["name"] != b["name"]:
+            if (self._species_gender(b["name"]) != "female"
+                    and self._species_gender(a["name"]) != "male"):
+                r2 = self._gen_pair(g, b, a)
 
         lines.append("")
         lines.append("━━━ 子代 ━━━")
@@ -3990,14 +3996,18 @@ class LkEggPlugin(Star):
             _medals.append(f"大块头 {r['p_big'] * 100:.1f}%")
         if _medals:
             lines.append("奖牌　" + "　".join(_medals))
+        elif r2 is not None:
+            # 母本决定子代物种 → 反过来配，身高尺子不一样，可能就有牌了
+            _m2 = []
+            if r2.get("p_small", 0) > 0:
+                _m2.append(f"小不点 {r2['p_small'] * 100:.1f}%")
+            if r2.get("p_big", 0) > 0:
+                _m2.append(f"大块头 {r2['p_big'] * 100:.1f}%")
+            if _m2:
+                lines.append(f"反向（父={b['name']} 母={a['name']}）"
+                             + "　".join(_m2))
 
         # ---- 多代推演（一行式，含声音奖牌代数）----
-        # 反向顺序只在两边都能互换性别时才推：只有雌性的当不了父本（v2.6.5）
-        r2 = None
-        if a["name"] != b["name"]:
-            if (self._species_gender(b["name"]) != "female"
-                    and self._species_gender(a["name"]) != "male"):
-                r2 = self._gen_pair(g, b, a)
         if not bool(self._cfg("genetics_predict_enabled", True)):
             lines.append("")
             lines.append(f"—— 公式与实测数据：{SOURCE_BILI_GENETICS} ——")
