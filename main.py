@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.7.3"
+VERSION = "2.7.4"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -297,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.7.3",
+    "2.7.4",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -4048,6 +4048,7 @@ class LkEggPlugin(Star):
           名称  代数  组合奖牌 默认配偶  等效提示
         """
         out: List[str] = []
+        _rows: List[tuple] = []
         _db0 = int(r.get("child_db", 0) or 0)
         for _t in ("small", "big"):
             _ph, _pw = (100.0, 100.0) if _t == "big" else (0.0, 0.0)
@@ -4159,7 +4160,12 @@ class LkEggPlugin(Star):
             _bits.append(f"配{_ph:g}/{_pw:g}")
             if _eq_txt:
                 _bits.append(f"·{_eq_txt}")
-            out.append(f"{self._gen_tname(_t)} " + " ".join(_bits))
+            # 离哪边近就排前面（代数小 = 更近；没达标按最远算）
+            _rows.append(((_g if _g is not None else 999),
+                          0 if _t == "small" else 1,
+                          f"{self._gen_tname(_t)} " + " ".join(_bits)))
+        _rows.sort(key=lambda x: (x[0], x[1]))
+        out = [x[2] for x in _rows]
         return out
 
     @staticmethod
