@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.7.4"
+VERSION = "2.7.5"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -297,7 +297,7 @@ def _data_dir() -> Path:
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.7.4",
+    "2.7.5",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -4015,11 +4015,12 @@ class LkEggPlugin(Star):
         lines.append("")
         lines.append("━━━ 多代推演 ━━━")
         lines.append(f" 父={a['name']}　母={b['name']} ")
-        lines.extend(self._gen_line(g, r))
+        _auto = bool((a or {}).get("auto_mate") or (b or {}).get("auto_mate"))
+        lines.extend(self._gen_line(g, r, both=_auto))
         if r2 is not None:
             lines.append("")
             lines.append(f" 父={b['name']}　母={a['name']} ")
-            lines.extend(self._gen_line(g, r2))
+            lines.extend(self._gen_line(g, r2, both=_auto))
 
         lines.append("")
         lines.append(f"—— 公式与实测数据：{SOURCE_BILI_GENETICS} ——")
@@ -4041,8 +4042,12 @@ class LkEggPlugin(Star):
             _nz = 3.0
         return g.pair(_f, _m, noise=_nz)
 
-    def _gen_line(self, g: Any, r: Dict[str, Any]) -> List[str]:
-        """一行式推演（紧凑）：小不点在前、大块头在后。
+    def _gen_line(self, g: Any, r: Dict[str, Any],
+                  both: bool = True) -> List[str]:
+        """一行式推演（紧凑）。`both=False` 时只保留「这一胎已经带牌」的方向。
+
+        单只精灵（自动补配偶）→ both=True，大小块头都显示；
+        显式两只 → both=False：这一胎已经是大块头就只写大块头，已经小不点就只写小不点。
 
         格式：`小不点 5代 小婉5代 配0/0 · 4代等效`
           名称  代数  组合奖牌 默认配偶  等效提示
@@ -4050,7 +4055,18 @@ class LkEggPlugin(Star):
         out: List[str] = []
         _rows: List[tuple] = []
         _db0 = int(r.get("child_db", 0) or 0)
-        for _t in ("small", "big"):
+        _targets = ["small", "big"]
+        if not both:
+            _hit = []
+            if (r.get("height_at_extreme") == "max"
+                    and (r.get("p_big") or 0) > 0):
+                _hit.append("big")
+            if (r.get("height_at_extreme") == "min"
+                    and (r.get("p_small") or 0) > 0):
+                _hit.append("small")
+            if _hit:
+                _targets = [t for t in _targets if t in _hit]
+        for _t in _targets:
             _ph, _pw = (100.0, 100.0) if _t == "big" else (0.0, 0.0)
             _base = r.get("child_species") or ""
             # 起点用**子代真实孵出的身高%**（hatch_pct），不要用父母平均的那个中间值：
