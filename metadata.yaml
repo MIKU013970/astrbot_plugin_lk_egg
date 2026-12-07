@@ -4,7 +4,7 @@ desc: >-
   输入精灵名字或「身高/体重」查出这是什么蛋，带真实孵化概率；
   异色名单（网格图/文字）、蛋组/系别池/技能、子代奖牌遗传推演。
   v2.6.0 起删掉市集控制台相关的推送/商家/花种/名单功能，全部功能本地可用。
-version: 2.7.5
+version: 2.7.6
 author: MIKU013970 & DeepSeek
 repo: https://github.com/MIKU013970/astrbot_plugin_lk_egg
 short_desc: 查精灵蛋 · 异色名单 · 遗传推演
