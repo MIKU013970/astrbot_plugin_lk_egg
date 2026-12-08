@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.8.6"
+VERSION = "2.8.7"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -300,7 +300,7 @@ _ROCOM_CACHE_PATH = _data_dir() / "rocom_roles.json"
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.8.6",
+    "2.8.7",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -536,26 +536,26 @@ class LkEggPlugin(Star):
 
     RIDE_MAP: Optional[Dict[str, bool]] = None
 
-    def _ride_map(self) -> Dict[str, bool]:
-        """wiki /ride 真值表（ride_map.json，537 只）。"""
+    def _tongcheng_map(self) -> Dict[str, bool]:
+        """同乘特长表（tongcheng_map.json，537 只）。同乘=特长，不是「可骑乘」。"""
         if self.RIDE_MAP is None:
             self.RIDE_MAP = {}
             try:
-                d = json.loads((_PLUGIN_DIR / "ride_map.json").read_text(encoding="utf-8"))
-                self.RIDE_MAP = {str(k): bool(v) for k, v in (d.get("ride") or {}).items()}
+                d = json.loads((_PLUGIN_DIR / "tongcheng_map.json").read_text(encoding="utf-8"))
+                self.RIDE_MAP = {str(k): bool(v) for k, v in (d.get("同乘") or {}).items()}
             except Exception as e:                       # noqa: BLE001
-                logger.warning(f"[同乘] ride_map.json 读取失败: {type(e).__name__}: {e}")
+                logger.warning(f"[同乘] tongcheng_map.json 读取失败: {type(e).__name__}: {e}")
         return self.RIDE_MAP
 
-    def _ride_of(self, name: Any, rec: Any = None) -> Optional[bool]:
+    def _tongcheng_of(self, name: Any, rec: Any = None) -> Optional[bool]:
         """同乘：先看 ranges 的「同乘」，没有再查 pets 表的 ride（v2.8.5）。
 
         两个数据源覆盖范围不一样：ranges 只有图鉴里那批，赛季/异色里不少精灵
         只出现在 pets.json，不给兜底的话卡片上就没有「可同乘」标签。
         """
         nm = str(name or "").strip()
-        if nm in self._ride_map():           # 最新 wiki 真值优先
-            return self._ride_map()[nm]
+        if nm in self._tongcheng_map():           # 最新 wiki 真值优先
+            return self._tongcheng_map()[nm]
         if isinstance(rec, dict) and rec.get("同乘") is not None:
             return bool(rec["同乘"])
         info = (self._pets_table() or {}).get(nm) or {}
@@ -804,9 +804,9 @@ class LkEggPlugin(Star):
                 head += f" · 区间 {bins}"
 
         _types = self._types_of(str(r.get("精灵") or ""))
-        _ride = self._ride_of(r.get("精灵"), r)
+        _ride = self._tongcheng_of(r.get("精灵"), r)
         if _ride is None and isinstance(first, dict):
-            _ride = self._ride_of(first.get("精灵") or r.get("精灵"), first)
+            _ride = self._tongcheng_of(first.get("精灵") or r.get("精灵"), first)
         lines = [head,
                  f"蛋组：{r['蛋组']}",
                  f"公母比例：{r.get('公母') or '未知'}"]
@@ -2251,7 +2251,7 @@ class LkEggPlugin(Star):
                             + [nm]):
                 if not _nm_try:
                     continue
-                ride = self._ride_of(_nm_try, sp.get(_nm_try))
+                ride = self._tongcheng_of(_nm_try, sp.get(_nm_try))
                 if ride is not None:
                     break
             for r in members:
@@ -3074,7 +3074,7 @@ class LkEggPlugin(Star):
                               "fg": tag_fg or sub_fg or tone, "bg": "#FFFFFF"})
             ride = grp.get("ride")
             if ride is None:
-                ride = self._ride_of(grp.get("name") or nm)
+                ride = self._tongcheng_of(grp.get("name") or nm)
             if ride_mode == "both" and ride is not None:
                 tags.append(g.tag("可同乘" if ride else "不可同乘",
                                   "ride" if ride else "noride"))
