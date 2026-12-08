@@ -641,9 +641,11 @@ class Genetics:
         items: List[Tuple[float, bool]] = []
         for t in toks:
             s = normalize_pct(t).strip()
+            if not s:                      # 空 token（换行/多余空格切出来的）直接跳过
+                continue
             # 支持连写：0%1.37%  →  0% + 1.37%
             # 纯符号（#, +, /, 、 等）直接跳过，别把整条搞成错误
-            if s and not any(ch.isalnum() or ch in ".%" or "\u4e00" <= ch <= "\u9fff" for ch in s):
+            if not any(ch.isalnum() or ch in ".%" or "\u4e00" <= ch <= "\u9fff" for ch in s):
                 continue
             _parts = re.findall(r"-?\d+(?:\.\d+)?%?", s)
             if not _parts or "".join(_parts) != s:
@@ -806,7 +808,9 @@ class Genetics:
         `single_height`（v2.5.6）：只写一只精灵 + 一个数字时，把这个数字按身高%
         处理（「治愈兔100%」「治愈兔0.82」），配偶自动补同种满阶。
         """
-        raw = normalize_pct(str(text or "")).replace("+", " ").strip()
+        raw = normalize_pct(str(text or "")).replace("+", " ")
+        # 多行 / 制表符 / 全角空格一律当分隔符（以前 "37% \n小黑猫" 会切出 "\n" 这个 token）
+        raw = re.sub(r"[\r\n\t\u3000]+", " ", raw).strip()
         if not raw:
             return {"error": "", "looks_like": False}
         _raw = [t for t in raw.replace("　", " ").replace("＋", "+").split(" ") if t]
