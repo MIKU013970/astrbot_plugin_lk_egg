@@ -148,7 +148,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "草"
@@ -165,7 +165,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组",
     "拟人组"
@@ -185,7 +185,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组",
     "拟人组"
@@ -285,7 +285,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "火"
@@ -302,7 +302,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "魔力组",
     "巨灵组"
@@ -360,7 +360,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "水"
@@ -377,7 +377,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "魔力组"
    ],
@@ -1059,7 +1059,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "翼"
@@ -1076,7 +1076,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "天空组"
    ],
@@ -1095,7 +1095,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "天空组"
    ],
@@ -1114,7 +1114,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "天空组"
    ],
@@ -1133,7 +1133,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "天空组"
    ],
@@ -1332,7 +1332,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "地"
@@ -1349,7 +1349,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "岩石组",
     "巨灵组"
@@ -2179,7 +2179,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "火"
@@ -2196,7 +2196,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组"
    ],
@@ -2215,7 +2215,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组"
    ],
@@ -3163,7 +3163,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "虫",
@@ -3181,7 +3181,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "昆虫组",
     "天空组"
@@ -3531,7 +3531,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "岩石组",
     "巨灵组"
@@ -3552,7 +3552,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "地",
@@ -3654,7 +3654,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "水",
@@ -3672,7 +3672,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "海洋组",
     "天空组"
@@ -3797,7 +3797,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "地",
@@ -3815,7 +3815,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "妖精组",
     "岩石组"
@@ -6283,7 +6283,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "电"
@@ -6300,7 +6300,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组"
    ],
@@ -6875,7 +6875,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "海洋组",
     "软体组"
@@ -6895,7 +6895,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "海洋组",
     "软体组"
@@ -7280,7 +7280,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "机械"
@@ -7297,7 +7297,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": false,
+   "ride": true,
    "groups": [
     "机械组",
     "巨灵组"
@@ -8885,7 +8885,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "草"
@@ -8902,7 +8902,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [
     "植物组"
    ],
@@ -8959,7 +8959,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "恶"
@@ -8976,7 +8976,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组"
    ],
@@ -9754,7 +9754,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "幽"
@@ -9771,7 +9771,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [
     "魔力组",
     "巨灵组"
@@ -10250,7 +10250,7 @@
    "season": 2,
    "stage": 4,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组",
     "巨灵组"
@@ -12235,7 +12235,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [],
    "types": [
     "萌"
@@ -12252,7 +12252,7 @@
    "season": 4,
    "stage": 4,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组",
     "巨灵组"
