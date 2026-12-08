@@ -10,7 +10,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -29,7 +29,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -49,7 +49,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -69,7 +69,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -89,7 +89,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -148,7 +148,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "草"
@@ -165,7 +165,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -185,7 +185,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -285,7 +285,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "火"
@@ -302,7 +302,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组",
     "巨灵组"
@@ -360,7 +360,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "水"
@@ -377,7 +377,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -415,7 +415,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -434,7 +434,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -453,7 +453,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -472,7 +472,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -491,7 +491,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -510,7 +510,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -529,7 +529,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "普通"
@@ -545,7 +545,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -564,7 +564,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -583,7 +583,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -602,7 +602,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -621,7 +621,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -640,7 +640,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -1059,7 +1059,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "翼"
@@ -1076,7 +1076,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -1095,7 +1095,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -1114,7 +1114,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -1133,7 +1133,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -1332,7 +1332,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "地"
@@ -1349,7 +1349,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "岩石组",
     "巨灵组"
@@ -1369,7 +1369,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "恶",
@@ -1576,7 +1576,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1597,7 +1597,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1618,7 +1618,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1639,7 +1639,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1660,7 +1660,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1681,7 +1681,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1702,7 +1702,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1723,7 +1723,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "光",
@@ -1740,7 +1740,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1761,7 +1761,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1782,7 +1782,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1803,7 +1803,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1824,7 +1824,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -1845,7 +1845,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "岩石组"
@@ -2179,7 +2179,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "火"
@@ -2196,7 +2196,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -2215,7 +2215,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -2234,7 +2234,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -2253,7 +2253,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -2272,7 +2272,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -2291,7 +2291,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -2310,7 +2310,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -2329,7 +2329,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -2348,7 +2348,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -2367,7 +2367,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -2468,7 +2468,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组"
    ],
@@ -2705,7 +2705,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "草",
@@ -2722,7 +2722,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组"
    ],
@@ -2742,7 +2742,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组"
    ],
@@ -2762,7 +2762,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组"
    ],
@@ -2782,7 +2782,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组"
    ],
@@ -3043,7 +3043,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -3062,7 +3062,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -3082,7 +3082,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -3101,7 +3101,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -3163,7 +3163,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "虫",
@@ -3181,7 +3181,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "天空组"
@@ -3223,7 +3223,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -3244,7 +3244,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -3265,7 +3265,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -3286,7 +3286,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -3307,7 +3307,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -3328,7 +3328,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -3368,7 +3368,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -3388,7 +3388,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -3408,7 +3408,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -3428,7 +3428,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "妖精组"
@@ -3449,7 +3449,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "妖精组"
@@ -3470,7 +3470,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "妖精组"
@@ -3531,7 +3531,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "岩石组",
     "巨灵组"
@@ -3552,7 +3552,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "地",
@@ -3654,7 +3654,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "水",
@@ -3672,7 +3672,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "天空组"
@@ -3797,7 +3797,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "地",
@@ -3815,7 +3815,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "岩石组"
@@ -3836,7 +3836,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -3857,7 +3857,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -3878,7 +3878,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -3899,7 +3899,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -3920,7 +3920,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "普通",
@@ -3936,7 +3936,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -3957,7 +3957,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -3978,7 +3978,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -3999,7 +3999,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -4020,7 +4020,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -4041,7 +4041,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -4062,7 +4062,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组"
    ],
@@ -4082,7 +4082,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组"
    ],
@@ -4102,7 +4102,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组"
    ],
@@ -4179,7 +4179,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -4199,7 +4199,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -4279,7 +4279,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -4298,7 +4298,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -4317,7 +4317,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -4336,7 +4336,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "机械组"
    ],
@@ -4355,7 +4355,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "机械组"
    ],
@@ -4614,7 +4614,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -4793,7 +4793,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组"
    ],
@@ -4812,7 +4812,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组"
    ],
@@ -4832,7 +4832,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组"
    ],
@@ -5038,7 +5038,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "两栖组",
     "天空组"
@@ -5058,7 +5058,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "两栖组",
     "天空组"
@@ -5079,7 +5079,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "两栖组"
@@ -5100,7 +5100,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "两栖组"
@@ -5121,7 +5121,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "妖精组"
@@ -5141,7 +5141,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "妖精组"
@@ -5161,7 +5161,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "软体组"
@@ -5182,7 +5182,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "软体组"
@@ -5203,7 +5203,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "软体组"
@@ -5264,7 +5264,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "武",
@@ -5281,7 +5281,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5301,7 +5301,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5361,7 +5361,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5381,7 +5381,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5441,7 +5441,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5461,7 +5461,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5521,7 +5521,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5541,7 +5541,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -5601,7 +5601,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -5621,7 +5621,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -5641,7 +5641,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -5661,7 +5661,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -5681,7 +5681,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -5702,7 +5702,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -5723,7 +5723,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -5786,7 +5786,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "电"
@@ -5803,7 +5803,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -5822,7 +5822,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -5841,7 +5841,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组"
    ],
@@ -5985,7 +5985,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组"
    ],
@@ -6004,7 +6004,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组"
    ],
@@ -6023,7 +6023,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组"
    ],
@@ -6042,7 +6042,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组"
    ],
@@ -6061,7 +6061,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "火"
@@ -6078,7 +6078,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "妖精组"
@@ -6098,7 +6098,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "植物组"
@@ -6119,7 +6119,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "植物组"
@@ -6140,7 +6140,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "植物组"
@@ -6161,7 +6161,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "植物组"
@@ -6283,7 +6283,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "电"
@@ -6300,7 +6300,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -6338,7 +6338,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "翼"
@@ -6355,7 +6355,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6375,7 +6375,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6395,7 +6395,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6415,7 +6415,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6435,7 +6435,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6455,7 +6455,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6475,7 +6475,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6495,7 +6495,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6515,7 +6515,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6535,7 +6535,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6555,7 +6555,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6575,7 +6575,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6595,7 +6595,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "软体组",
     "魔力组"
@@ -6615,7 +6615,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "毒",
@@ -6631,7 +6631,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -6651,7 +6651,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -6671,7 +6671,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "软体组"
@@ -6692,7 +6692,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "软体组"
@@ -6713,7 +6713,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "软体组"
@@ -6734,7 +6734,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "软体组"
@@ -6875,7 +6875,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "软体组"
@@ -6895,7 +6895,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "软体组"
@@ -7077,7 +7077,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -7097,7 +7097,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -7280,7 +7280,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "机械"
@@ -7297,7 +7297,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "机械组",
     "巨灵组"
@@ -7359,7 +7359,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组",
     "天空组"
@@ -7380,7 +7380,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组",
     "天空组"
@@ -7401,7 +7401,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "妖精组"
@@ -7422,7 +7422,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "妖精组"
@@ -7443,7 +7443,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "妖精组"
@@ -7628,7 +7628,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "魔力组"
@@ -7648,7 +7648,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "魔力组"
@@ -7669,7 +7669,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "魔力组"
@@ -7690,7 +7690,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "魔力组"
@@ -7768,7 +7768,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "两栖组"
    ],
@@ -7787,7 +7787,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "两栖组"
    ],
@@ -7806,7 +7806,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -7825,7 +7825,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -7844,7 +7844,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -7864,7 +7864,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -7884,7 +7884,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -7904,7 +7904,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "巨灵组"
@@ -7924,7 +7924,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "巨灵组"
@@ -7945,7 +7945,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "巨灵组"
@@ -8023,7 +8023,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -8042,7 +8042,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "动物组"
@@ -8063,7 +8063,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "动物组"
@@ -8084,7 +8084,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "动物组"
@@ -8228,7 +8228,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "拟人组"
@@ -8248,7 +8248,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "拟人组"
@@ -8268,7 +8268,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "拟人组"
@@ -8288,7 +8288,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -8307,7 +8307,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -8326,7 +8326,7 @@
    "season": 0,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -8405,7 +8405,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "妖精组"
@@ -8425,7 +8425,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "妖精组"
@@ -8487,7 +8487,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "魔力组"
@@ -8508,7 +8508,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -8528,7 +8528,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -8590,7 +8590,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -8610,7 +8610,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -8630,7 +8630,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -8650,7 +8650,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -8669,7 +8669,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -8688,7 +8688,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -8708,7 +8708,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -8727,7 +8727,7 @@
    "season": 0,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -8746,7 +8746,7 @@
    "season": 0,
    "stage": 4,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -8765,7 +8765,7 @@
    "season": 0,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -8885,7 +8885,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "草"
@@ -8902,7 +8902,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组"
    ],
@@ -8959,7 +8959,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "恶"
@@ -8976,7 +8976,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -9035,7 +9035,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -9056,7 +9056,7 @@
    "season": 1,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -9077,7 +9077,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "冰",
@@ -9095,7 +9095,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -9116,7 +9116,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -9137,7 +9137,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -9156,7 +9156,7 @@
    "season": 1,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -9175,7 +9175,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -9194,7 +9194,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -9215,7 +9215,7 @@
    "season": 1,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -9236,7 +9236,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -9317,7 +9317,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "妖精组"
@@ -9337,7 +9337,7 @@
    "season": 1,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "妖精组"
@@ -9357,7 +9357,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "妖精组"
@@ -9551,7 +9551,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -9571,7 +9571,7 @@
    "season": 1,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -9652,7 +9652,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -9673,7 +9673,7 @@
    "season": 1,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -9754,7 +9754,7 @@
    "season": 1,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "幽"
@@ -9771,7 +9771,7 @@
    "season": 1,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "魔力组",
     "巨灵组"
@@ -9791,7 +9791,7 @@
    "season": 1,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "软体组"
@@ -9812,7 +9812,7 @@
    "season": 1,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "软体组"
@@ -9954,7 +9954,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -9974,7 +9974,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -9994,7 +9994,7 @@
    "season": 2,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -10014,7 +10014,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "幽",
@@ -10032,7 +10032,7 @@
    "season": 2,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "妖精组"
@@ -10053,7 +10053,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "妖精组"
@@ -10074,7 +10074,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "妖精组"
@@ -10095,7 +10095,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "岩石组"
@@ -10115,7 +10115,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "岩石组"
@@ -10135,7 +10135,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组"
    ],
@@ -10154,7 +10154,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组",
     "妖精组"
@@ -10174,7 +10174,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组",
     "妖精组"
@@ -10194,7 +10194,7 @@
    "season": 2,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "拟人组",
     "妖精组"
@@ -10250,7 +10250,7 @@
    "season": 2,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "巨灵组"
@@ -10290,7 +10290,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -10310,7 +10310,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -10330,7 +10330,7 @@
    "season": 2,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -10350,7 +10350,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -10464,7 +10464,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -10484,7 +10484,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -10504,7 +10504,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "机械组"
@@ -10525,7 +10525,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "机械组"
@@ -10546,7 +10546,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "两栖组"
@@ -10567,7 +10567,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "两栖组"
@@ -10588,7 +10588,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "两栖组"
@@ -10609,7 +10609,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -10629,7 +10629,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -10649,7 +10649,7 @@
    "season": 2,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "拟人组"
@@ -10669,7 +10669,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "机械组",
     "魔力组"
@@ -10690,7 +10690,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "机械组",
     "魔力组"
@@ -10711,7 +10711,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -10730,7 +10730,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -10749,7 +10749,7 @@
    "season": 2,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "岩石组"
@@ -10770,7 +10770,7 @@
    "season": 2,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "岩石组"
@@ -10871,7 +10871,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "软体组"
@@ -10891,7 +10891,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "软体组"
@@ -10911,7 +10911,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -10932,7 +10932,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -10953,7 +10953,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -10974,7 +10974,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -10995,7 +10995,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "水",
@@ -11013,7 +11013,7 @@
    "season": 3,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -11034,7 +11034,7 @@
    "season": 3,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -11055,7 +11055,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -11076,7 +11076,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "巨灵组"
@@ -11097,7 +11097,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "拟人组"
@@ -11118,7 +11118,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "拟人组"
@@ -11139,7 +11139,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "拟人组"
@@ -11160,7 +11160,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -11179,7 +11179,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -11198,7 +11198,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -11217,7 +11217,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -11236,7 +11236,7 @@
    "season": 3,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -11255,7 +11255,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组"
    ],
@@ -11419,7 +11419,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -11438,7 +11438,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -11457,7 +11457,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -11476,7 +11476,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -11495,7 +11495,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -11514,7 +11514,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -11533,7 +11533,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11553,7 +11553,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11573,7 +11573,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11593,7 +11593,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11613,7 +11613,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11632,7 +11632,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11651,7 +11651,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11671,7 +11671,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -11753,7 +11753,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "拟人组"
@@ -11774,7 +11774,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "拟人组"
@@ -11795,7 +11795,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "两栖组",
     "拟人组"
@@ -11815,7 +11815,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "两栖组",
     "拟人组"
@@ -11835,7 +11835,7 @@
    "season": 3,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "两栖组",
     "拟人组"
@@ -11856,7 +11856,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -11875,7 +11875,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -11894,7 +11894,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -11914,7 +11914,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -11934,7 +11934,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "植物组"
@@ -11955,7 +11955,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "植物组"
@@ -11976,7 +11976,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -11996,7 +11996,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -12016,7 +12016,7 @@
    "season": 3,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -12036,7 +12036,7 @@
    "season": 3,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组"
    ],
@@ -12056,7 +12056,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "魔力组"
@@ -12076,7 +12076,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "魔力组"
@@ -12097,7 +12097,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "植物组",
     "魔力组"
@@ -12118,7 +12118,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -12138,7 +12138,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "普通"
@@ -12155,7 +12155,7 @@
    "season": 4,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -12175,7 +12175,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "妖精组"
@@ -12235,7 +12235,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "萌"
@@ -12252,7 +12252,7 @@
    "season": 4,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "巨灵组"
@@ -12372,7 +12372,7 @@
    "season": 4,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -12392,7 +12392,7 @@
    "season": 4,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -12412,7 +12412,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "机械组"
@@ -12433,7 +12433,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "机械组"
@@ -12454,7 +12454,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "昆虫组"
@@ -12475,7 +12475,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "昆虫组"
@@ -12496,7 +12496,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "昆虫组"
@@ -12641,7 +12641,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12661,7 +12661,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12681,7 +12681,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12701,7 +12701,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12721,7 +12721,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12741,7 +12741,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12761,7 +12761,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12781,7 +12781,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12801,7 +12801,7 @@
    "season": 4,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -12821,7 +12821,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "软体组"
@@ -12842,7 +12842,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "软体组"
@@ -12863,7 +12863,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "魔力组"
@@ -12884,7 +12884,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "两栖组"
@@ -12904,7 +12904,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨灵组",
     "两栖组"
@@ -12924,7 +12924,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "机械组"
@@ -12945,7 +12945,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "机械组"
@@ -12966,7 +12966,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -12986,7 +12986,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "拟人组"
@@ -13006,7 +13006,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "魔力组"
@@ -13026,7 +13026,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "魔力组"
@@ -13046,7 +13046,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "岩石组"
@@ -13066,7 +13066,7 @@
    "season": 4,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -13086,7 +13086,7 @@
    "season": 4,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组"
    ],
@@ -13106,7 +13106,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -13188,7 +13188,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨龙组"
    ],
@@ -13207,7 +13207,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "龙"
@@ -13224,7 +13224,7 @@
    "season": 5,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "巨龙组"
    ],
@@ -13285,7 +13285,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "机械组"
    ],
@@ -13304,7 +13304,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "机械组"
    ],
@@ -13403,7 +13403,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -13424,7 +13424,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -13445,7 +13445,7 @@
    "season": 5,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [],
    "types": [
     "地",
@@ -13463,7 +13463,7 @@
    "season": 5,
    "stage": 4,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "天空组",
     "两栖组"
@@ -13484,7 +13484,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13504,7 +13504,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": false,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13524,7 +13524,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13543,7 +13543,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13562,7 +13562,7 @@
    "season": 5,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13581,7 +13581,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13600,7 +13600,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13619,7 +13619,7 @@
    "season": 5,
    "stage": 3,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "未发现"
    ],
@@ -13638,7 +13638,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -13657,7 +13657,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -13676,7 +13676,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -13695,7 +13695,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "天空组"
@@ -13716,7 +13716,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "天空组"
@@ -13737,7 +13737,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "两栖组"
@@ -13758,7 +13758,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "两栖组"
@@ -13779,7 +13779,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "妖精组"
@@ -13800,7 +13800,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组",
     "妖精组"
@@ -13841,7 +13841,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "动物组",
     "天空组"
@@ -13861,7 +13861,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -13882,7 +13882,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "昆虫组",
     "植物组"
@@ -13903,7 +13903,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "魔力组"
@@ -13923,7 +13923,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "妖精组",
     "魔力组"
@@ -13943,7 +13943,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
@@ -13963,7 +13963,7 @@
    "season": 5,
    "stage": 2,
    "has_shiny": true,
-   "ride": true,
+   "ride": false,
    "groups": [
     "海洋组"
    ],
