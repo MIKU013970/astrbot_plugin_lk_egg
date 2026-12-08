@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.8.3"
+VERSION = "2.8.4"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -300,7 +300,7 @@ _ROCOM_CACHE_PATH = _data_dir() / "rocom_roles.json"
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.8.3",
+    "2.8.4",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -772,9 +772,14 @@ class LkEggPlugin(Star):
                 head += f" · 区间 {bins}"
 
         _types = self._types_of(str(r.get("精灵") or ""))
+        _ride = r.get("同乘")
+        if _ride is None and isinstance(first, dict):
+            _ride = first.get("同乘")
         lines = [head,
                  f"蛋组：{r['蛋组']}",
                  f"公母比例：{r.get('公母') or '未知'}"]
+        if _ride is not None:
+            lines.append(f"同乘：{'可' if _ride else '不可'}")
         if _types:
             lines.append(f"系别：{' / '.join(_types)}")
         _star, _review = self._star_review_chain_vals(str(r.get("精灵") or ""))

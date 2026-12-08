@@ -13821,7 +13821,7 @@
    "season": 5,
    "stage": 1,
    "has_shiny": true,
-   "ride": false,
+   "ride": true,
    "groups": [
     "动物组",
     "天空组"
