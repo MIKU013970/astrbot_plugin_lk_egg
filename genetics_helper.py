@@ -249,7 +249,15 @@ class Genetics:
         self._species = doc.get("species") or {}
         meta = doc.get("meta") or {}
         self.rules = meta.get("rules") or {}
-        self.aliases = meta.get("aliases") or {}
+        self.aliases = dict(meta.get("aliases") or {})
+        # 「阿瓦鲨（柠檬鲨的样子）」这种形态名：允许只写「阿瓦鲨」。
+        # 只有短名本身不是独立物种时才补，避免盖掉真名（迪莫 / 迪莫（xx）的情况）。
+        for _k in sorted(self._species):
+            if "（" not in _k and "(" not in _k:
+                continue
+            _short = re.split(r"[（(]", _k)[0].strip()
+            if _short and _short not in self._species and _short not in self.aliases:
+                self.aliases[_short] = _k
         self.non_breedable = set(meta.get("non_breedable") or [])
 
     @property
@@ -743,7 +751,8 @@ class Genetics:
         """已知精灵名，**按长度降序**（连写拆分时优先匹配长名）。"""
         cache = getattr(self, "_NBL", None)
         if cache is None:
-            cache = sorted(self._species.keys(), key=len, reverse=True)
+            cache = sorted(set(self._species.keys()) | set(self.aliases.keys()),
+                           key=len, reverse=True)
             self._NBL = cache
         return cache
 
