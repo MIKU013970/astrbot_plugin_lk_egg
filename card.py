@@ -597,7 +597,7 @@ def _night_banner(img, height):
         else:
             _diamond(d, x, y, 2, (157, 187, 239))
     unit = min(h, w * .19)
-    x, y, r = w - .98 * unit, .38 * h, .19 * unit
+    x, y, r = w - 1.46 * unit, .38 * h, .19 * unit
     d.ellipse((x-r, y-r, x+r, y+r), gold)
     d.ellipse((x-r*.46, y-r*1.18, x+r*1.1, y+r*.38), sky.getpixel((0, int(y))))
     for i, level in enumerate((.25, .43, .3, .68, .46, .8, .37)):
@@ -1194,6 +1194,17 @@ def render_text_card(
         if not line.strip():
             blocks.append(("gap", 10))
             continue
+        # 遗传卡将实测单位放在第二行，避免 kg 被拆开。
+        parent = re.fullmatch(r"([父母] .+?)（([^（）]+(?:kg|m))）", line)
+        if parent and "身高" in line and "体重" in line:
+            summary = parent[1].replace("　", "   ")
+            lines = _wrap(pd, summary, fonts["正文"], inner - 16)
+            units = _wrap(pd, parent[2], fonts["次要"], inner - 16)
+            blocks.append(("parent", lines, units))
+            used += len(lines) + len(units)
+            if used > max_lines:
+                break
+            continue
         dl = _divider_label(line)
         if dl is not None:
             blocks.append(("div", dl))
@@ -1237,6 +1248,8 @@ def render_text_card(
     for b in blocks:
         if b[0] == "gap":
             h += b[1]
+        elif b[0] == "parent":
+            h += lh * (len(b[1]) + len(b[2])) + 10
         elif b[0] == "div":
             h += sizes["次要"] + 22
         else:
@@ -1276,6 +1289,14 @@ def render_text_card(
             break
         if b[0] == "gap":
             y += b[1]
+        elif b[0] == "parent":
+            bottom = y + lh * (len(b[1]) + len(b[2]))
+            dr.rounded_rectangle((x0-6, y-2, x1+6, bottom+1), 10, fill=colors["标签底"])
+            for part, key in ((b[1], "正文"), (b[2], "次要")):
+                for line in part:
+                    dr.text((x0+8, y+2), line, font=fonts[key], fill=colors[key])
+                    y += lh
+            y += 10
         elif b[0] == "div":
             label = b[1]
             cy = y + sizes["次要"] // 2 + 4
