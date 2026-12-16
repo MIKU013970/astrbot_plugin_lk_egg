@@ -197,7 +197,7 @@ _EMOJI_RE = re.compile(
 )
 
 
-def _strip_emoji(text: str) -> str:
+def _strip_emoji(text: str, *, preserve_columns: bool = False) -> str:
     """把 emoji 去掉，顺便把多余空格收拢，避免图片里出现豆腐块。
 
     ★（U+2605）要留着 —— 星光值靠它显示，别被「杂项符号」那条规则顺手删了。
@@ -1485,7 +1485,7 @@ class LkEggPlugin(Star):
         c = _card()
         if c is None or not c.available():
             return None
-        text = _strip_emoji(text)
+        text = _strip_emoji(text, preserve_columns=True)
         key = self._card_key(text, icons)
         hit = _CARD_CACHE.get(key)
         if hit is not None:

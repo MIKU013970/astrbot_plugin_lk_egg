@@ -655,7 +655,7 @@ def render_card(
     sizes = _sizes(int(font_size))
     fonts = _fonts(font_path or find_font(""), sizes)
 
-# ---- 版面：暖纸 + 顶部金横幅 + 白内容卡（参考 rocom / gamewiki）
+# ---- 版面：暖纸 + 星夜页头 + 白内容卡（参考 rocom / gamewiki）
     outer = 12
     pad = 30
     x0, x1 = pad, width - pad
@@ -698,21 +698,29 @@ def render_card(
     tile_rows = ((len(tl) + per_row - 1) // per_row) if tl else 0
 
     hit_ico = tile_ico
-    key_w = max(56, round(inner * 0.20))
+    key_w = min(inner // 3, max(sizes["次要"] * 4 + 10, round(inner * 0.20)))
+    hit_ico = min(hit_ico, key_w - 6)
 
     def hit_h(item) -> int:
         subs = item[3] if len(item) > 3 and item[3] else []
-        return max(hit_ico, (1 + len(list(subs))) * lh_row) + 10
+        return lh_row + max(hit_ico, len(list(subs)) * lh_row) + 10
 
     probe = Image.new("RGB", (width, 10), colors["背景"])
     pd = ImageDraw.Draw(probe)
-    bw_box = (inner - 14) // 2
+    box_cols = 1 if inner < sizes["更小"] * 36 else 2
+    bw_box = (inner - 14 * (box_cols - 1)) // box_cols
+
+    def value_lines(item):
+        return _wrap(pd, str(item[1]), fonts["正文"], inner - key_w) or [""]
+
 
     def _row_h(item) -> int:
         extra = item[2] if len(item) > 2 else None
         if isinstance(extra, dict) and extra.get("boxes"):
             n = len(extra["boxes"])
-            return box_h * ((n + 1) // 2) + 8
+            return box_h * math.ceil(n / box_cols) + 8
+        if len(item) > 1 and item[1] and _divider_label(str(item[1])) is None:
+            return lh_row * len(value_lines(item))
         return lh_row
 
     def measure(_d) -> int:
@@ -721,7 +729,7 @@ def render_card(
             y += 2
         y += sum(_row_h(x) for x in rows)
         if boxes:
-            y += 12 + box_h * ((len(boxes) + 1) // 2)
+            y += 12 + box_h * math.ceil(len(boxes) / box_cols)
         if tcols or titems:
             y += 14 + head_h + head_h * len(titems)
         if hl:
@@ -733,7 +741,7 @@ def render_card(
 
     height = measure(pd)
 
-    # 暖纸底 + 纸纹
+    # 浅色纸纹
     img = _vgrad((width, height), colors["天空顶"], colors["天空底"]).convert("RGBA")
     _tex = _paper_noise(96, 7)
     for _ty in range(0, height, _tex.height):
@@ -776,7 +784,7 @@ def render_card(
 
     if subtitle:
         _st = _fit(draw, subtitle, fonts["次要"], max(40, _title_lim))
-        _sy = _title_y + sizes["标题"] + 2
+        _sy = _title_y + sizes["标题"] + 6
         _sf = _load_font(font_path or find_font(""), sizes["次要"] + 2)
         _sx = _tx
         if "\x01" in _st or "\x02" in _st:
@@ -825,9 +833,9 @@ def render_card(
     def draw_boxes(box_list, top: int) -> None:
         """画一组两列色块（小块头 / 大块头那种）。"""
         bw = bw_box
-        for i in range(0, len(box_list), 2):
-            cy = top + (i // 2) * box_h
-            for j, box in enumerate(box_list[i:i + 2]):
+        for i in range(0, len(box_list), box_cols):
+            cy = top + (i // box_cols) * box_h
+            for j, box in enumerate(box_list[i:i + box_cols]):
                 lbl = box[0] if len(box) > 0 else ""
                 txt = box[1] if len(box) > 1 else ""
                 col = _to_rgb(box[2]) if len(box) > 2 else colors["强调"]
@@ -906,7 +914,11 @@ def render_card(
             dr.text((x0 + _icon_off, y + 3), _fit(dr, k, fonts["次要"], key_w - 8 - _icon_off),
                     font=fonts["次要"], fill=colors["次要"])
         if v is not None and str(v) != "":
-            _vt = _fit(dr, v, fonts["正文"], inner - key_w)
+            lines = value_lines(item)
+            _vt = lines[0]
+            for index, line in enumerate(lines[1:], 1):
+                dr.text((x0 + key_w, y + index * lh_row), line,
+                        font=fonts["正文"], fill=colors["正文"])
             # ♂ 蓝 / ♀ 红：按符号切段着色，其余仍是正文色
             if "♂" in _vt or "♀" in _vt:
                 _cx = x0 + key_w
@@ -917,12 +929,12 @@ def render_card(
                     _cx += dr.textlength(_seg[1], font=fonts["正文"])
             else:
                 dr.text((x0 + key_w, y), _vt, font=fonts["正文"], fill=colors["正文"])
-        y += lh_row
+        y += _row_h(item)
 
     if boxes:
         y += 10
         draw_boxes(boxes, y)
-        y += box_h * ((len(boxes) + 1) // 2)
+        y += box_h * math.ceil(len(boxes) / box_cols)
 
     if tcols or titems:
         y += 12
@@ -1012,11 +1024,11 @@ def render_card(
     if card_version:
         try:
             _vd = ImageDraw.Draw(img)
-            _vf = _load_font(font_path, 17)
+            _vf = _load_font(font_path or find_font(""), 13)
             _txt = f"v{card_version}"
             _tw = _vd.textlength(_txt, font=_vf)
             _vd.text(((img.width - _tw) / 2, img.height - 24), _txt,
-                     font=_vf, fill=(170, 150, 112))
+                     font=_vf, fill=colors["次要"])
         except Exception:
             pass
     return _png_bytes(img)
@@ -1236,7 +1248,7 @@ def render_text_card(
         blocks.append(("text", 0, ["……（后面还有内容，回复里看不全）"]))
 
     hi = [x for x in (head_icons or []) if x][:4]
-    hi_size = max(40, int(head_icon or tile_icon)) if hi else 0
+    hi_size = max(16, min(int(head_icon or tile_icon), (inner // 2 - len(hi)*8) // len(hi))) if hi else 0
     hi_w = (len(hi) * hi_size + (len(hi) - 1) * 8 + 12) if hi else 0
     title_h = max(sizes["标题"] + 20, (hi_size + 10) if hi else 0)
 
@@ -1254,7 +1266,7 @@ def render_text_card(
             h += sizes["次要"] + 22
         else:
             h += lh * len(b[2])
-    h += pad
+    h += max(pad, 38 if card_version else pad)
     h = max(h, pad * 2 + 40)
 
     img = _vgrad((width, h), colors["天空顶"], colors["天空底"]).convert("RGB")
@@ -1332,11 +1344,11 @@ def render_text_card(
     if card_version:
         try:
             _vd = ImageDraw.Draw(img)
-            _vf = _load_font(font_path, 17)
+            _vf = _load_font(font_path or find_font(""), 13)
             _txt = f"v{card_version}"
             _tw = _vd.textlength(_txt, font=_vf)
             _vd.text(((img.width - _tw) / 2, img.height - 24), _txt,
-                     font=_vf, fill=(170, 150, 112))
+                     font=_vf, fill=colors["次要"])
         except Exception:
             pass
     return _png_bytes(img)
