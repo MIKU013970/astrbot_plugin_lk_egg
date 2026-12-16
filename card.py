@@ -680,7 +680,7 @@ def render_card(
     if hi:
         _maxw = int(width * 0.34)
         _fitw = (_maxw - (len(hi) - 1) * 8 - 12) // max(1, len(hi))
-        hi_size = max(36, min(hi_base, _fitw))
+        hi_size = max(16, min(hi_base, _fitw))
     else:
         hi_size = hi_base
     hi_w = (len(hi) * hi_size + (len(hi) - 1) * 8 + 12) if hi else 0
@@ -703,7 +703,8 @@ def render_card(
 
     def hit_h(item) -> int:
         subs = item[3] if len(item) > 3 and item[3] else []
-        return lh_row + max(hit_ico, len(list(subs)) * lh_row) + 10
+        count = sum(len(_wrap(pd, sub, fonts["正文"], inner - key_w)) for sub in subs if sub)
+        return lh_row + max(hit_ico, count * lh_row) + 10
 
     probe = Image.new("RGB", (width, 10), colors["背景"])
     pd = ImageDraw.Draw(probe)
@@ -992,7 +993,8 @@ def render_card(
             ic = _load_icon(ipath, hit_ico)
             if ic is not None:
                 img.paste(ic, (x0, y + lh_row), ic)
-            for i, sub in enumerate(subs):
+            wrapped = [line for sub in subs for line in _wrap(pd, sub, fonts["正文"], inner - key_w)]
+            for i, sub in enumerate(wrapped):
                 dr.text((x0 + key_w, y + lh_row * (i + 1)),
                         _fit(dr, sub, fonts["正文"], inner - key_w),
                         font=fonts["正文"], fill=colors["正文"])
@@ -1105,23 +1107,26 @@ def _divider_label(line: str):
 
 
 def _wrap(draw, text: str, font, limit: float):
-    """按像素宽度硬折行（中文没有词边界，逐字累加）。"""
+    """保留百分数、数值区间及单位，单个超宽词才拆开。"""
     text = "" if text is None else str(text)
     if font is None or not text:
         return [text]
     out, cur = [], ""
-    for ch in text:
-        cand = cur + ch
-        try:
-            w = draw.textlength(cand, font=font)
-        except Exception:
-            w = 0
-        if w > limit and cur:
-            out.append(cur)
-            cur = ch
-        else:
-            cur = cand
-    out.append(cur)
+    pattern = r"[-+]?\d+(?:\.\d+)?(?:[~～]\d+(?:\.\d+)?)?(?: ?(?:kg|cm|m|%|％))?|[a-zA-Z_]+|."
+    for token in re.findall(pattern, text):
+        if draw.textlength(cur + token, font=font) <= limit:
+            cur += token
+            continue
+        if cur.strip():
+            out.append(cur.rstrip())
+        cur = ""
+        for ch in token.lstrip():
+            if cur and draw.textlength(cur + ch, font=font) > limit:
+                out.append(cur)
+                cur = ""
+            cur += ch
+    if cur:
+        out.append(cur)
     return out or [""]
 
 
