@@ -18,18 +18,9 @@ BIG_MIN = 98.0         # 大块头：体重% ≥ 98.0
 VOICE_ABS = 96         # |分贝| ≥ 96
 #: **P子** 的随机包络（±%）。
 #:   P子 = (父身高% + 母身高%) / 2，然后 ±2%
-#:   蛋重(g) = MIN − 0.5 + (MAX − MIN + 1) × P子（四舍五入，超额归两端）
+#:   蛋重(g) = MIN + (MAX − MIN) × P子（四舍五入，超额归两端）
 #:   子代体重% 也直接取 P子（同一个值，不再有独立的体重偏移）
 P_SUB_NOISE = 2.0
-
-#: 规则2（双亲身高同为极值）时的包络。
-#: 源 skill 实测 334 颗「双亲身高都满」的蛋，子代体重**全部 ≥98**（最低 98.0、中位 99.2）。
-#: 锁 99.17 要覆盖到 98.0 下限 → 1.17pp，正好保证「不掉牌」。
-RULE2_NOISE = 1.17        # 规则2 也统一成 ±2%（体重和蛋走同一个公式）
-
-#: 子代**蛋重百分比**的随机包络（±%）。
-#: 用户公式：蛋% = (父身高% + 母身高%) / 2 ± 2%
-EGG_PCT_NOISE = 2.0
 
 # ---------------------------------------------------------------- 输入字符归一
 #: 用户手打「百分号」时，中文 / 日文 / 阿拉伯文输入法可能给出这些写法。
@@ -69,8 +60,7 @@ def normalize_pct(text: Any) -> str:
 #: 也就是说子代体重不是定值，而是在「父母平均 ±1.9pp」这个区间里随机取。
 #: 源工具默认用 1.0pp 是**保守包络**（medal.py NOISE=1.0），这里改按实测上限 1.9。
 #: 想回到保守口径把下面改成 1.0 即可。
-RULE2_TOP = 0.9917     # 规则2 满端平台（368 颗蛋实测 99.17±0.56）
-RULE2_BOTTOM = 0.0083  # 规则2 低端锁定（新 skill RULE2_BOT=0.83%，按高端 99.17 对称推定）
+
 
 
 def _pct(v: Optional[float], lo: Optional[float],
@@ -90,11 +80,14 @@ def _prob_le(mean: float, thr: float, noise: float = P_SUB_NOISE) -> float:
     """子代 = mean ± noise（均匀分布）时 P(子代 ≤ thr)。"""
     if noise <= 0:
         return 1.0 if mean <= thr else 0.0
-    return max(0.0, min(1.0, (thr - (mean - noise)) / (2.0 * noise)))
+    lo, hi = max(0.0, mean - noise), min(100.0, mean + noise)
+    if hi <= lo:
+        return float(mean <= thr)
+    return max(0.0, min(1.0, (thr - lo) / (hi - lo)))
 
 
 def _prob_ge(mean: float, thr: float, noise: float = P_SUB_NOISE) -> float:
-    return _prob_le(-mean, -thr, noise)
+    return _prob_le(100 - mean, 100 - thr, noise)
 
 
 def egg_weight_dist(p_center: float, p_noise: float,
@@ -389,7 +382,7 @@ class Genetics:
 
     # ---------------------------------------------------------------- 多代推演
     def generations(self, me: Dict[str, Any], target: str = "big",
-                    partner_h_pct: float = 100.0, partner_w_pct: float = 98.0,
+                    partner_h_pct: float = 100.0, partner_w_pct: float = 100.0,
                     max_gen: int = 20, noise: float = P_SUB_NOISE) -> Dict[str, Any]:
         """逐代模拟：每代「保留最优子代 → 配一个固定百分位的配偶」重复下去。
 
@@ -405,9 +398,7 @@ class Genetics:
         多代结论属于数学外推，已在此标注。
         """
         p_h = me["p_h"] if me["p_h"] is not None else 0.0
-        p_w = me["p_w"] if me["p_w"] is not None else 0.0
         ph_partner = max(0.0, min(1.0, float(partner_h_pct) / 100.0))
-        pw_partner = max(0.0, min(1.0, float(partner_w_pct) / 100.0))
         # 子代物种 = 母本基础形态；这里用「我」的 base 当子代尺子
         base = me["rec"].get("base") or me["name"]
         brec = self._species.get(base) or me["rec"] or {}
@@ -417,7 +408,6 @@ class Genetics:
         steps: List[Dict[str, Any]] = []
         hit_gen = None
         for gen in range(1, max_gen + 1):
-            # 亲本身高（迭代前的值）—— 规则2 判的是「双亲」，不是子代量化后的值
             parent_h = p_h
             p_child_h = (parent_h + ph_partner) / 2.0
             hh = hatch_height(p_child_h, h_egg, h_stage1)
@@ -553,7 +543,7 @@ class Genetics:
         ranges = hs if kind == "h" else ws
         for lo, hi in ranges:
             if hi > lo and lo - 1e-9 <= v <= hi + 1e-9:
-                return max(0.0, min(100.0, (v - lo) / (hi - lo) * 100.0)), True
+                return max(0.0, min(100.0, round((v - lo) / (hi - lo) * 100.0, 12))), True
         return float(v), False
 
     def height_m(self, name: str, pct: float) -> Optional[float]:

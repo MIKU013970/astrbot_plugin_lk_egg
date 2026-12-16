@@ -219,7 +219,7 @@ def _strip_emoji(text: str) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.8.10"
+VERSION = "2.8.11"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -300,7 +300,7 @@ _ROCOM_CACHE_PATH = _data_dir() / "rocom_roles.json"
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.8.10",
+    "2.8.11",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -3881,7 +3881,6 @@ class LkEggPlugin(Star):
         "　　　这份规则里没有「繁育几代」的模型，所以算的是「这一对能不能出奖牌」。")
 
     #: 规则2 触发时体重锁到的位置（大块头满端 / 小不点低端）
-    RULE2_TEXT = {"big": "99.17%", "small": "≤2%"}
 
     # ---------------------------------------------------------------- 遗传（直接发两只）
     @filter.regex(r"^[\s\S]{3,200}$")
@@ -4392,7 +4391,8 @@ class LkEggPlugin(Star):
                          f"「身高{_ph:g}% + 体重{_pw:g}%」的配偶{_h_note}")
             try:
                 gi = g.generations(_iter, _target, partner_h_pct=_ph,
-                                   partner_w_pct=_pw, max_gen=20)
+                                   partner_w_pct=_pw, max_gen=20,
+                                   noise=max(0.0, float(self._cfg("genetics_weight_noise", 2.0))))
                 lines.append("代　身高%　　身高　　满档/空档　体重%　　有概率/中心过线")
                 for s in gi["steps"]:
                     _edge = ("是" if (s["at_max"] if _target == "big" else s["at_min"])
@@ -4478,7 +4478,7 @@ class LkEggPlugin(Star):
             # ---- 声音奖牌（子代分贝 = ⌊(父+母)/2⌋）----
             lines.append("")
             lines.append("━━━ 声音奖牌 ━━━")
-            lines.append("子代分贝 = ⌊(父 + 母) / 2⌋（奇数和向下取整）"
+            lines.append("子代分贝 = (父 + 母) / 2（小数向零截断）"
                          "　≥96 婉转声　≤−96 粗嗓门")
             if db_f is None:
                 lines.append("给个分贝我就能反解：洛克 遗传 "
