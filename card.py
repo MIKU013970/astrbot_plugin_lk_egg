@@ -25,23 +25,23 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 #: 配色默认值（键 → #RRGGBB）。用户可以在配置里逐项覆盖。
 # 暖纸图鉴风：纸底 + 白磨砂卡 + 单一金强调（参考 rocom / gamewiki）。
 THEME_DEFAULT: Dict[str, str] = {
-    "背景": "#F3EDE0",   # 暖纸底
-    "卡片": "#FFFDF8",   # 白卡
-    "边框": "#E9DFCC",   # 1px 边框
-    "标题": "#2C2418",   # 深褐
-    "正文": "#4A4032",   # 褐
-    "次要": "#8E8170",   # 暖灰
-    "强调": "#E8A72C",   # 金
-    "标签底": "#F7F0E0", # 浅奶油
-    "天空顶": "#F6F0E3", # 纸面渐变顶
-    "天空底": "#EFE5D3", # 纸面渐变底
-    "金": "#E8A72C",
-    "金深": "#B9771D",
-    "纸": "#F3EDE0",
-    "纸边": "#E9DFCC",
-    "云": "#FFFDF8",
+    "背景": "#E1E9FB",   # 暖纸底
+    "卡片": "#FFFEF9",   # 白卡
+    "边框": "#C6D2ED",   # 1px 边框
+    "标题": "#223767",   # 深褐
+    "正文": "#314465",   # 褐
+    "次要": "#586989",   # 暖灰
+    "强调": "#E6A645",   # 金
+    "标签底": "#EDF2FF", # 浅奶油
+    "天空顶": "#D1E5FF", # 纸面渐变顶
+    "天空底": "#EBE5FB", # 纸面渐变底
+    "金": "#E6A645",
+    "金深": "#6751A2",
+    "纸": "#E1E9FB",
+    "纸边": "#C6D2ED",
+    "云": "#FFFEF9",
     "星": "#FFD978",
-    "网格线": "#DED2BC",
+    "网格线": "#D1DCED",
 }
 
 #: 字号比例：以配置里的「正文字号」为基准推导其它字号
@@ -583,6 +583,38 @@ def _split_gender(text: str):
         out.append(("t", buf))
     return out
 
+def _night_banner(img, height):
+    """星夜城堡。用局部二倍采样保持小屏下的塔尖和弧线清晰。"""
+    Image, ImageDraw, _ = _pil()
+    w, h = img.width * 2, int(height * 2)
+    sky = _vgrad((w, h), (32, 50, 109), (86, 100, 181)).convert("RGB")
+    d = ImageDraw.Draw(sky)
+    gold = (255, 220, 143)
+    for i in range(42):
+        x, y = (i * 197 + 37) % w, (i * 73 + 13) % h
+        if x > w * .56 and i % 5 == 0:
+            _star_poly(d, x, y, 6 + i % 6, gold)
+        else:
+            _diamond(d, x, y, 2, (157, 187, 239))
+    unit = min(h, w * .19)
+    x, y, r = w - .98 * unit, .38 * h, .19 * unit
+    d.ellipse((x-r, y-r, x+r, y+r), gold)
+    d.ellipse((x-r*.46, y-r*1.18, x+r*1.1, y+r*.38), sky.getpixel((0, int(y))))
+    for i, level in enumerate((.25, .43, .3, .68, .46, .8, .37)):
+        x = w - unit * (1.25 - .19*i)
+        y = h - unit * level
+        r = unit * .085
+        ink = (39, 54, 118)
+        d.rectangle((x-r, y+r*2, x+r, h), ink)
+        d.polygon([(x-r*1.35, y+r*2), (x, y-r), (x+r*1.35, y+r*2)], ink)
+        d.rounded_rectangle((x-3, y+r*2.5, x+3, y+r*3.3), 3, gold)
+        if level > .6:
+            d.line((x, y-r, x, y-r*2), gold, 2)
+            d.polygon([(x, y-r*2), (x+r, y-r*1.7), (x, y-r*1.4)], gold)
+    d.line((0, h-4, w, h-4), gold, 5)
+    img.paste(sky.resize((img.width, int(height)), Image.Resampling.LANCZOS), (0, 0))
+
+
 def render_card(
     title: str,
     subtitle: str = "",
@@ -709,24 +741,7 @@ def render_card(
             img.alpha_composite(_tex, (_tx, _ty))
     draw = ImageDraw.Draw(img)
 
-    # ---------------- 顶部金横幅（满幅） ----------------
-    _grad_round(img, (-2, -2, width + 2, band_h), 0,
-                colors["星"], colors["强调"], horizontal=True)
-
-    # 横幅幽灵字（裁在横幅内）
-    _gh = "ROCO KINGDOM"
-    _gs = max(20, int(band_h * 0.52))
-    _gf = _load_font(font_path or find_font(""), _gs)
-    if _gf is not None:
-        _gw = draw.textlength(_gh, font=_gf)
-        if _gw > width * 0.56:
-            _gs = max(16, int(_gs * width * 0.56 / max(1.0, _gw)))
-            _gf = _load_font(font_path or find_font(""), _gs)
-            _gw = draw.textlength(_gh, font=_gf)
-        _gl = Image.new("RGBA", (width, band_h), (0, 0, 0, 0))
-        ImageDraw.Draw(_gl).text((width - 20 - _gw, band_h - _gs - 4), _gh,
-                                 font=_gf, fill=(255, 255, 255, 46))
-        img.alpha_composite(_gl)
+    _night_banner(img, band_h)
 
     # 标题区
     _cy = band_pad
@@ -750,14 +765,14 @@ def render_card(
         _tag_h = sizes["次要"] + 16
         _tx1 = width - 30
         draw.rounded_rectangle([_tx1 - _tag_w, 18, _tx1, 18 + _tag_h],
-                               radius=_tag_h / 2.0, fill=(255, 255, 255, 150),
+                               radius=_tag_h / 2.0, fill=(255, 248, 222),
                                outline=(255, 255, 255, 190), width=1)
         draw.text((_tx1 - _tag_w + 13, 18 + (_tag_h - sizes["次要"]) / 2.0 - 2),
                   _tg, font=fonts["次要"], fill=colors["金深"])
 
     _title_lim = width - 30 - _tx - (_tag_w + 12 if tag else 0)
     title_txt = _fit(draw, title, fonts["标题"], max(60, _title_lim))
-    draw.text((_tx, _title_y), title_txt, font=fonts["标题"], fill=colors["标题"])
+    draw.text((_tx, _title_y), title_txt, font=fonts["标题"], fill="white")
 
     if subtitle:
         _st = _fit(draw, subtitle, fonts["次要"], max(40, _title_lim))
@@ -769,19 +784,19 @@ def render_card(
             for _ch in _st:
                 if _ch in ("\x01", "\x02"):
                     if _buf:
-                        _c0 = (colors["正文"] if _cur == "t" else
-                               ((26, 128, 74) if _cur == "1" else (190, 55, 65)))
+                        _c0 = ("#E3F0FF" if _cur == "t" else
+                               ((130, 255, 194) if _cur == "1" else (255, 182, 166)))
                         draw.text((_sx, _sy), _buf, font=_sf, fill=_c0)
                         _sx += draw.textlength(_buf, font=_sf)
                     _cur, _buf = ("1" if _ch == "\x01" else "2"), ""
                 else:
                     _buf += _ch
             if _buf:
-                _c0 = (colors["正文"] if _cur == "t" else
-                       ((26, 128, 74) if _cur == "1" else (190, 55, 65)))
+                _c0 = ("#E3F0FF" if _cur == "t" else
+                       ((130, 255, 194) if _cur == "1" else (255, 182, 166)))
                 draw.text((_sx, _sy), _buf, font=_sf, fill=_c0)
         else:
-            draw.text((_sx, _sy), _st, font=_sf, fill=colors["正文"])
+            draw.text((_sx, _sy), _st, font=_sf, fill="#E3F0FF")
 
     # 系别球行
     if tb:
@@ -796,7 +811,7 @@ def render_card(
                 _bx += type_ico + 6
             if label:
                 draw.text((_bx, _by + max(0, (type_ico - sizes["次要"]) // 2)),
-                          label, font=fonts["次要"], fill=colors["标题"])
+                          label, font=fonts["次要"], fill="white")
                 _bx += int(draw.textlength(label, font=fonts["次要"])) + 16
 
     # ---------------- 白色内容卡 ----------------
@@ -1047,10 +1062,10 @@ def render_identify_card(
 # ---------------------------------------------------------------- 任意文字 → 卡片
 
 #: 分隔符用的字符集
-_DIV_CHARS = "-—=_*~"
+_DIV_CHARS = "-—=_*~━"
 
 _COLSPLIT_RE = re.compile(r"^(\S.*?)\s{2,}(\S.*)$")
-_DIV_MID_RE = re.compile(r"^[-—=_*~]{2,}.*[-—=_*~]{2,}$")
+_DIV_MID_RE = re.compile(r"^[-—=_*~━]{2,}.*[-—=_*~━]{2,}$")
 
 
 def _split_columns(line: str):
@@ -1216,7 +1231,8 @@ def render_text_card(
 
     # 估高度
     h = pad
-    if title:
+    if title or hi:
+        title_h += 24
         h += title_h
     for b in blocks:
         if b[0] == "gap":
@@ -1239,6 +1255,8 @@ def render_text_card(
 
     x0, x1 = pad, width - pad
     y = pad
+    if title or hi:
+        _night_banner(img, title_h + pad - 12)
     if hi:
         cx = x0
         for pth in hi:
@@ -1249,7 +1267,7 @@ def render_text_card(
             cx += hi_size + 8
     if title:
         dr.text((x0 + hi_w, y), _fit(dr, title, fonts["标题"], max(60, inner - hi_w)),
-                font=fonts["标题"], fill=colors["标题"])
+                font=fonts["标题"], fill="white", stroke_width=1)
     if title or hi:
         y += title_h
 
@@ -1263,7 +1281,7 @@ def render_text_card(
             cy = y + sizes["次要"] // 2 + 4
             if label:
                 tw = dr.textlength(label, font=fonts["次要"])
-                dr.ellipse([x0 + 1, cy - 3, x0 + 7, cy + 3], fill=colors["强调"])
+                _diamond(dr, x0 + 5, cy, 6, colors["强调"])
                 dr.text((x0 + 13, cy - sizes["次要"] // 2 - 1), label,
                         font=fonts["次要"], fill=colors["金深"])
                 _sx2 = x0 + 13 + tw + 10
@@ -1281,8 +1299,12 @@ def render_text_card(
                 y += lh
         else:
             ind, wrapped = b[1], b[2]
+            badge = wrapped[0].startswith(("小不点 ", "大块头 ")) if wrapped else False
+            if badge:
+                dr.rounded_rectangle((x0-7, y-3, x1+7, y+lh*len(wrapped)-5), 9,
+                                     fill="#DEF5ED" if wrapped[0].startswith("小") else "#FFF0D1")
             for w_ in wrapped:
-                dr.text((x0 + ind, y), w_, font=fonts["正文"], fill=colors["正文"])
+                dr.text((x0 + ind, y), w_, font=fonts["正文"], fill=colors["标题" if badge else "正文"])
                 y += lh
 
     # 底部版本号水印（画在图片最下方居中，浅灰但看得见）
