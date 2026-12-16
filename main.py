@@ -177,6 +177,7 @@ def _grid():
         spec = importlib.util.spec_from_file_location("lk_egg_grid", str(fp))
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
+        m.banner_painter = getattr(_card(), "_night_banner", None)
         _GRID_MOD = m
     except Exception as e:
         logger.warning(f"[网格图] grid.py 加载失败，退回普通卡片: {type(e).__name__}: {e}")

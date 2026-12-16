@@ -52,32 +52,42 @@ SAT = 24
 
 # ---------------------------------------------------------------- 配色
 
-#: 默认配色。前 8 个和 card.py 同名同义（card_theme 配置直接生效），
-#: 其余是这套「暖纸图鉴」版式专用（grid_theme 配置覆盖）。
-# 参考 rocom / gamewiki：暖纸底 + 白磨砂卡 + 单一金强调，卡片不再整张上色。
+# 卡片与两种网格引擎共享主题和页头，独立运行时仍支持纯色渐变。
+banner_painter = None
 THEME_DEFAULT: Dict[str, str] = {
-    "背景": "#F3EDE0",   # 暖纸底
-    "卡片": "#FFFDF8",   # 白磨砂卡
-    "边框": "#E9DFCC",   # 1px 暖灰边框
-    "标题": "#2C2418",   # 深褐标题
-    "正文": "#4A4032",   # 褐正文
-    "次要": "#8E8170",   # 暖灰次要
-    "强调": "#E8A72C",   # 单一金强调
-    "标签底": "#F7F0E0", # 浅奶油标签/底色
-    "网格线": "#DED2BC", # 分隔线
-    "容器底": "#F3EDE0", # 页面纸底
-    "头像底": "#FFF9EC", # 头像奶油底
-    "阴影": "#6B5634",   # 暖褐阴影
-    "空白": "#B8AB94",   # 空状态灰
-    "天空顶": "#F6F0E3", # 纸面渐变顶（保留键，兼容旧配置）
-    "天空底": "#EFE5D3", # 纸面渐变底
-    "金": "#E8A72C",     # 金
-    "金深": "#B9771D",   # 深金
-    "纸": "#F3EDE0",     # 页面纸底
-    "纸边": "#E9DFCC",   # 纸边框
-    "云": "#FFFDF8",     # 保留键
-    "星": "#FFD978",     # 保留键
+    "背景": "#E1E9FB",   # 暖纸底
+    "卡片": "#FFFEF9",   # 白卡
+    "边框": "#C6D2ED",   # 1px 边框
+    "标题": "#223767",   # 深褐
+    "正文": "#314465",   # 褐
+    "次要": "#586989",   # 暖灰
+    "强调": "#E6A645",   # 金
+    "标签底": "#EDF2FF", # 浅奶油
+    "天空顶": "#D1E5FF", # 纸面渐变顶
+    "天空底": "#EBE5FB", # 纸面渐变底
+    "金": "#E6A645",
+    "金深": "#6751A2",
+    "纸": "#E1E9FB",
+    "纸边": "#C6D2ED",
+    "云": "#FFFEF9",
+    "星": "#FFD978",
+    "网格线": "#D1DCED",
+    "容器底": "#E1E9FB",
+    "头像底": "#F0F4FF",
+    "阴影": "#293B66",
+    "空白": "#586989",
 }
+
+
+def _banner_uri(width, height):
+    if not banner_painter or not _pil():
+        return ""
+    banner = _pil()[0].new("RGB", (width, height))
+    banner_painter(banner, height)
+    buf = io.BytesIO()
+    banner.save(buf, "PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
 
 #: 标签类型 → (文字色, 底色)。只做低饱和功能色，不抢主视觉。
 TAG_STYLE: Dict[str, Tuple[str, str]] = {
@@ -682,12 +692,7 @@ def render_grid(
     theme: Any = "",
     empty_text: str = "这里还没有登记到精灵",
 ) -> bytes:
-    """画一张「暖纸图鉴」网格图，返回 PNG 字节。
-
-    参考 rocom / gamewiki 的做法：暖纸底 + 白磨砂卡 + 单一金色强调，
-    不再给每张卡整张上系别色，也不再堆金色缎带/包角/多层描边。
-    和 templates/grid.html 共用同一份数据与尺寸公式。
-    """
+    """网格图与 HTML 模板共享版面和配色。"""
     pil = _pil()
     if not pil:
         raise RuntimeError("没装 Pillow")
@@ -760,30 +765,18 @@ def render_grid(
             img.alpha_composite(tex, (tx, ty))
     draw = ImageDraw.Draw(img)
 
-    # ---------------- 顶部金色横幅（满幅） ----------------
-    _grad_round(img, (-2, -2, W + 2, TOP_H), 0, th["星"], th["强调"],
-                horizontal=True)
-    # 幽灵字：在横幅内裁切，不压正文
-    _ghost = "ROCO KINGDOM"
-    _gs = max(24, min(int(TOP_H * 0.82), 86))
-    _gf = _font(font_path, _gs, bold=True)
-    _gw = _tw(draw, _ghost, _gf)
-    if _gw > W * 0.72:
-        _gs = max(18, int(_gs * W * 0.72 / max(1.0, _gw)))
-        _gf = _font(font_path, _gs, bold=True)
-        _gw = _tw(draw, _ghost, _gf)
-    _gl = Image.new("RGBA", (W, TOP_H), (0, 0, 0, 0))
-    ImageDraw.Draw(_gl).text((W - 24 - _gw, TOP_H - _gs - 2), _ghost,
-                             font=_gf, fill=(255, 255, 255, 40))
-    img.alpha_composite(_gl)
+    if banner_painter:
+        banner_painter(img, TOP_H)
+    else:
+        _grad_round(img, (-2, -2, W + 2, TOP_H), 0, (32, 50, 109), (86, 100, 181))
 
     # 标题 / 副标题
     draw.text((M, 22), _ellipsis(draw, str(header or ""), f_head, inner_w - 170),
-              font=f_head, fill=th["标题"])
+              font=f_head, fill="white")
     if str(subtitle or "").strip():
         draw.text((M + 2, 22 + fs_head + 4),
                   _ellipsis(draw, str(subtitle), f_sub_head, inner_w - 170),
-                  font=f_sub_head, fill=(74, 64, 50))
+                  font=f_sub_head, fill="#E3F0FF")
 
     # 右侧「共 N 只」胶囊
     _cnt = int(total or len(all_cards))
@@ -794,7 +787,7 @@ def render_grid(
     _px0 = _px1 - _ptw
     _py0 = 26
     draw.rounded_rectangle([_px0, _py0, _px1, _py0 + _ph],
-                           radius=_ph / 2.0, fill=(255, 255, 255, 120),
+                           radius=_ph / 2.0, fill=(255, 248, 222),
                            outline=(255, 255, 255, 170), width=1)
     draw.text((_px0 + 13, _py0 + (_ph - fs_sub_head) / 2.0 - 2),
               _pt, font=f_sub_head, fill=(92, 66, 20))
@@ -1129,6 +1122,7 @@ def html_data(
         "gap": GAP,
         "pgap": PGAP,
         "top_h": top_h,
+        "banner_uri": _banner_uri(W, top_h),
         "panel_top": panel_top,
         "pill_h": pill_h,
         "avatar_d": avatar_d,

@@ -42,28 +42,20 @@
     z-index: 0;
   }
 
-  /* ---------------- 顶部金色横幅 ---------------- */
+  /* ---------------- 星夜城堡 ---------------- */
   .topbar {
     position: relative;
     height: {{ top_h }}px;
     padding: 0 {{ m }}px;
     display: flex;
     align-items: center;
-    background: linear-gradient(90deg, {{ color["星"] }}, var(--accent));
+    background: linear-gradient(#20326D, #5664B5);
+    {% if banner_uri %}
+    background-image: url("{{ banner_uri }}");
+    background-size: cover;
+    {% endif %}
     overflow: hidden;
     z-index: 1;
-  }
-  .ghost {
-    position: absolute;
-    right: 20px;
-    bottom: -10px;
-    font-size: {{ top_h * 0.78 }}px;
-    line-height: 1;
-    font-weight: 900;
-    letter-spacing: 4px;
-    color: rgba(255, 255, 255, .24);
-    white-space: nowrap;
-    pointer-events: none;
   }
   .head { position: relative; z-index: 2; min-width: 0; }
   .head h1 {
@@ -72,13 +64,13 @@
     line-height: 1.08;
     font-weight: 800;
     letter-spacing: .5px;
-    color: var(--title);
+    color: white;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .head .sub {
     margin-top: 5px;
     font-size: {{ base - 5 }}px;
-    color: rgba(44, 36, 24, .74);
+    color: #E3F0FF;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .count {
@@ -88,7 +80,7 @@
     flex: none;
     padding: 6px 14px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .46);
+    background: #FFF8DE;
     border: 1px solid rgba(255, 255, 255, .58);
     color: #5C4214;
     font-size: {{ base - 5 }}px;
@@ -293,7 +285,6 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="ghost">ROCO KINGDOM</div>
     <div class="head">
       <h1>{{ header }}</h1>
       {% if subtitle %}<div class="sub">{{ subtitle }}</div>{% endif %}
