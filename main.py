@@ -3938,7 +3938,10 @@ class LkEggPlugin(Star):
         lines: List[str] = []
         # 百分比统一留 2 位（真实值换算过来会是 0.714286 这种长尾）
         _num = lambda v: f"{round(float(v), 2):g}"
-        _fmt = lambda x: (f"身高 {_num(x['h'])}%{'（默认）' if x['h_default'] else ''}"
+        def _fmt(x):
+            if x.get("auto_mate"):
+                return f"身高 {x['h']:g}%　体重 {x['w']:g}%　声音 {x['db']}（自动配对）"
+            return (f"身高 {_num(x['h'])}%{'（默认）' if x['h_default'] else ''}"
                           f"　体重 {_num(x['w'])}%{'（默认）' if x['w_default'] else ''}"
                           f"　声音 {x['db']}{'（默认）' if x['db_default'] else ''}")
         a, b, _gn, _calc_ok = self._fix_genetics_roles(g, a, b)
@@ -4092,11 +4095,7 @@ class LkEggPlugin(Star):
 
     def _gen_line(self, g: Any, r: Dict[str, Any],
                   both: bool = True) -> List[str]:
-        """一行式推演（紧凑）。
-
-        `both=True`（只发一只、自动补配偶）→ 大块头 / 小不点两行都给；
-        `both=False`（显式两只）→ 只给「离得近」的那一边（代数小者，一样近取小不点）。
-
+        """按双亲身高筛选，跨中线时显示两个方向。
         格式：`小不点 5代 小婉5代 配0/0 ·四代等效`
           名称  代数  组合奖牌 默认配偶  等效提示
         """
@@ -4220,13 +4219,11 @@ class LkEggPlugin(Star):
         _rows.sort(key=lambda x: (x[0], x[1]))
         # 显式两只：只留最近的那一边（「数据已经有一个目标」就别再列另一头）
         if not both:
-            # 两只体重分处中线两侧时保留两个目标。
-            _fh = float(r["father_w_pct"])
-            _mh = float(r["mother_w_pct"])
-            if _fh >= 50 and _mh >= 50:
-                _rows = [x for x in _rows if x[1] == 1]
-            elif _fh < 50 and _mh < 50:
-                _rows = [x for x in _rows if x[1] == 0]
+            # 未舍入的身高决定方向。
+            father_small = r.get("father_small", r["father_h_pct"] < 50)
+            mother_small = r.get("mother_small", r["mother_h_pct"] < 50)
+            if father_small == mother_small:
+                _rows = [x for x in _rows if x[1] == int(not father_small)]
         out = [x[2] for x in _rows]
         return out
 
@@ -4382,7 +4379,7 @@ class LkEggPlugin(Star):
                 _iter["p_h"] = me["p_w"]
                 _h_note = "（没给身高，按体重百分位补齐）"
             # 体重在区间下半 → 冲小不点；上半 → 冲大块头
-            _target = "small" if (me.get("p_w") or 0) < 0.5 else "big"
+            _target = "small" if _iter["p_h"] < 0.5 else "big"
             if _target == "big":
                 _ph, _pw = 100.0, 100.0
                 _tname = "大块头"
@@ -5131,20 +5128,8 @@ class LkEggPlugin(Star):
 
     @staticmethod
     def _full_weight_rate(r: Dict[str, Any]) -> Optional[float]:
-        """精灵蛋「满重率」= 50 / D。
-
-        D = 蛋档位（1 克一档）= MAX − MIN + 1，单位克。
-        验证：菇菇丁 385~500 g → D=116 → 50/116 = 43.1%
-        （正好等于之前算的 500 g 那档概率）。
-        """
-        rng = r.get("egg_g_range")
-        if not rng or len(rng) != 2:
-            return None
-        lo, hi = int(rng[0]), int(rng[1])
-        d = hi - lo + 1
-        if d <= 0:
-            return None
-        return round(50.0 / d, 6)
+        """本胎达到物种蛋重上限的概率。"""
+        return r.get("full_rate")
 
     def _extra_species_rows(self, rec: Dict[str, Any]) -> List[tuple]:
         """星光/回顾 + 孵化时间 + 全阶段体型，追加在图鉴行末尾。

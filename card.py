@@ -612,7 +612,7 @@ def _night_banner(img, height):
             d.line((x, y-r, x, y-r*2), gold, 2)
             d.polygon([(x, y-r*2), (x+r, y-r*1.7), (x, y-r*1.4)], gold)
     d.line((0, h-4, w, h-4), gold, 5)
-    img.paste(sky.resize((img.width, int(height)), Image.Resampling.LANCZOS), (0, 0))
+    img.paste(sky.resize((img.width, int(height)), getattr(Image, "Resampling", Image).LANCZOS), (0, 0))
 
 
 def render_card(

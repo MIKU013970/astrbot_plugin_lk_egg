@@ -1,27 +1,7 @@
 # -*- coding: utf-8 -*-
-"""遗传计算（洛克王国世界）—— 从「medal-inherit」skill 移植过来的单代计算内核。
-
-来源与口径
-----------
-全部公式来自压缩包 `遗传计算skill_20261122/medal-inherit`（作者实测校准），
-本模块只做移植 + 适配插件数据结构，**没有新增任何自造规则**。
-
-    亲本身高%   p = (H − L)/(U − L)          L/U = 该物种一阶段身高区间
-    子代身高%   p_child = (p父 + p母)/2，再过两段量化：
-                蛋档 Ne=(Ue−Le)/0.01+1 → ke=floor(p×Ne) → 蛋高 E
-                → 蛋% =(E−Le)/(Ue−Le) → 个体档 k1=floor(蛋%×N1) → 孵出身高
-    子代体重%   规则1（一般）：(父%+母%)/2 ± 1pp
-                规则2（双亲身高同为极值）：锁到那一端的高平台（满端 99.17）
-    小不点      身高落在最低档 **且** 体重% ≤ 2.0
-    大块头      身高落在最高档 **且** 体重% ≥ 98.0
-    声音奖牌    dB ≥ 96 婉转声 / ≤ −96 粗嗓门（本模块保留但默认不参与，缺输入）
-
-关于「几代」
------------
-源 skill 里**没有代数/多代迭代模型**：奖牌不看「传了几代」，
-而是看子代出生时的身高档 + 体重%，**一代定生死**。
-所以本模块提供的是「这一对父母 → 子代能否出奖牌 + 概率」，
-不做「需要繁育几代」的推算（那需要源数据不存在的迭代规则）。
+"""遗传计算与多代推演。
+按各自物种区间归一化双亲身高，以均值独立计算蛋档、孵化档和体重中心。
+下一代从孵化档起算。声音均值向零取整。
 """
 from __future__ import annotations
 
@@ -335,6 +315,8 @@ class Genetics:
             "dex": mo["rec"].get("dex"), "attr": mo["rec"].get("attr"),
             "child_species": base,
             "egg": mo["egg"], "shiny": mo["rec"].get("shiny"),
+            "father_small": p_fh < 0.5,
+            "mother_small": p_mh < 0.5,
             "father_h_pct": round(p_fh * 100, 2),
             "father_w_pct": round(p_fw * 100, 2),
             "mother_h_pct": round(p_mh * 100, 2),
@@ -392,6 +374,12 @@ class Genetics:
             out["egg_w_g_hi"] = _g_hi
             # 档位概率分布（P 均匀分布在 ±2% 内）
             out["egg_w_dist"] = egg_weight_dist(_epc, _epn, _min_g, _max_g)
+            # 满重对应物种蛋重上限的最后半克。
+            if _eph <= _epl or _max_g <= _min_g:
+                out["full_rate"] = float(_g_c == _max_g)
+            else:
+                threshold = 1 - 0.5 / (_max_g - _min_g)
+                out["full_rate"] = max(0.0, (_eph - max(threshold, _epl)) / (_eph - _epl))
             out["egg_g_range"] = [_min_g, _max_g]
             out["egg_pct_center"] = round(_epc * 100, 2)
             out["egg_pct_lo"] = round(_epl * 100, 2)
@@ -470,7 +458,7 @@ class Genetics:
     # ---------------------------------------------------------------- 声音奖牌
     @staticmethod
     def voice(fa_db: Optional[int], mo_db: Optional[int]) -> Dict[str, Any]:
-        """子代分贝 = ⌊(父 + 母) / 2⌋（奇数和向下取整）。
+        """子代分贝 = trunc((父 + 母) / 2)。
 
         ≥ +96 → 婉转声；≤ −96 → 粗嗓门（源 skill：478 颗蛋 474 颗吻合）。
         两个分贝都要有才给结果，缺一个就返回空 dict（不猜）。
@@ -490,12 +478,11 @@ class Genetics:
         """反解：给定父本分贝，母本分贝要到多少才出声音奖牌。
 
         婉转声：⌊(父+母)/2⌋ ≥ 96  ⇔  父+母 ≥ 192  ⇔  母 ≥ 192 − 父
-        粗嗓门：⌊(父+母)/2⌋ ≤ −96 ⇔  (父+母)/2 < −95 ⇔ 父+母 ≤ −191 ⇔ 母 ≤ −191 − 父
-        （向下取整的边界差 1，这里按严格推导写）
+        粗嗓门：父+母 ≤ −192。
         """
         f = int(fa_db)
         if target == "rough":
-            need = -191 - f
+            need = -2 * VOICE_ABS - f
             return {"target": "rough", "father_db": f, "need_max": need,
                     "thr": -VOICE_ABS}
         need = 192 - f
@@ -690,6 +677,7 @@ class Genetics:
                 elif w is not None and h is None:
                     h = w
                     notes.append(f"身高按同一体型补齐 {h:g}%")
+        missing_h, missing_w = h is None, w is None
         if h is None and w is not None:
             h = w
         if w is None and h is not None:
@@ -699,7 +687,7 @@ class Genetics:
                 "h": float(h) if h is not None else self.DEFAULT_PCT,
                 "w": float(w) if w is not None else self.DEFAULT_PCT,
                 "db": int(round(db)) if db is not None else self.DEFAULT_DB,
-                "h_default": h is None, "w_default": w is None, "db_default": db is None,
+                "h_default": missing_h, "w_default": missing_w, "db_default": db is None,
                 "notes": notes}
 
     @property
@@ -760,7 +748,7 @@ class Genetics:
         下一个已知精灵名 = 第二只的起点。
 
         `single_height`（v2.5.6）：只写一只精灵 + 一个数字时，把这个数字按身高%
-        处理（「治愈兔100%」「治愈兔0.82」），配偶自动补同种满阶。
+        处理（「治愈兔100%」「治愈兔0.82」），配偶按身高方向补齐。
         """
         raw = normalize_pct(str(text or "")).replace("+", " ")
         # 多行 / 制表符 / 全角空格一律当分隔符（以前 "37% \n小黑猫" 会切出 "\n" 这个 token）
@@ -804,7 +792,7 @@ class Genetics:
         if len(idx) < 2:
             # 只认出**一只**精灵：
             #   · 后面没数字 → 交给「裸名查询」
-            #   · 后面有数字 → 配偶自动补「同种精灵的满阶（100% / 100% / 100）」
+            #   · 后面有数字 → 配偶自动补「同种精灵对应方向的极值」
             nm = self.real_name(toks[idx[0]])
             tail = toks[idx[0] + 1:]
             if not tail:
@@ -818,7 +806,7 @@ class Genetics:
                     for x in tail)
                 return {"error": one["error"], "looks_like": _has_digit}
             _od = one.get("db")
-            _mate_h = _mate_w = 0.0 if one["w"] < 50 else 100.0
+            _mate_h = _mate_w = 0.0 if one["h"] < 50 else 100.0
             if _od is None:
                 _mate_db = self.DEFAULT_DB
             elif _od > 0:
@@ -856,7 +844,7 @@ class Genetics:
                     "looks_like": _has_digit}
         for parent, other in ((a, b), (b, a)):
             if parent["h_default"] and parent["w_default"]:
-                parent["h"] = parent["w"] = 0.0 if other["w"] < 50 else 100.0
+                parent["h"] = parent["w"] = 0.0 if other["h"] < 50 else 100.0
         return {"ok": True, "a": a, "b": b}
 
     @staticmethod
