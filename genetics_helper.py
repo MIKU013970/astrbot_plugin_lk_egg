@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """遗传计算与多代推演。
-按各自物种区间归一化双亲身高，以均值独立计算蛋档、孵化档和体重中心。
+按各自物种区间归一化双亲身高，以均值计算蛋档及体重中心，再由蛋档映射孵化档。
 下一代从孵化档起算。声音均值向零取整。
 """
 from __future__ import annotations
@@ -144,24 +144,42 @@ def egg_weight_g(p_sub: float, w_min_g: int, w_max_g: int) -> int:
     return max(lo, min(hi, g))
 
 
+def _height_mean(a: float, b: float, h_egg) -> float:
+    """配极值时，还原表格显示到两位小数的门槛。更精细的输入按原值计算。"""
+    if h_egg:
+        n = _slots(*h_egg)
+        if n > 1:
+            low = 2 / n
+            for mate, value in ((a, b), (b, a)):
+                if mate in (0, 1):
+                    limit = low if mate == 0 else 1 - low
+                    if abs(value * 100 - round(limit * 100, 2)) < 1e-12:
+                        return (mate + limit) / 2
+    return (a + b) / 2
+
+
 def hatch_height(p: float,
                  h_egg: Optional[Tuple[float, float]],
                  h_stage1: Optional[Tuple[float, float]]
                  ) -> Dict[str, Any]:
-    """按同一身高均值分别落蛋档和一阶段档。"""
+    """先按双亲均值落蛋档，再由蛋档百分位映射到一阶段。"""
     out: Dict[str, Any] = {"model": "exact"}
     if h_egg:
         le, ue = float(h_egg[0]), float(h_egg[1])
         n_egg = _slots(le, ue)
         k_egg = max(0, min(n_egg - 1, int(math.floor(p * n_egg + 1e-12))))
         egg_m = round(min(le + 0.01 * k_egg, ue), 3)
-        egg_pct = (egg_m - le) / (ue - le) if ue > le else 0.0
+        egg_pct = k_egg / (n_egg - 1) if n_egg > 1 else 0.0
         out.update({"egg_h": egg_m, "egg_slot": k_egg, "egg_slots": n_egg,
                     "egg_pct": round(egg_pct * 100, 1)})
     if h_stage1:
         l1, u1 = float(h_stage1[0]), float(h_stage1[1])
         n1 = _slots(l1, u1)
-        k1 = max(0, min(n1 - 1, int(math.floor(p * n1 + 1e-12))))
+        if h_egg and n_egg > 1:
+            # 整数除法保留精确档位，满档时封顶。
+            k1 = min(n1 - 1, k_egg * n1 // (n_egg - 1))
+        else:
+            k1 = max(0, min(n1 - 1, math.floor(p * n1 + 1e-12)))
         out.update({"model": "exact" if h_egg else "approx(无蛋身高区间)",
                     "hatch_h": round(min(l1 + 0.01 * k1, u1), 3),
                     "hatch_slot": k1, "hatch_slots": n1,
@@ -273,7 +291,10 @@ class Genetics:
         both_max = h_known and p_fh >= 0.999 and p_mh >= 0.999
         both_min = h_known and p_fh <= 0.001 and p_mh <= 0.001
         rule2 = model == "legacy" and (both_max or both_min)
-        p_c = (p_fh + p_mh) / 2.0
+        base = mo["rec"].get("base") or mo["name"]
+        brec = self._species.get(base) or mo["rec"] or {}
+        p_c = (_height_mean(p_fh, p_mh, brec.get("h_egg")) if h_known
+               else (p_fh + p_mh) / 2.0)
 
         if model == "max":
             w_c = max(p_fw, p_mw)
@@ -284,15 +305,12 @@ class Genetics:
         else:
             if h_known:
                 # 子代体重% = P子 = (父身高% + 母身高%)/2（用户口径）
-                w_c = (p_fh + p_mh) / 2.0
+                w_c = p_c
             else:
                 # 有一方身高未知 → P子 算不出来，退回「父母体重%平均」兜底
                 # （不能把未知当 0%，那会误判成小不点）
                 w_c = (p_fw + p_mw) / 2.0
 
-        # 子代物种 = 母本的基础形态（蛋属于基础形态）
-        base = mo["rec"].get("base") or mo["name"]
-        brec = self._species.get(base) or mo["rec"] or {}
         hh = hatch_height(p_c, brec.get("h_egg"), brec.get("h_stage1"))
         h_at_max = h_at_min = None
         if hh.get("hatch_slot") is not None:
@@ -386,13 +404,8 @@ class Genetics:
                     max_gen: int = 20, noise: float = P_SUB_NOISE) -> Dict[str, Any]:
         """逐代模拟：每代「保留最优子代 → 配一个固定百分位的配偶」重复下去。
 
-        依据就是源 skill 的规则1：`p_child = (p父 + p母) / 2`。
-        把它反复应用就是迭代收敛：
-
-            p_n = 1 − (1 − p_0) / 2^n        （配偶固定 100% 时）
-
-        身高按一阶段区间独立落档，所以是有限步跳档；
-        体重是连续量 + ±2pp 包络，判定标准放宽成「≥ 目标线」。
+        各代先算蛋档，再用蛋档百分位落一阶段档。体重中心仍取双亲身高均值。
+        以身高到端且体重有概率过线为第一次达标。
 
         ⚠ 这是**由单代公式推导**出来的模型，源 skill 本身只实测过单代；
         多代结论属于数学外推，已在此标注。
@@ -409,7 +422,9 @@ class Genetics:
         hit_gen = None
         for gen in range(1, max_gen + 1):
             parent_h = p_h
-            p_child_h = (parent_h + ph_partner) / 2.0
+            # 只有输入亲本可能来自表格两位小数。后续传递实际档位。
+            p_child_h = (_height_mean(parent_h, ph_partner, h_egg) if gen == 1
+                         else (parent_h + ph_partner) / 2.0)
             hh = hatch_height(p_child_h, h_egg, h_stage1)
             p_h = hh.get("hatch_pct", 0.0) / 100.0 if hh.get("hatch_slot") is not None else p_child_h
 
