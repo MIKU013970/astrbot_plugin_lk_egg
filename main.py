@@ -4064,12 +4064,11 @@ class LkEggPlugin(Star):
         lines.append("")
         lines.append("━━━ 多代推演 ━━━")
         lines.append(f" 父={a['name']}　母={b['name']} ")
-        _auto = bool((a or {}).get("auto_mate") or (b or {}).get("auto_mate"))
-        lines.extend(self._gen_line(g, r, both=_auto))
+        lines.extend(self._gen_line(g, r, both=False))
         if r2 is not None:
             lines.append("")
             lines.append(f" 父={b['name']}　母={a['name']} ")
-            lines.extend(self._gen_line(g, r2, both=_auto))
+            lines.extend(self._gen_line(g, r2, both=False))
 
         lines.append("")
         lines.append(f"—— 公式与实测数据：{SOURCE_BILI_GENETICS} ——")
@@ -4088,7 +4087,7 @@ class LkEggPlugin(Star):
         try:
             _nz = max(0.0, float(self._cfg("genetics_weight_noise", 2.0)))
         except (TypeError, ValueError):
-            _nz = 3.0
+            _nz = 2.0
         return g.pair(_f, _m, noise=_nz)
 
     def _gen_line(self, g: Any, r: Dict[str, Any],
@@ -4120,7 +4119,7 @@ class LkEggPlugin(Star):
                 "egg": list((g.get(_base) or {}).get("egg") or []),
             }
             gi = g.generations(start, _t, partner_h_pct=_ph,
-                               partner_w_pct=_pw, max_gen=20)
+                               partner_w_pct=_pw, max_gen=20, noise=r.get("noise", 2.0))
             # 代数口径：**这一胎本身就是第 1 代**。
             # 所以「这一胎就带牌」→ 第 1 代；再配 n 次才带牌 → 第 n+1 代。
             # 「带牌」按**有概率**算（不要求中心值达标）：
@@ -4221,12 +4220,9 @@ class LkEggPlugin(Star):
         _rows.sort(key=lambda x: (x[0], x[1]))
         # 显式两只：只留最近的那一边（「数据已经有一个目标」就别再列另一头）
         if not both:
-            # 显式两只：按「双亲身高在哪一端」定方向（v2.7.8）
-            #   都 ≥50% → 冲大块头，只留大块头
-            #   都 <50% → 冲小不点，只留小不点
-            #   一高一低（跨中线）→ 方向不明，两边都留
-            _fh = float(r.get("father_h_pct") or 0)
-            _mh = float(r.get("mother_h_pct") or 0)
+            # 两只体重分处中线两侧时保留两个目标。
+            _fh = float(r["father_w_pct"])
+            _mh = float(r["mother_w_pct"])
             if _fh >= 50 and _mh >= 50:
                 _rows = [x for x in _rows if x[1] == 1]
             elif _fh < 50 and _mh < 50:
@@ -4258,7 +4254,7 @@ class LkEggPlugin(Star):
             "egg": list((g.get(_base) or {}).get("egg") or []),
         }
         gi = g.generations(start, target, partner_h_pct=_ph,
-                           partner_w_pct=_pw, max_gen=20)
+                           partner_w_pct=_pw, max_gen=20, noise=r.get("noise", 2.0))
         out.append("代　身高%　身高　　体重%　　达标")
         for s in gi["steps"]:
             _h = s["hatch_h"] if s["hatch_h"] is not None else "—"
@@ -4383,12 +4379,12 @@ class LkEggPlugin(Star):
             _iter = dict(me)
             _h_note = ""
             if _iter.get("p_h") is None:
-                _iter["p_h"] = 0.0           # 没给身高 → 按最低档保守推演
-                _h_note = "（没给身高，按最低档 0% 保守推演）"
+                _iter["p_h"] = me["p_w"]
+                _h_note = "（没给身高，按体重百分位补齐）"
             # 体重在区间下半 → 冲小不点；上半 → 冲大块头
             _target = "small" if (me.get("p_w") or 0) < 0.5 else "big"
             if _target == "big":
-                _ph, _pw = 100.0, 98.0
+                _ph, _pw = 100.0, 100.0
                 _tname = "大块头"
             else:
                 _ph, _pw = 0.0, 0.0
@@ -4400,7 +4396,7 @@ class LkEggPlugin(Star):
             try:
                 gi = g.generations(_iter, _target, partner_h_pct=_ph,
                                    partner_w_pct=_pw, max_gen=20)
-                lines.append("代　身高%　　身高　　满档/空档　体重%　　规则2　有概率/稳了")
+                lines.append("代　身高%　　身高　　满档/空档　体重%　　有概率/中心过线")
                 for s in gi["steps"]:
                     _edge = ("是" if (s["at_max"] if _target == "big" else s["at_min"])
                              else "否")
@@ -4412,16 +4408,13 @@ class LkEggPlugin(Star):
                         f"{s['gen']}　{s['h_pct']:.1f}%　"
                         f"{s['hatch_h'] if s['hatch_h'] is not None else '—'}m　"
                         f"{_edge}　{s['w_pct']:.2f}%　"
-                        f"{'是' if s['rule2'] else '否'}　"
                         f"{_mark}")
                 if gi["gen"]:
                     _s = gi["steps"][-1]
-                    _why = (f"规则2 触发：双亲身高都到端 → 体重锁至 "
-                            f"{self.RULE2_TEXT[_target]}" if _s.get("rule2")
-                            else "体重逐代累积到位")
+                    _why = "按双亲身高均值计算体重"
                     lines.append("")
                     _s2 = gi["steps"][-1] if gi["steps"] else {}
-                    _st = ("稳了" if _s2.get("ok")
+                    _st = ("中心过线" if _s2.get("ok")
                            else "有概率（±2% 包络能覆盖到线）")
                     lines.append(f"→ 第 {gi['gen']} 代起{_st}能出{_tname}　（{_why}）")
                 else:

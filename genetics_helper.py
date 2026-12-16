@@ -122,16 +122,7 @@ def egg_weight_dist(p_center: float, p_noise: float,
                     min_prob: float = 0.005) -> List[Tuple[int, float]]:
     """蛋重档位概率分布（Decimal 版本，档位边界精确）。
 
-    P 在 `[p_center - p_noise, p_center + p_noise]`（clamp [0,1]）内**均匀分布**，
-    按「实际蛋重(g) = MIN − 0.5 + (MAX − MIN + 1) × P」四舍五入切档，
-    每档的宽度就是它的概率。
-
-    菇菇丁验算（MIN=385, MAX=500, P=100% → 范围 clamp 到 [98%, 100%]）：
-
-        498 g  P∈[98.00, 98.2759]  0.2759%  → 13.8%
-        499 g  P∈[98.2759, 99.1379]  0.8621%  → 43.1%
-        500 g  P∈[99.1379, 100.0]   0.8621%  → 43.1%
-
+    线性映射后按半克边界切分均匀概率。
     返回 [(克数, 概率), ...]，按克数从大到小；概率 < `min_prob` 的档位丢掉。
     """
     lo_g = int(w_min_g)
@@ -145,8 +136,8 @@ def egg_weight_dist(p_center: float, p_noise: float,
         return [(egg_weight_g(p_center, lo_g, hi_g), 1.0)]
     dp_lo = Decimal(str(p_lo))
     dp_hi = Decimal(str(p_hi))
-    dn = Decimal(n)
-    base = Decimal(lo_g) - Decimal("0.5")
+    dn = Decimal(n - 1)
+    base = Decimal(lo_g)
     acc: Dict[int, Decimal] = {}
     for gg in range(lo_g, hi_g + 1):
         seg_lo = (Decimal(gg) - Decimal("0.5") - base) / dn
@@ -168,27 +159,14 @@ def egg_weight_dist(p_center: float, p_noise: float,
 
 
 def egg_weight_g(p_sub: float, w_min_g: int, w_max_g: int) -> int:
-    """蛋重（克）—— 用户公式：
-
-        实际蛋重(g) = MIN − 0.5 + (MAX − MIN + 1) × P子
-        四舍五入；超额数值归到满重蛋 / 最小蛋
-
-    **全程用 Decimal**：`P = 114/116` 这种精确等于 .5 的边界，
-    浮点会算成 498.499999992（floor 后变 498），Decimal 才是 498.5 → 499。
-
-    `MIN` / `MAX` 是蛋尺子的两个端点（整数克），档数 = MAX - MIN + 1。
-    """
+    """体重区间线性映射后四舍五入到克。"""
     lo = int(w_min_g)
     hi = int(w_max_g)
     if hi <= lo:
         return lo
     p = max(0.0, min(1.0, float(p_sub)))
     dp = Decimal(str(p))
-    raw = Decimal(lo) - Decimal("0.5") + Decimal(hi - lo + 1) * dp
-    # 加 1e-9 消掉「114/116 这种精确 .5 被 float 表示成 .4999999999」的误差：
-    #   float(114/116) = 0.9827586206896551 → ×116 = 113.9999999999999916
-    #   raw = 498.49999999999999，不加就会落到 498 而不是 499
-    raw += Decimal("1e-9")
+    raw = Decimal(lo) + Decimal(hi - lo) * dp + Decimal("1e-9")
     g = int(raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     return max(lo, min(hi, g))
 
@@ -197,35 +175,24 @@ def hatch_height(p: float,
                  h_egg: Optional[Tuple[float, float]],
                  h_stage1: Optional[Tuple[float, float]]
                  ) -> Dict[str, Any]:
-    """两段量化：p → 蛋档 → 蛋高 → 蛋% → 孵出个体身高。
-
-    没有蛋身高区间时退回「按 p 直接落一阶段档」的近似（源 skill 同款退化口径）。
-    """
+    """按同一身高均值分别落蛋档和一阶段档。"""
     out: Dict[str, Any] = {"model": "exact"}
     if h_egg:
         le, ue = float(h_egg[0]), float(h_egg[1])
         n_egg = _slots(le, ue)
-        k_egg = max(0, min(n_egg - 1, int(math.floor(p * n_egg))))
+        k_egg = max(0, min(n_egg - 1, int(math.floor(p * n_egg + 1e-12))))
         egg_m = round(min(le + 0.01 * k_egg, ue), 3)
         egg_pct = (egg_m - le) / (ue - le) if ue > le else 0.0
         out.update({"egg_h": egg_m, "egg_slot": k_egg, "egg_slots": n_egg,
                     "egg_pct": round(egg_pct * 100, 1)})
-        if h_stage1:
-            l1, u1 = float(h_stage1[0]), float(h_stage1[1])
-            n1 = _slots(l1, u1)
-            k1 = max(0, min(n1 - 1, int(math.floor(egg_pct * n1))))
-            out.update({"hatch_h": round(min(l1 + 0.01 * k1, u1), 3),
-                        "hatch_slot": k1, "hatch_slots": n1,
-                        "hatch_pct": round(k1 / (n1 - 1) * 100, 1) if n1 > 1 else 0.0})
-        return out
     if h_stage1:
         l1, u1 = float(h_stage1[0]), float(h_stage1[1])
         n1 = _slots(l1, u1)
-        k1 = max(0, min(n1 - 1, int(math.floor(p * n1))))
-        out.update({"model": "approx(无蛋身高区间)",
+        k1 = max(0, min(n1 - 1, int(math.floor(p * n1 + 1e-12))))
+        out.update({"model": "exact" if h_egg else "approx(无蛋身高区间)",
                     "hatch_h": round(min(l1 + 0.01 * k1, u1), 3),
                     "hatch_slot": k1, "hatch_slots": n1,
-                    "hatch_pct": round(k1 / (n1 - 1) * 100, 1) if n1 > 1 else 0.0})
+                    "hatch_pct": k1 / (n1 - 1) * 100 if n1 > 1 else 0.0})
     return out
 
 
@@ -332,7 +299,7 @@ class Genetics:
 
         both_max = h_known and p_fh >= 0.999 and p_mh >= 0.999
         both_min = h_known and p_fh <= 0.001 and p_mh <= 0.001
-        rule2 = both_max or both_min
+        rule2 = model == "legacy" and (both_max or both_min)
         p_c = (p_fh + p_mh) / 2.0
 
         if model == "max":
@@ -342,11 +309,7 @@ class Genetics:
         elif model == "legacy":
             w_c = max(0.98, p_fw, p_mw) if rule2 else (p_fw + p_mw) / 2.0
         else:
-            if both_max:
-                w_c = RULE2_TOP
-            elif both_min:
-                w_c = RULE2_BOTTOM          # 新 skill：直接锁 0.83%
-            elif h_known:
+            if h_known:
                 # 子代体重% = P子 = (父身高% + 母身高%)/2（用户口径）
                 w_c = (p_fh + p_mh) / 2.0
             else:
@@ -363,8 +326,7 @@ class Genetics:
             h_at_max = hh["hatch_slot"] == hh["hatch_slots"] - 1
             h_at_min = hh["hatch_slot"] == 0
 
-        # 规则2 用专用窄包络（实测 334/334 全 ≥98，不掉牌）；其余 ±2%
-        _nz = RULE2_NOISE if rule2 else P_SUB_NOISE
+        _nz = max(0.0, float(noise))
         p_small = _prob_le(w_c * 100, SMALL_MAX, _nz) if h_at_min else 0.0
         p_big = _prob_ge(w_c * 100, BIG_MIN, _nz) if h_at_max else 0.0
 
@@ -381,9 +343,10 @@ class Genetics:
             "rule": ("规则2(双亲身高同为极值)" if rule2
                      else ("规则1(平均) · 身高未知，未判极值" if not h_known
                            else "规则1(平均)")),
+            "noise": _nz,
             "child_w_pct_mean": round(w_c * 100, 2),
-            "child_w_pct_lo": round(max(0.0, w_c * 100 - (RULE2_NOISE if rule2 else P_SUB_NOISE)), 2),
-            "child_w_pct_hi": round(min(100.0, w_c * 100 + (RULE2_NOISE if rule2 else P_SUB_NOISE)), 2),
+            "child_w_pct_lo": round(max(0.0, w_c * 100 - _nz), 2),
+            "child_w_pct_hi": round(min(100.0, w_c * 100 + _nz), 2),
             "p_small": round(p_small, 4),
             "p_big": round(p_big, 4),
             "height_at_extreme": ("max" if h_at_max else "min" if h_at_min else "none"),
@@ -391,11 +354,9 @@ class Genetics:
                            if (fa["egg"] and mo["egg"]) else None),
         }
         out.update(hh)
-        # 声音奖牌：子代分贝 = ⌊(父 + 母)/2⌋（向下取整）。
-        # 注意这个迭代的正负不对称：⌊(x+100)/2⌋ 在 x<100 时永远 <100 → 正向最终卡 99；
-        # 负向因为向下取整能到 −100。奖牌线是 ±96，所以判定只看 |dB| ≥ 96。
+        # 声音均值向零截断。
         if fa.get("db") is not None and mo.get("db") is not None:
-            _d = int(math.floor((float(fa["db"]) + float(mo["db"])) / 2.0))
+            _d = int(math.trunc((float(fa["db"]) + float(mo["db"])) / 2.0))
             out.update({
                 "father_db": int(fa["db"]), "mother_db": int(mo["db"]),
                 "child_db": _d,
@@ -411,16 +372,13 @@ class Genetics:
             out["child_hatch_h"] = hh["hatch_h"]
             out["child_h_pct_slot"] = hh.get("hatch_pct")
         # 蛋重与孵出体重**共用同一个公式**（都用体重%）：
-        #   P子 = 父母体重%平均（规则2 时锁 99.17 / 0.83）
-        #   蛋重(g) = MIN - 0.5 + (MAX - MIN + 1) × P子，四舍五入，超额归两端
-        #   随机包络 ±2%（NOISE）
-        # 身高另走原来的蛋档量化（p_c），不受这里影响。
+        # 蛋重按同一百分位线性映射。
         if brec.get("w_egg"):
             wl, wh = brec["w_egg"]
             _min_g = int(round(wl * 1000))
             _max_g = int(round(wh * 1000))
             _epc = w_c                                   # 0~1，= P子（父母身高%平均，规则2 时锁端）
-            _epn = (RULE2_NOISE if rule2 else P_SUB_NOISE) / 100.0
+            _epn = _nz / 100.0
             _epl = max(0.0, _epc - _epn)
             _eph = min(1.0, _epc + _epn)
             _g_c = egg_weight_g(_epc, _min_g, _max_g)
@@ -444,7 +402,7 @@ class Genetics:
     # ---------------------------------------------------------------- 多代推演
     def generations(self, me: Dict[str, Any], target: str = "big",
                     partner_h_pct: float = 100.0, partner_w_pct: float = 98.0,
-                    max_gen: int = 20) -> Dict[str, Any]:
+                    max_gen: int = 20, noise: float = P_SUB_NOISE) -> Dict[str, Any]:
         """逐代模拟：每代「保留最优子代 → 配一个固定百分位的配偶」重复下去。
 
         依据就是源 skill 的规则1：`p_child = (p父 + p母) / 2`。
@@ -452,8 +410,8 @@ class Genetics:
 
             p_n = 1 − (1 − p_0) / 2^n        （配偶固定 100% 时）
 
-        身高还要过**两段量化**（蛋档 → 蛋% → 个体档），所以是有限步跳档；
-        体重是连续量 + ±1pp 包络，判定标准放宽成「≥ 目标线」。
+        身高按一阶段区间独立落档，所以是有限步跳档；
+        体重是连续量 + ±2pp 包络，判定标准放宽成「≥ 目标线」。
 
         ⚠ 这是**由单代公式推导**出来的模型，源 skill 本身只实测过单代；
         多代结论属于数学外推，已在此标注。
@@ -477,15 +435,7 @@ class Genetics:
             hh = hatch_height(p_child_h, h_egg, h_stage1)
             p_h = hh.get("hatch_pct", 0.0) / 100.0 if hh.get("hatch_slot") is not None else p_child_h
 
-            # 规则2：**双亲**身高都在极值（都满 / 都空）→ 子代体重锁到那一端
-            both_max = parent_h >= 0.999 and ph_partner >= 0.999
-            both_min = parent_h <= 0.001 and ph_partner <= 0.001
-            if both_max:
-                p_w = RULE2_TOP
-            elif both_min:
-                p_w = RULE2_BOTTOM          # 新 skill：低端直接锁 0.83%
-            else:
-                p_w = (p_w + pw_partner) / 2.0
+            p_w = p_child_h
 
             at_max = (hh.get("hatch_slot") is not None
                       and hh["hatch_slot"] == hh["hatch_slots"] - 1)
@@ -497,12 +447,12 @@ class Genetics:
                 "hatch_h": hh.get("hatch_h"),
                 "at_max": at_max, "at_min": at_min,
                 "w_pct": round(w_pct, 2),
-                "rule2": both_max or both_min,
+                "rule2": False,
                 "ok": (at_max and w_pct >= BIG_MIN) if target == "big"
                       else (at_min and w_pct <= SMALL_MAX),
-                # ±1pp 包络下「有概率拿到」的判定
-                "maybe": (at_max and w_pct + P_SUB_NOISE >= BIG_MIN) if target == "big"
-                         else (at_min and w_pct - P_SUB_NOISE <= SMALL_MAX),
+                # ±2pp 包络下「有概率拿到」的判定
+                "maybe": (at_max and _prob_ge(w_pct, BIG_MIN, noise) > 0) if target == "big"
+                         else (at_min and _prob_le(w_pct, SMALL_MAX, noise) > 0),
             })
             # 按「有概率拿牌」判达标（不要求中心值过线）：
             #   体重 97.5% + 2% 包络 = 99.5 ≥ 98 → 算达标
@@ -527,7 +477,7 @@ class Genetics:
         """
         if fa_db is None or mo_db is None:
             return {}
-        child = int(math.floor((int(fa_db) + int(mo_db)) / 2.0))
+        child = int(math.trunc((int(fa_db) + int(mo_db)) / 2.0))
         return {
             "father_db": int(fa_db), "mother_db": int(mo_db),
             "child_db": child,
@@ -740,6 +690,10 @@ class Genetics:
                 elif w is not None and h is None:
                     h = w
                     notes.append(f"身高按同一体型补齐 {h:g}%")
+        if h is None and w is not None:
+            h = w
+        if w is None and h is not None:
+            w = h
         return {"name": name,
                 # 一律填成实际生效值（默认 100 / 100 / 100），下游不用再判 None
                 "h": float(h) if h is not None else self.DEFAULT_PCT,
@@ -813,6 +767,7 @@ class Genetics:
         raw = re.sub(r"[\r\n\t\u3000]+", " ", raw).strip()
         if not raw:
             return {"error": "", "looks_like": False}
+        raw = re.sub(r"^迭代\s*", "", raw)
         _raw = [t for t in raw.replace("　", " ").replace("＋", "+").split(" ") if t]
         # 名字和数字连写（100缇塔10%100）→ 先按已知精灵名拆开
         toks: List[str] = []
@@ -862,16 +817,8 @@ class Genetics:
                     re.fullmatch(r"-?\d+(?:\.\d+)?%?", str(x).strip())
                     for x in tail)
                 return {"error": one["error"], "looks_like": _has_digit}
-            # 配偶按**方向补极值**（v2.6.1 恢复；「同一体型」那条只对输入的那一只生效）：
-            #   身高 / 体重：≥50% → 100（大块头端）；<50% → 0（小不点端）
-            #   声音：>0 → 100；<0 → -100；=0 → 0
-            # 这样「猴麦仔13.64%」= 自己补成 13.64%/13.64%，配偶补 0%/0%，
-            # 推演的就是「拿这只去和 0% 端的配偶生」的结果。
-            _oh = one.get("h")
-            _ow = one.get("w")
             _od = one.get("db")
-            _mate_h = (100.0 if (_oh is None or _oh >= 50) else 0.0)
-            _mate_w = (100.0 if (_ow is None or _ow >= 50) else 0.0)
+            _mate_h = _mate_w = 0.0 if one["w"] < 50 else 100.0
             if _od is None:
                 _mate_db = self.DEFAULT_DB
             elif _od > 0:
@@ -907,6 +854,9 @@ class Genetics:
                 for x in seg_b)
             return {"error": f"第二只「{name_b}」：{b['error']}",
                     "looks_like": _has_digit}
+        for parent, other in ((a, b), (b, a)):
+            if parent["h_default"] and parent["w_default"]:
+                parent["h"] = parent["w"] = 0.0 if other["w"] < 50 else 100.0
         return {"ok": True, "a": a, "b": b}
 
     @staticmethod
@@ -927,7 +877,7 @@ class Genetics:
         if _hit(v):
             return v, 0
         for g in range(1, max_gen + 1):
-            v = int(math.floor((v + int(target_db)) / 2.0))
+            v = int(math.trunc((v + int(target_db)) / 2.0))
             if _hit(v):
                 return v, g
         return None, None
@@ -938,9 +888,7 @@ class Genetics:
         """从 start_db 起，每代配一个 target_db 的配偶，几代能冲到目标分贝。
 
         thr 默认取奖牌线（±96）；传 ±100 表示「要求真正顶到极值」。
-        子代分贝 = ⌊(父 + 母)/2⌋（向下取整），逐代迭代。
-        注意正负不对称：正向 ⌊(x+100)/2⌋ 在 x<100 时永远 <100，最终卡 99；
-        负向因向下取整能到 −100。
+        子代分贝均值向零截断。
         """
         v = int(start_db)
         _up = int(target_db) > 0        # 冲婉转声还是粗嗓门，判定方向不同
@@ -950,7 +898,7 @@ class Genetics:
         if _hit(v):
             return 0
         for g in range(1, max_gen + 1):
-            v = int(math.floor((v + int(target_db)) / 2.0))
+            v = int(math.trunc((v + int(target_db)) / 2.0))
             if _hit(v):
                 return g
         return None
@@ -971,7 +919,7 @@ class Genetics:
         if abs(v) >= VOICE_ABS:
             return v, 0
         for g in range(1, max_gen + 1):
-            v = int(math.floor((v + pv) / 2.0))
+            v = int(math.trunc((v + pv) / 2.0))
             if abs(v) >= VOICE_ABS:
                 return v, g
         return None, None
