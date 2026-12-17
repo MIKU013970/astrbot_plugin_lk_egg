@@ -221,7 +221,7 @@ def _strip_emoji(text: str, *, preserve_columns: bool = False) -> str:
 
 _PLUGIN_DIR = Path(__file__).resolve().parent
 _PLUGIN_NAME = "astrbot_plugin_lk_egg"
-VERSION = "2.8.14"
+VERSION = "2.8.15"
 
 #: 数据来源标注（用户要求：查出结果时能看见原站）
 #: 卡片上放短名（完整 URL 太长会被截断），文字版用下面带 URL 的
@@ -302,7 +302,7 @@ _ROCOM_CACHE_PATH = _data_dir() / "rocom_roles.json"
     "astrbot_plugin_lk_egg",
     "MIKU013970 & DeepSeek",
     "洛克王国查精灵蛋 · 图鉴 / 遗传 / 异色（纯本地）",
-    "2.8.14",
+    "2.8.15",
 )
 class LkEggPlugin(Star):
     def __init__(self, context: Context, config: AstrBotConfig = None):
@@ -4013,7 +4013,7 @@ class LkEggPlugin(Star):
                 _fr = self._full_weight_rate(r)
                 _fr_txt = f"　满重率 {_fr * 100:.2f}%" if _fr is not None else ""
                 lines.append("蛋重　" + "　".join(
-                    f"{_g2kg(g)} kg（{p * 100:.1f}%）" for g, p in _dist) + _fr_txt)
+                    f"{_g2kg(g)} kg（{p * 100:.2f}%）" for g, p in _dist) + _fr_txt)
             else:
                 # 档数多（蛋尺子大）或全被滤掉：只给范围 + 中心，不刷屏
                 # 范围用 ±2% 包络的两个端点（egg_w_g_lo/hi），不要拿 dist 的
