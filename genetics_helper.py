@@ -109,8 +109,8 @@ def egg_weight_dist(p_center: float, p_noise: float,
         return [(egg_weight_g(p_center, lo_g, hi_g), 1.0)]
     dp_lo = Decimal(str(p_lo))
     dp_hi = Decimal(str(p_hi))
-    dn = Decimal(n - 1)
-    base = Decimal(lo_g)
+    dn = Decimal(n)                      # 跨度 = max-min+1（0%=min-0.5, 100%=max+0.5）
+    base = Decimal(lo_g) - Decimal("0.5")
     acc: Dict[int, Decimal] = {}
     for gg in range(lo_g, hi_g + 1):
         seg_lo = (Decimal(gg) - Decimal("0.5") - base) / dn
@@ -132,14 +132,20 @@ def egg_weight_dist(p_center: float, p_noise: float,
 
 
 def egg_weight_g(p_sub: float, w_min_g: int, w_max_g: int) -> int:
-    """体重区间线性映射后四舍五入到克。"""
+    """体重区间线性映射后四舍五入到克。
+
+    v2.8.14：按实测口径 —— 0% 对应「最低克 - 0.5」，100% 对应「最高克 + 0.5」，
+    总跨度 = (max - min + 1) 克（每 1% = 跨度/100 g，逗逗 110g 档 → 1.11g/%）。
+    这样 319.5~320.5g 收束为 320g、318.5~319.5g → 319g、318.28~318.5g → 318g。
+    """
     lo = int(w_min_g)
     hi = int(w_max_g)
     if hi <= lo:
         return lo
     p = max(0.0, min(1.0, float(p_sub)))
     dp = Decimal(str(p))
-    raw = Decimal(lo) + Decimal(hi - lo) * dp + Decimal("1e-9")
+    span = Decimal(hi - lo + 1)
+    raw = Decimal(lo) - Decimal("0.5") + span * dp + Decimal("1e-9")
     g = int(raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     return max(lo, min(hi, g))
 
@@ -389,7 +395,9 @@ class Genetics:
             if _eph <= _epl or _max_g <= _min_g:
                 out["full_rate"] = float(_g_c == _max_g)
             else:
-                threshold = 1 - 0.5 / (_max_g - _min_g)
+                # 满重（max_g 这一克）覆盖 [max-0.5, max+0.5)：p >= 1 - 1/(max-min+1)
+                # 逗逗 110g → 阈值 110/111，±2% 包络 [98%,100%] → 满重率 = (1/111)/0.02 = 50/111 = 45.05%
+                threshold = 1 - 1.0 / (_max_g - _min_g + 1)
                 out["full_rate"] = max(0.0, (_eph - max(threshold, _epl)) / (_eph - _epl))
             out["egg_g_range"] = [_min_g, _max_g]
             out["egg_pct_center"] = round(_epc * 100, 2)
