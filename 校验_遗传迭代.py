@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from genetics_helper import Genetics, hatch_height, egg_weight_g
+from genetics_helper import Genetics, hatch_height, egg_weight_g, egg_weight_dist, _medal_probability
 
 
 class Inheritance(unittest.TestCase):
@@ -50,8 +50,37 @@ class Inheritance(unittest.TestCase):
         for pct, slot in [(33.329, 0), (33.33, 1), (33.334, 1)]:
             self.assertEqual(self.g.pair(dict(a, p_h=pct / 100), b)["egg_slot"], slot)
 
+    def test_displayed_gram_medals(self):
+        a = self.g.resolve("可爱猿")
+        b = self.g.resolve("逗逗")
+        a.update(p_h=.069, p_w=.0641)
+        b.update(p_h=0, p_w=0)
+        result = self.g.pair(a, b)
+        self.assertEqual(result["hatch_h"], .30)
+        self.assertEqual(result["egg_g_range"], [210, 320])
+        self.assertAlmostEqual(result["p_small"], (3 / 111 - .0145) / .04)
+        self.assertEqual(result["p_big"], 0)
+        self.assertAlmostEqual(result["p_small"], sum(
+            prob for gram, prob in result["egg_w_dist"] if gram <= 212))
+        # 4.5% ± 2pp 仍有部分落入 212 g，单代与逐代应一致。
+        b.update(p_h=.09)
+        self.assertEqual(self.g.generations(b, "small", 0, 0)["gen"], 1)
+        self.assertGreater(self.g.pair(b, dict(b, p_h=0))["p_small"], 0)
+
+    def test_gram_edges(self):
+        for center in (0, .0345, .045, .5, .955, .9655, 1):
+            for noise in (0, 2, 3):
+                dist = egg_weight_dist(center, noise / 100, 210, 320, min_prob=0)
+                for big in (False, True):
+                    expected = sum(p for g, p in dist if (g >= 318 if big else g <= 212))
+                    self.assertAlmostEqual(
+                        _medal_probability(center, noise, (.21, .32), big), expected)
+        self.assertEqual(_medal_probability(3 / 111, 0, (.21, .32), False), 0)
+        self.assertEqual(_medal_probability(108 / 111, 0, (.21, .32), True), 1)
+        self.assertAlmostEqual(_medal_probability(.0345, 2, None, False), .1375)
+
     def test_weight_and_voice(self):
-        self.assertEqual(egg_weight_g(.1, 100, 106), 101)
+        self.assertEqual(egg_weight_g(.1, 100, 106), 100)  # 99.5 + 7 × 0.1 = 100.2
         self.assertEqual(self.g.voice(-100, -99)["child_db"], -99)
         self.assertEqual(self.g.voice_need(-100, "rough")["need_max"], -92)
         a = self.g.resolve("治愈兔")

@@ -4002,7 +4002,7 @@ class LkEggPlugin(Star):
         else:
             lines.append("身高　无档位数据（该物种缺一阶段身高区间）")
         lines.append(f"体重　{r['child_w_pct_mean']:.2f}%"
-                     f"（{r['child_w_pct_lo']:.1f}~{r['child_w_pct_hi']:.1f}）")
+                     f"（{r['child_w_pct_lo']:.2f}%~{r['child_w_pct_hi']:.2f}%）")
         _dist = r.get("egg_w_dist")      # 母本缺蛋尺子时是 None，后面统一判空
         if _dist:
             # 概率四舍五入成 0% 的档位不列（看着像坏数据）；全滤掉就退回范围模式
@@ -4443,7 +4443,7 @@ class LkEggPlugin(Star):
                 _egg = r.get("child_egg_w_kg")
                 _h = r.get("hatch_h")
                 bits = [f"子代体重 {r['child_w_pct_mean']:.2f}%"
-                        f"（{r['child_w_pct_lo']:.1f}~{r['child_w_pct_hi']:.1f}）"]
+                        f"（{r['child_w_pct_lo']:.2f}%~{r['child_w_pct_hi']:.2f}%）"]
                 if _h is not None:
                     bits.append(f"身高 {_h} m（{r.get('hatch_pct', 0):.0f}%）")
                 if _egg is not None:

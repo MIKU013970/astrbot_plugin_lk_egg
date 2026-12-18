@@ -18,7 +18,7 @@ BIG_MIN = 98.0         # 大块头：体重% ≥ 98.0
 VOICE_ABS = 96         # |分贝| ≥ 96
 #: **P子** 的随机包络（±%）。
 #:   P子 = (父身高% + 母身高%) / 2，然后 ±2%
-#:   蛋重(g) = MIN + (MAX − MIN) × P子（四舍五入，超额归两端）
+#:   蛋重(g) = MIN − 0.5 + (MAX − MIN + 1) × P子（四舍五入，超额归两端）
 #:   子代体重% 也直接取 P子（同一个值，不再有独立的体重偏移）
 P_SUB_NOISE = 2.0
 
@@ -148,6 +148,31 @@ def egg_weight_g(p_sub: float, w_min_g: int, w_max_g: int) -> int:
     raw = Decimal(lo) - Decimal("0.5") + span * dp + Decimal("1e-9")
     g = int(raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     return max(lo, min(hi, g))
+
+
+def _medal_probability(center: float, noise: float, egg_range, big: bool) -> float:
+    """体重达标概率。center 为 0～1，noise 为百分点，egg_range 单位 kg。"""
+    if egg_range:
+        lo, hi = (round(kg * 1000) for kg in egg_range)
+        span = hi - lo
+        if span > 0:
+            # 显示克数 k 相对最低克的偏移按 span 判奖，随机区间有 span+1 档。
+            limit = (math.ceil(BIG_MIN * span / 100) if big
+                     else math.floor(SMALL_MAX * span / 100))
+            if noise <= 0:
+                k = egg_weight_g(center, lo, hi) - lo
+                return float(k >= limit if big else k <= limit)
+            # 大块头从达标档左端开始，小不点到达标档右端为止。
+            threshold = (limit if big else limit + 1) / (span + 1)
+            left = max(0.0, center - noise / 100)
+            right = min(1.0, center + noise / 100)
+            if right <= left:
+                return _medal_probability(center, 0, egg_range, big)
+            length = right - max(left, threshold) if big else min(right, threshold) - left
+            return max(0.0, length / (right - left))
+    # 没有有效蛋重区间时沿用连续百分位估计。
+    return (_prob_ge(center * 100, BIG_MIN, noise) if big
+            else _prob_le(center * 100, SMALL_MAX, noise))
 
 
 def _height_mean(a: float, b: float, h_egg) -> float:
@@ -324,8 +349,8 @@ class Genetics:
             h_at_min = hh["hatch_slot"] == 0
 
         _nz = max(0.0, float(noise))
-        p_small = _prob_le(w_c * 100, SMALL_MAX, _nz) if h_at_min else 0.0
-        p_big = _prob_ge(w_c * 100, BIG_MIN, _nz) if h_at_max else 0.0
+        p_small = _medal_probability(w_c, _nz, brec.get("w_egg"), False) if h_at_min else 0.0
+        p_big = _medal_probability(w_c, _nz, brec.get("w_egg"), True) if h_at_max else 0.0
 
         out: Dict[str, Any] = {
             "mother": mo["name"], "father": fa["name"],
@@ -346,8 +371,8 @@ class Genetics:
             "child_w_pct_mean": round(w_c * 100, 2),
             "child_w_pct_lo": round(max(0.0, w_c * 100 - _nz), 2),
             "child_w_pct_hi": round(min(100.0, w_c * 100 + _nz), 2),
-            "p_small": round(p_small, 4),
-            "p_big": round(p_big, 4),
+            "p_small": p_small,
+            "p_big": p_big,
             "height_at_extreme": ("max" if h_at_max else "min" if h_at_min else "none"),
             "compatible": (bool(set(fa["egg"]) & set(mo["egg"]))
                            if (fa["egg"] and mo["egg"]) else None),
@@ -442,6 +467,9 @@ class Genetics:
                       and hh["hatch_slot"] == hh["hatch_slots"] - 1)
             at_min = (hh.get("hatch_slot") == 0)
             w_pct = p_w * 100.0
+            big = target == "big"
+            edge = at_max if big else at_min
+            egg_range = brec.get("w_egg")
             steps.append({
                 "gen": gen,
                 "h_pct": round(p_h * 100, 1),
@@ -449,14 +477,10 @@ class Genetics:
                 "at_max": at_max, "at_min": at_min,
                 "w_pct": round(w_pct, 2),
                 "rule2": False,
-                "ok": (at_max and w_pct >= BIG_MIN) if target == "big"
-                      else (at_min and w_pct <= SMALL_MAX),
-                # ±2pp 包络下「有概率拿到」的判定
-                "maybe": (at_max and _prob_ge(w_pct, BIG_MIN, noise) > 0) if target == "big"
-                         else (at_min and _prob_le(w_pct, SMALL_MAX, noise) > 0),
+                "ok": edge and _medal_probability(p_w, 0, egg_range, big) > 0,
+                "maybe": edge and _medal_probability(p_w, noise, egg_range, big) > 0,
             })
-            # 按「有概率拿牌」判达标（不要求中心值过线）：
-            #   体重 97.5% + 2% 包络 = 99.5 ≥ 98 → 算达标
+            # 中心档未过线时，仍可能通过波动命中达标克数。
             if steps[-1]["maybe"] and hit_gen is None:
                 hit_gen = gen
                 break
