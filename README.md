@@ -28,9 +28,8 @@
 1. 把 `astrbot_plugin_lk_egg` 放进 AstrBot 的 `data/plugins/`，装依赖
    （`pip install -r requirements.txt`，核心是 Pillow）。
 2. 重载插件。
-3. 图标（可选）：安装包里只有 `icons/index.json` 映射，没有 PNG。
-   想卡片上有精灵图，就把 `asset_url` 填成 GitHub Release 上的 `icons.zip` 地址，
-   插件首次运行会拉一次存本地；不填也能用，只是卡片上少几张图。
+3. v2.8.17 起，首次启动会自动下载 [icons.zip](https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v1/icons.zip)（约 11.1 MB），校验 SHA-256 后缓存到插件数据目录。已有自定义地址会继续使用。
+   v2.8.16 用户也可以把上面的下载直链填入 `asset_url`，保存并重载，发送 `/洛克素材 更新`。
 
 ---
 
@@ -128,14 +127,14 @@ html_render 就用 HTML 模板，失败自动退回 Pillow。
 | | `genetics_predict_enabled` / `genetics_weight_noise` | 多代推演 / P子 包络（±%） |
 | 出图 | `reply_as_image` `card_theme` `card_width` `card_font_size` `card_font_path` | 图片开关、配色、宽度、字号、字体 |
 | 网格图 | `grid_enabled` `grid_engine` `grid_cols` `grid_per_page` `grid_max_pages` `grid_width` `grid_theme` `grid_avatar` `grid_show_ride` `grid_elem_tint` `grid_special_pets` `grid_season_titles` `grid_cache` `grid_prewarm` `grid_timeout` | 见配置页说明 |
-| 素材 | `asset_url` | 图标 zip 地址（GitHub Release），留空就用不到图标 |
+| 素材 | `asset_url` | 留空使用默认图标包，也可填写自定义 ZIP 直链或用 `off` 关闭下载 |
 
 ---
 
 ## 五、常见问题
 
 **Q：为什么卡片上没有精灵图？**
-`asset_url` 没填 / 第一次运行还没拉完。发一次 `洛克素材` 看状态，或忽略 —— 文字结果不受影响。
+发送 `/洛克素材` 查看状态，发送 `/洛克素材 更新` 强制刷新。Docker 用户请确认容器能访问 GitHub 及其 Release 下载域名。自定义地址请使用 ZIP 文件直链，避免填入网页地址。下载失败时仍可使用文字查询。
 
 **Q：`查ID` / `花种` / `蛋推送` 怎么没了？**
 v2.6.0 把这些要市集控制台的功能整套删掉了。插件现在不连控制台，也不做推送。
@@ -173,6 +172,10 @@ v2.6.0 把这些要市集控制台的功能整套删掉了。插件现在不连�
 - 修复遗传推演代数偏大。每代先算蛋档，再用蛋档百分位映射一阶段身高。体重中心仍取双亲身高百分比均值，默认波动 ±2 个百分点。
 - 配 0% 或 100% 时，若输入正好匹配表格保留两位小数的配对门槛，按精确门槛计算。最小蛋要求严格低于门槛，最大蛋允许等于门槛。
 - 豆粒鹅 40% 配 0/0 时，第 2 代达到最低身高，第 3 代出小不点。豆粒鹅 60% 配 100/100 时，第 1 代满身高，第 2 代出大块头。代数表示最早有机会拿到奖牌的代数。
+
+## v2.8.17 图标包维护
+
+维护者备齐本地 `icons_src` 素材并登录 GitHub CLI 后，可运行 `python tools/pack_icons_zip.py --publish icons-v2` 校验索引、打包并发布新标签。每次使用新标签，并同步更新 `asset_store.py` 的下载地址、SHA-256、配置默认值和本文下载链接。
 
 ## v2.8.16 蛋重与奖牌概率
 
