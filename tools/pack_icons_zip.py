@@ -1,17 +1,7 @@
-# -*- coding: utf-8 -*-
-"""把插件图标打成一个 icons.zip（发布用 / 喂给控制台）。
+"""从作业区素材源打包并核对插件索引。可选 --publish <新标签> 通过 GitHub CLI 发布。"""
+import json
+import subprocess
 
-用途：插件安装包只带 icons/index.json（17 KB），PNG 太大过不了市场审核。
-这个脚本把 icons/ 打成 icons.zip，两个去处：
-
-    python tools/pack_icons_zip.py                     # 只打包，输出到 洛克王国蛋神助手/icons.zip
-    python tools/pack_icons_zip.py --copy-console      # 顺手放进控制台 data/plugin_assets/
-    python tools/pack_icons_zip.py --url <GitHub Release 地址>   # 顺便 POST 给控制台下载
-
-产出 zip 约 7 MB（PNG 已压缩，zip 帮不上忙），放 GitHub Release 当 asset，
-再把地址填进插件配置 asset_url；或者直接 `--copy-console` 走本机控制台。
-"""
-from __future__ import annotations
 
 import argparse
 import shutil
@@ -45,7 +35,20 @@ def main() -> int:
     ap.add_argument("--copy-console", action="store_true",
                     help="同时复制到控制台 data/plugin_assets/icons.zip")
     ap.add_argument("--no-index", action="store_true", help="不把 index.json 打进包（默认打）")
+    ap.add_argument("--publish", metavar="TAG", help="使用已登录的 gh 发布独立图标包")
     args = ap.parse_args()
+    if args.publish and args.no_index:
+        ap.error("发布必须包含 index.json")
+    idx = PLUGIN / "icons" / "index.json"
+    index = json.loads(idx.read_text(encoding="utf-8"))
+    required = set()
+    for key, kind in (("pet", "pet"), ("pet_stage1", "pet"), ("pet_form", "pet"),
+                      ("egg", "egg"), ("egg_form", "egg"), ("pet_shiny", "shiny")):
+        required.update(f"{kind}/{slug}.png" for slug in index[key].values())
+    missing = sorted(name for name in required if not (ICONS / name).is_file())
+    if missing:
+        ap.error(f"缺少 {len(missing)} 张索引图片：{missing[:10]}")
+
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -53,28 +56,27 @@ def main() -> int:
     files = 0
     tmp = out.with_suffix(".tmp")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for kind in ("pet", "egg", "shiny"):
-            d = ICONS / kind
-            if not d.is_dir():
-                print(f"! 跳过不存在的 {kind}/")
-                continue
-            # 安装包不带 form_ 系列（多形态图，占体积且只在少数形态卡用）
-            for f in sorted(d.glob("*.png")):
-                if f.name.startswith("form_"):
-                    continue
-                z.write(f, f"{kind}/{f.name}")
-                files += 1
-        idx = ICONS / "index.json"
-        if not idx.is_file():
-            idx = PLUGIN / "icons" / "index.json"      # index.json 始终在仓库里
-        if idx.is_file() and not args.no_index:
+        for name in sorted(required):
+            z.write(ICONS / name, name)
+            files += 1
+        if not args.no_index:
             z.write(idx, "index.json")
+    with zipfile.ZipFile(tmp) as z:
+        if z.testzip() or not required.issubset(z.namelist()):
+            raise ValueError("图标包校验失败")
     tmp.replace(out)
 
     size = out.stat().st_size
     print(f"✅ {files} 张 + index.json → {out}")
     print(f"   {size / 1024 / 1024:.2f} MB（zip 对已压缩的 PNG 帮不上忙）")
 
+    if args.publish:
+        if out.name != "icons.zip":
+            ap.error("发布文件名必须是 icons.zip")
+        subprocess.run(["gh", "release", "create", args.publish, str(out.resolve()),
+                        "--target", "main", "--title", "洛克王国图标包 " + args.publish,
+                        "--notes", f"包含 {files} 张图标和 index.json。", "--latest=false"],
+                       cwd=PLUGIN, check=True)
     if args.copy_console:
         CONSOLE_ASSETS.mkdir(parents=True, exist_ok=True)
         dst = CONSOLE_ASSETS / "icons.zip"
