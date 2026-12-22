@@ -15,7 +15,7 @@ v2.6.0 起把「蛋神助手市集控制台」那一整套（购买推送 / 查�
 
 联网只有两处，都是可关的：
     1. 公开孵蛋预测接口 https://cinene.cloud/egg/api/compute（identify_use_remote）
-    2. 图标包 asset_url（GitHub Release 的 icons.zip），没有就用包内 index.json
+    2. 图标包 asset_url（GitHub Release 的 icons.zip），留空使用默认发布包
 """
 from __future__ import annotations
 
@@ -318,7 +318,7 @@ class LkEggPlugin(Star):
                 self.assets = am.AssetStore(
                     data_root=_data_dir(), plugin_dir=_PLUGIN_DIR,
                     asset_url=str(self._cfg("asset_url", "") or ""),
-                    timeout=10.0,
+                    timeout=90.0,
                     logger=logger)
         except Exception as e:
             logger.warning(f"[素材] 初始化失败: {type(e).__name__}: {e}")
@@ -3366,6 +3366,8 @@ class LkEggPlugin(Star):
             "header", "subtitle", "footer", "page", "total_pages", "total",
             "width", "cols", "font_size", "font_path", "theme")}
         payload["engine"] = self._grid_engine()
+        if self.assets:
+            payload["icons"] = (self.assets.marker() or {}).get("sha256", "")
         payload["render"] = self._render_sig()
         payload["panels"] = kw.get("panels") or [{"cards": kw.get("cards") or []}]
         raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str)
@@ -3592,7 +3594,13 @@ class LkEggPlugin(Star):
         except Exception as e:
             logger.warning(f"[素材] 同步异常: {type(e).__name__}: {e}")
             return False, f"同步异常：{type(e).__name__}"
+        self._apply_icon_dirs()
         if st.ok and not st.skipped:
+            # 下载过程中生成的占位图不能沿用到素材就绪后。
+            _SPECIES_CACHE.clear()
+            _CARD_CACHE.clear()
+            type(self)._GRID_CARDS.clear()
+            type(self)._GRID_MEM.clear()
             logger.info(f"[素材] {st.line()}")
         elif not st.ok:
             logger.warning(f"[素材] {st.line()}")
@@ -3612,7 +3620,6 @@ class LkEggPlugin(Star):
         """启动顺序：素材同步 → 登记目录 → 预生成网格图。"""
         try:
             await self._asset_sync()
-            self._apply_icon_dirs()
             await self._prewarm_grids()
         except asyncio.CancelledError:
             raise
@@ -3628,7 +3635,6 @@ class LkEggPlugin(Star):
             yield event.plain_result("素材模块没加载起来（asset_store.py 不见了？）")
             return
         ok, line = await self._asset_sync(force=force)
-        self._apply_icon_dirs()
         total = self.assets.count()
         yield event.plain_result(
             f"{'✅' if ok else '⚠️'} {line}\n"

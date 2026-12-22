@@ -171,10 +171,10 @@
     "hint": "特殊精灵是活动/特殊途径获取的品种，不属于普通蛋池。默认关闭；打开后会把它们一起列出来并标注「特殊」"
   },
   "asset_url": {
-    "description": "图标素材包地址（可选）",
+    "description": "图标素材包直链",
     "type": "string",
-    "default": "",
-    "hint": "安装包不含图标 PNG（包体 0.59 MB）。首次运行从这里的 icons.zip 拉一次存本地；留空就只用包内 icons/index.json 的映射（卡片上没有精灵图，不影响文字结果）"
+    "default": "https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v1/icons.zip",
+    "hint": "留空自动下载 GitHub icons-v1 图标包。可填写自定义 ZIP 直链，填 off 仅使用本地素材。发送「洛克素材 更新」可重新下载。"
   },
   "genetics_predict_enabled": {
     "description": "显示子代预测（多代推演）",

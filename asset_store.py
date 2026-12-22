@@ -1,24 +1,9 @@
 # -*- coding: utf-8 -*-
-"""运行时素材仓库：把「图标 PNG」从安装包挪到本地缓存。
-
-为什么：
-    1541 张图标占安装包 7.09 MB（93%），插件市场按包体审核，7.61 MB 过不了。
-    包体只留 `icons/index.json`（名字→slug 映射，17 KB），
-    PNG 在**首次运行时**一次性拉一个 zip 解到 data/icons/，之后永久命中本地缓存。
-
-取素材只有一条路（失败就降级成没有图标，不影响文字/版面）：
-    配置里的 `asset_url`（GitHub Release 的 icons.zip 之类）。
-    v2.6.0 起不再连蛋神助手控制台；v2.8.1 把 `_from_console()` 等死代码也删了。
-
-设计要点：
-    * 只发**一个** zip 请求，不做 1500 次小请求；
-    * 先解到临时目录再原子替换，断电不会留半个文件；
-    * 有 `.synced` 标记 + 包体大小比对，已经同步过就不再请求；
-    * 任何异常都吞掉并返回统计，绝不让素材问题把插件搞挂。
-"""
+"""首次下载 GitHub Release 图标包，后续复用本地缓存。自定义地址优先。"""
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import time
 import zipfile
@@ -28,6 +13,8 @@ from typing import Any, Dict, List, Optional
 
 #: 包内只保留这个文件（名字 → slug 的映射）
 INDEX_NAME = "index.json"
+DEFAULT_ASSET_URL = "https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v1/icons.zip"
+DEFAULT_SHA256 = "b08833c627abeff554858503a00ccf8bd673090200fbc76200441e58ba2faf90"
 
 #: 图标三大类
 KINDS = ("pet", "egg", "shiny")
@@ -47,6 +34,8 @@ class SyncStats:
     message: str = ""
 
     def line(self) -> str:
+        if self.source == "off":
+            return self.message
         if self.skipped:
             return f"素材已是最新（{self.files} 张，跳过下载）"
         if self.ok:
@@ -63,7 +52,7 @@ class AssetStore:
                  logger: Any = None) -> None:
         self.data_root = Path(data_root)          # 一般是插件 data/ 目录
         self.plugin_dir = Path(plugin_dir)        # 插件安装目录（包内 icons/index.json 在这）
-        self.asset_url = (asset_url or "").strip()
+        self.asset_url = (asset_url or "").strip() or DEFAULT_ASSET_URL
         self.timeout = float(timeout)
         self.logger = logger
         self._lock = asyncio.Lock()
@@ -107,11 +96,16 @@ class AssetStore:
     async def ensure(self, force: bool = False) -> SyncStats:
         """确保本地有图标。已经同步过就直接返回 skipped。"""
         async with self._lock:
+            if self.asset_url.lower() == "off":
+                return SyncStats(ok=True, skipped=True, files=self.count(), source="off",
+                                 message="已关闭自动下载")
             if self._done and not force:
                 return SyncStats(ok=True, skipped=True, files=self.count(),
                                  source="cache", message="本次进程已同步")
             m = self.marker()
-            if not force and m and self.count() >= int(m.get("files") or 0) > 0:
+            # 旧缓存可能是第三方的不完整包。仅在默认包版本一致时跳过。
+            current = self.asset_url != DEFAULT_ASSET_URL or (m or {}).get("sha256") == DEFAULT_SHA256
+            if not force and m and current and self.count() >= int(m.get("files") or 0) > 0:
                 self._done = True
                 return SyncStats(ok=True, skipped=True, files=self.count(),
                                  source=str(m.get("source") or "cache"))
@@ -125,13 +119,16 @@ class AssetStore:
                     continue
                 if not data:
                     continue
-                st = self._install(data, name)
+                if self.asset_url == DEFAULT_ASSET_URL and hashlib.sha256(data).hexdigest() != DEFAULT_SHA256:
+                    errors.append("默认素材包校验失败，请检查网络后重试")
+                    continue
+                st = await asyncio.to_thread(self._install, data, name)
                 if st.ok:
                     self._done = True
                     return st
                 errors.append(f"{name}: {st.message}")
 
-            msg = "；".join(errors) if errors else "没配 asset_url（或拉取失败）"
+            msg = "；".join(errors) if errors else "图标包下载失败，请检查网络或 asset_url 直链"
             self._warn(f"[素材] 同步失败：{msg}")
             return SyncStats(ok=False, message=msg)
 
@@ -147,6 +144,8 @@ class AssetStore:
             shutil.rmtree(tmp, ignore_errors=True)
             tmp.mkdir(parents=True, exist_ok=True)
             import io
+            if not zipfile.is_zipfile(io.BytesIO(raw)):
+                return SyncStats(ok=False, message="下载内容不是 ZIP，请检查 asset_url 是否为 icons.zip 直链")
             with zipfile.ZipFile(io.BytesIO(raw)) as z:
                 names = [n for n in z.namelist() if n.lower().endswith(".png")]
                 if len(names) < self.MIN_FILES:
@@ -162,19 +161,27 @@ class AssetStore:
                         base = cand
                         break
 
+            files = sum(1 for kind in KINDS for _ in (base / kind).glob("*.png"))
+            if files < self.MIN_FILES or not (base / "pet").is_dir():
+                return SyncStats(ok=False, message="图标包缺少 pet/ 或目录结构不匹配")
             # 原子替换
             old = self.root.with_name("icons.old")
             import shutil
             shutil.rmtree(old, ignore_errors=True)
             if self.root.exists():
                 self.root.rename(old)
-            shutil.move(str(base), str(self.root))
+            try:
+                base.rename(self.root)
+            except OSError:
+                if old.exists() and not self.root.exists():
+                    old.rename(self.root)
+                raise
             shutil.rmtree(old, ignore_errors=True)
 
             files = self.count()
             (self.root / ".synced").write_text(json.dumps({
                 "at": _now(), "source": source, "files": files,
-                "bytes": len(raw),
+                "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
             }, ensure_ascii=False), encoding="utf-8")
             self._info(f"[素材] 已安装 {files} 张图标（来源 {source}，{len(raw)/1024/1024:.1f} MB）")
             return SyncStats(ok=True, source=source, files=files, bytes=len(raw))
