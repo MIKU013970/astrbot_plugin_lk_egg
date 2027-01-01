@@ -789,16 +789,18 @@ class Genetics:
         """
         raw = normalize_pct(str(text or "")).replace("+", " ")
         # 游戏资料卡只采用标注的两个百分位和声音，避免把等级、日期当作数值。
+        profile_size = None
         if "声音" in raw and "kg" in raw.lower():
             card = re.fullmatch(
                 r"\s*(?:迭代\s*)?\**([^·*\n]+?)(?:\s*·\s*[^*\n]+)?\**\s*"
                 r"Lv\.?\s*\d+\s+性格\s*[:：]?\s*\S+\s+"
-                r"[\d.]+\s*m\s*·\s*(\d+(?:\.\d+)?%)\s+"
-                r"[\d.]+\s*kg\s*·\s*(\d+(?:\.\d+)?%)\s+"
+                r"(\d+(?:\.\d+)?)\s*m\s*·\s*(\d+(?:\.\d+)?%)\s+"
+                r"(\d+(?:\.\d+)?)\s*kg\s*·\s*(\d+(?:\.\d+)?%)\s+"
                 r"声音\s*[:：]?\s*(-?\d+)(?:\s+\d{4}-\d\d-\d\d\s+\d\d:\d\d:\d\d)?\s*",
                 raw, re.I)
             if card and self.get(card[1].strip()):
-                raw = " ".join((card[1].strip(), *card.groups()[1:]))
+                profile_size = (card[2], card[4])
+                raw = " ".join((card[1].strip(), card[3], card[5], card[6]))
         # 多行 / 制表符 / 全角空格一律当分隔符（以前 "37% \n小黑猫" 会切出 "\n" 这个 token）
         raw = re.sub(r"[\r\n\t\u3000]+", " ", raw).strip()
         if not raw:
@@ -853,6 +855,8 @@ class Genetics:
                     re.fullmatch(r"-?\d+(?:\.\d+)?%?", str(x).strip())
                     for x in tail)
                 return {"error": one["error"], "looks_like": _has_digit}
+            if profile_size:
+                one["profile_size"] = profile_size
             _od = one.get("db")
             _mate_h = _mate_w = 0.0 if one["h"] < 50 else 100.0
             if _od is None:

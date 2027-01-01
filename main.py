@@ -3960,6 +3960,9 @@ class LkEggPlugin(Star):
 
         def _real(x: Dict[str, Any]) -> str:
             """按百分比反算成米/kg，挂在括号里方便对游戏面板。"""
+            if x.get("profile_size"):
+                height, weight = x["profile_size"]
+                return f"（{height}m / {weight}kg）"
             _r = g.get(x["name"]) or {}
             _h, _w = _r.get("h_stage1"), _r.get("w_mon")
             _bits = []

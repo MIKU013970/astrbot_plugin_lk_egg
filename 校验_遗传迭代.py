@@ -25,6 +25,7 @@ Lv.36
 0.85 kg · 79%
 声音 100
 2027-01-01 18:59:13"""
+        self.assertEqual(self.g.parse_pair(profile)["a"]["profile_size"], ("0.38", "0.85"))
         for msg in [profile, profile.replace("**", ""), "弹珠猪81.82%79% 100"]:
             a = self.g.parse_pair(msg)["a"]
             self.assertEqual((a["name"], a["h"], a["w"], a["db"]), ("弹珠猪", 81.82, 79, 100))
