@@ -103,15 +103,27 @@ class AssetStore:
                 return SyncStats(ok=True, skipped=True, files=self.count(),
                                  source="cache", message="本次进程已同步")
             m = self.marker()
-            # 旧缓存可能是第三方的不完整包。仅在默认包版本一致时跳过。
-            current = self.asset_url != DEFAULT_ASSET_URL or (m or {}).get("sha256") == DEFAULT_SHA256
+            # 离线版内置同版本图标包。重载和手动刷新都不能用旧版远程包覆盖它。
+            bundle = self.plugin_dir / "icons" / "icons.zip"
+            local = self.asset_url == DEFAULT_ASSET_URL and bundle.is_file()
+            expected = DEFAULT_SHA256
+            if local:
+                try:
+                    expected = bundle.with_suffix(".sha256").read_text(encoding="ascii").strip()
+                except OSError:
+                    return SyncStats(ok=False, message="缺少内置图标包校验文件，请重新安装离线版")
+            current = self.asset_url != DEFAULT_ASSET_URL or (m or {}).get("sha256") == expected
             if not force and m and current and self.count() >= int(m.get("files") or 0) > 0:
                 self._done = True
                 return SyncStats(ok=True, skipped=True, files=self.count(),
                                  source=str(m.get("source") or "cache"))
 
             errors: List[str] = []
-            for name, getter in (("asset_url", self._from_url),):
+            async def read_bundle():
+                return await asyncio.to_thread(bundle.read_bytes)
+
+            source = ("内置图标包", read_bundle) if local else ("asset_url", self._from_url)
+            for name, getter in (source,):
                 try:
                     data = await getter()
                 except Exception as e:
@@ -119,8 +131,8 @@ class AssetStore:
                     continue
                 if not data:
                     continue
-                if self.asset_url == DEFAULT_ASSET_URL and hashlib.sha256(data).hexdigest() != DEFAULT_SHA256:
-                    errors.append("默认素材包校验失败，请检查网络后重试")
+                if self.asset_url == DEFAULT_ASSET_URL and hashlib.sha256(data).hexdigest() != expected:
+                    errors.append("内置图标包校验失败，请重新安装离线版" if local else "默认素材包校验失败，请检查网络后重试")
                     continue
                 st = await asyncio.to_thread(self._install, data, name)
                 if st.ok:
