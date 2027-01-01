@@ -17,6 +17,25 @@ class Inheritance(unittest.TestCase):
         r = self.g.parse_pair("治愈兔 12% 火红尾")
         self.assertEqual((r["a"]["w"], r["b"]["h"], r["b"]["w"]), (12, 0, 0))
 
+    def test_s6_profile(self):
+        profile = """**弹珠猪 · 冰淇淋**
+Lv.36
+性格 勇敢
+0.38 m · 81.82%
+0.85 kg · 79%
+声音 100
+2027-01-01 18:59:13"""
+        for msg in [profile, profile.replace("**", ""), "弹珠猪81.82%79% 100"]:
+            a = self.g.parse_pair(msg)["a"]
+            self.assertEqual((a["name"], a["h"], a["w"], a["db"]), ("弹珠猪", 81.82, 79, 100))
+            pet = self.g.resolve(a["name"])
+            pet.update(p_h=a["h"] / 100, p_w=a["w"] / 100)
+            result = self.g.generations(pet, "big", noise=2)
+            self.assertEqual(result["gen"], 2)
+            self.assertEqual([step["hatch_h"] for step in result["steps"]], [.42, .42])
+        self.assertEqual(self.g.get("七珠猪")["base"], "弹珠猪")
+        self.assertEqual(self.g.get("弹珠猪")["h_slots"], 9)
+
     def test_slots(self):
         for p, egg, hatch in [(0, 0, 0), (.1, 1, 2), (.92, 9, 25), (1, 9, 25)]:
             result = hatch_height(p, (.20, .29), (.57, .82))
