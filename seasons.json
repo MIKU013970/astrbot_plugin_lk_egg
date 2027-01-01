@@ -57,10 +57,10 @@
   "刺轮砣": "S4",
   "加油海葵": "S2",
   "友爱天天": "S0",
-  "咔咔羽毛": "S0",
+  "咔咔羽毛": "S6",
   "哭哭菇": "S0",
   "小鼠獭": "S0",
-  "烈钻鸟": "S0",
+  "烈钻鸟": "S6",
   "绿翼鸟": "S0",
   "不咕钟": "S0",
   "公平鸽": "S2",
@@ -113,7 +113,7 @@
   "布鲁斯": "S0",
   "忽幽狸": "S0",
   "螺旋帕帕": "S0",
-  "雪灵兽": "S0",
+  "雪灵兽": "S6",
   "栗鼠": "S3",
   "蝴蝶陶陶": "S3",
   "兽花蕾": "S0",
@@ -145,12 +145,12 @@
   "锥尾羊": "S0",
   "伏地兽": "S0",
   "火尾瓦特": "S0",
-  "霹雳宝宝": "S0",
+  "霹雳宝宝": "S6",
   "棋棋": "S0",
   "苞米仔": "S3",
   "小怂猫": "S0",
   "风铃鲨": "S0",
-  "护主犬": "S0",
+  "护主犬": "S6",
   "多多": "S0",
   "柴渣虫": "S1",
   "裘洛": "S0",
@@ -205,7 +205,86 @@
   "乐乐鲨": "S5",
   "滴溜豚": "S5",
   "小剪影": "S5",
-  "蟹蟹椰": "S5"
+  "蟹蟹椰": "S5",
+  "罗达械": "S0",
+  "罗达战车": "S0",
+  "罗卡德": "S0",
+  "鹭灯": "S6",
+  "光怪鹭": "S6",
+  "失光迷鹭": "S6",
+  "藻龙骨": "S0",
+  "藻目舟": "S0",
+  "朽木船": "S0",
+  "蔷薇茧": "S0",
+  "具足秘剑": "S0",
+  "菌宝": "S0",
+  "竹笙仔": "S0",
+  "鬼笔伯爵": "S0",
+  "小红侍": "S0",
+  "绯纱魅影": "S0",
+  "骨朵鸟": "S6",
+  "紫花雀": "S6",
+  "啄墓鸟": "S0",
+  "除病鸟": "S0",
+  "火榴粒": "S0",
+  "猩红榴火": "S0",
+  "小钻鼠": "S6",
+  "钻钻鼠": "S6",
+  "霹雳旋风鼠": "S6",
+  "泡芙狸": "S0",
+  "闪电泡狐": "S0",
+  "乌头蝇": "S0",
+  "乌蝇飞贼": "S0",
+  "钨思猴": "S0",
+  "狐光大师": "S0",
+  "小螂": "S0",
+  "兵螂": "S0",
+  "飞天刀螂": "S0",
+  "冰虎宝": "S0",
+  "冰晶虎": "S0",
+  "冰晶古齿虎": "S0",
+  "梦残卷": "S0",
+  "曲率龙卷": "S0",
+  "曲率飞鱼": "S0",
+  "堇楹苞": "S0",
+  "蔓羽兽": "S0",
+  "厉毒鸩兽": "S0",
+  "红顶剑龙": "S6",
+  "赤顶翼龙": "S6",
+  "幻晶龙炎": "S6",
+  "削削猬": "S6",
+  "彩尖猬": "S6",
+  "小皮擦": "S6",
+  "抹抹擦": "S6",
+  "晃晃驹": "S6",
+  "不倒奇驹": "S6",
+  "弹珠猪": "S6",
+  "七珠猪": "S6",
+  "风信舟": "S6",
+  "寄远舟": "S6",
+  "沙燕儿": "S6",
+  "纸鸢儿": "S6",
+  "爱米鼠": "S6",
+  "爆米栗鼠": "S6",
+  "褓宝豆": "S6",
+  "轮滑豆": "S6",
+  "毛线虫": "S6",
+  "梭织团团": "S6",
+  "针织哼哼": "S6",
+  "小糖罐": "S6",
+  "蜜糖砂翁": "S6",
+  "星云羔": "S0",
+  "银汉牧羊": "S0",
+  "音速犬": "S6",
+  "风暴战犬": "S6",
+  "长尾火鸟": "S6",
+  "火羽": "S6",
+  "咔咔雀": "S6",
+  "咔咔鸟": "S6",
+  "幻雪兽": "S6",
+  "饮雪狂兽": "S6",
+  "雷鸣小子": "S6",
+  "雷神之子": "S6"
  },
  "detail": {
   "迪莫": {
@@ -638,11 +717,11 @@
    "has_shiny": false
   },
   "咔咔羽毛": {
-   "season": "S0",
+   "season": "S6",
    "groups": [
     "天空组"
    ],
-   "has_shiny": false
+   "has_shiny": true
   },
   "哭哭菇": {
    "season": "S0",
@@ -660,12 +739,12 @@
    "has_shiny": false
   },
   "烈钻鸟": {
-   "season": "S0",
+   "season": "S6",
    "groups": [
     "天空组",
     "动物组"
    ],
-   "has_shiny": false
+   "has_shiny": true
   },
   "绿翼鸟": {
    "season": "S0",
@@ -1065,11 +1144,11 @@
    "has_shiny": false
   },
   "雪灵兽": {
-   "season": "S0",
+   "season": "S6",
    "groups": [
     "动物组"
    ],
-   "has_shiny": false
+   "has_shiny": true
   },
   "栗鼠": {
    "season": "S3",
@@ -1307,12 +1386,12 @@
    "has_shiny": false
   },
   "霹雳宝宝": {
-   "season": "S0",
+   "season": "S6",
    "groups": [
     "巨灵组",
     "拟人组"
    ],
-   "has_shiny": false
+   "has_shiny": true
   },
   "棋棋": {
    "season": "S0",
@@ -1346,11 +1425,11 @@
    "has_shiny": false
   },
   "护主犬": {
-   "season": "S0",
+   "season": "S6",
    "groups": [
     "动物组"
    ],
-   "has_shiny": false
+   "has_shiny": true
   },
   "多多": {
    "season": "S0",
@@ -1769,6 +1848,605 @@
    "groups": [
     "妖精组",
     "两栖组"
+   ],
+   "has_shiny": true
+  },
+  "罗达械": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "has_shiny": false
+  },
+  "罗达战车": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "has_shiny": false
+  },
+  "罗卡德": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "has_shiny": false
+  },
+  "鹭灯": {
+   "season": "S6",
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "has_shiny": true
+  },
+  "光怪鹭": {
+   "season": "S6",
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "has_shiny": true
+  },
+  "失光迷鹭": {
+   "season": "S6",
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "has_shiny": true
+  },
+  "藻龙骨": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "has_shiny": false
+  },
+  "藻目舟": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "has_shiny": false
+  },
+  "朽木船": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "has_shiny": false
+  },
+  "蔷薇茧": {
+   "season": "S0",
+   "groups": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "has_shiny": false
+  },
+  "具足秘剑": {
+   "season": "S0",
+   "groups": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "has_shiny": false
+  },
+  "菌宝": {
+   "season": "S0",
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "has_shiny": false
+  },
+  "竹笙仔": {
+   "season": "S0",
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "has_shiny": false
+  },
+  "鬼笔伯爵": {
+   "season": "S0",
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "has_shiny": false
+  },
+  "小红侍": {
+   "season": "S0",
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "has_shiny": false
+  },
+  "绯纱魅影": {
+   "season": "S0",
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "has_shiny": false
+  },
+  "骨朵鸟": {
+   "season": "S6",
+   "groups": [
+    "天空组"
+   ],
+   "has_shiny": true
+  },
+  "紫花雀": {
+   "season": "S6",
+   "groups": [
+    "天空组"
+   ],
+   "has_shiny": true
+  },
+  "啄墓鸟": {
+   "season": "S0",
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "has_shiny": false
+  },
+  "除病鸟": {
+   "season": "S0",
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "has_shiny": false
+  },
+  "火榴粒": {
+   "season": "S0",
+   "groups": [
+    "植物组",
+    "拟人组"
+   ],
+   "has_shiny": false
+  },
+  "猩红榴火": {
+   "season": "S0",
+   "groups": [
+    "植物组",
+    "拟人组"
+   ],
+   "has_shiny": false
+  },
+  "小钻鼠": {
+   "season": "S6",
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "钻钻鼠": {
+   "season": "S6",
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "霹雳旋风鼠": {
+   "season": "S6",
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "泡芙狸": {
+   "season": "S0",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": false
+  },
+  "闪电泡狐": {
+   "season": "S0",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": false
+  },
+  "乌头蝇": {
+   "season": "S0",
+   "groups": [
+    "昆虫组"
+   ],
+   "has_shiny": false
+  },
+  "乌蝇飞贼": {
+   "season": "S0",
+   "groups": [
+    "昆虫组"
+   ],
+   "has_shiny": false
+  },
+  "钨思猴": {
+   "season": "S0",
+   "groups": [
+    "动物组",
+    "拟人组"
+   ],
+   "has_shiny": false
+  },
+  "狐光大师": {
+   "season": "S0",
+   "groups": [
+    "动物组",
+    "拟人组"
+   ],
+   "has_shiny": false
+  },
+  "小螂": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "has_shiny": false
+  },
+  "兵螂": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "has_shiny": false
+  },
+  "飞天刀螂": {
+   "season": "S0",
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "has_shiny": false
+  },
+  "冰虎宝": {
+   "season": "S0",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": false
+  },
+  "冰晶虎": {
+   "season": "S0",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": false
+  },
+  "冰晶古齿虎": {
+   "season": "S0",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": false
+  },
+  "梦残卷": {
+   "season": "S0",
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "has_shiny": false
+  },
+  "曲率龙卷": {
+   "season": "S0",
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "has_shiny": false
+  },
+  "曲率飞鱼": {
+   "season": "S0",
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "has_shiny": false
+  },
+  "堇楹苞": {
+   "season": "S0",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": false
+  },
+  "蔓羽兽": {
+   "season": "S0",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": false
+  },
+  "厉毒鸩兽": {
+   "season": "S0",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": false
+  },
+  "红顶剑龙": {
+   "season": "S6",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": false
+  },
+  "赤顶翼龙": {
+   "season": "S6",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": false
+  },
+  "幻晶龙炎": {
+   "season": "S6",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": false
+  },
+  "削削猬": {
+   "season": "S6",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": true
+  },
+  "彩尖猬": {
+   "season": "S6",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": true
+  },
+  "小皮擦": {
+   "season": "S6",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": true
+  },
+  "抹抹擦": {
+   "season": "S6",
+   "groups": [
+    "未发现"
+   ],
+   "has_shiny": true
+  },
+  "晃晃驹": {
+   "season": "S6",
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "has_shiny": true
+  },
+  "不倒奇驹": {
+   "season": "S6",
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "has_shiny": true
+  },
+  "弹珠猪": {
+   "season": "S6",
+   "groups": [
+    "妖精组"
+   ],
+   "has_shiny": true
+  },
+  "七珠猪": {
+   "season": "S6",
+   "groups": [
+    "妖精组"
+   ],
+   "has_shiny": true
+  },
+  "风信舟": {
+   "season": "S6",
+   "groups": [
+    "妖精组",
+    "海洋组"
+   ],
+   "has_shiny": true
+  },
+  "寄远舟": {
+   "season": "S6",
+   "groups": [
+    "妖精组",
+    "海洋组"
+   ],
+   "has_shiny": true
+  },
+  "沙燕儿": {
+   "season": "S6",
+   "groups": [
+    "妖精组",
+    "天空组"
+   ],
+   "has_shiny": true
+  },
+  "纸鸢儿": {
+   "season": "S6",
+   "groups": [
+    "妖精组",
+    "天空组"
+   ],
+   "has_shiny": true
+  },
+  "爱米鼠": {
+   "season": "S6",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "爆米栗鼠": {
+   "season": "S6",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "褓宝豆": {
+   "season": "S6",
+   "groups": [
+    "妖精组",
+    "植物组"
+   ],
+   "has_shiny": true
+  },
+  "轮滑豆": {
+   "season": "S6",
+   "groups": [
+    "妖精组",
+    "植物组"
+   ],
+   "has_shiny": true
+  },
+  "毛线虫": {
+   "season": "S6",
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "has_shiny": true
+  },
+  "梭织团团": {
+   "season": "S6",
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "has_shiny": true
+  },
+  "针织哼哼": {
+   "season": "S6",
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "has_shiny": true
+  },
+  "小糖罐": {
+   "season": "S6",
+   "groups": [
+    "昆虫组"
+   ],
+   "has_shiny": true
+  },
+  "蜜糖砂翁": {
+   "season": "S6",
+   "groups": [
+    "昆虫组"
+   ],
+   "has_shiny": true
+  },
+  "星云羔": {
+   "season": "S0",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "银汉牧羊": {
+   "season": "S0",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "音速犬": {
+   "season": "S6",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "风暴战犬": {
+   "season": "S6",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "长尾火鸟": {
+   "season": "S6",
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "火羽": {
+   "season": "S6",
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "咔咔雀": {
+   "season": "S6",
+   "groups": [
+    "天空组"
+   ],
+   "has_shiny": true
+  },
+  "咔咔鸟": {
+   "season": "S6",
+   "groups": [
+    "天空组"
+   ],
+   "has_shiny": true
+  },
+  "幻雪兽": {
+   "season": "S6",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "饮雪狂兽": {
+   "season": "S6",
+   "groups": [
+    "动物组"
+   ],
+   "has_shiny": true
+  },
+  "雷鸣小子": {
+   "season": "S6",
+   "groups": [
+    "巨灵组",
+    "拟人组"
+   ],
+   "has_shiny": true
+  },
+  "雷神之子": {
+   "season": "S6",
+   "groups": [
+    "巨灵组",
+    "拟人组"
    ],
    "has_shiny": true
   }

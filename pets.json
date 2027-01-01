@@ -1,6 +1,6 @@
 {
  "source": "wegame.shallow.ink /wiki/pets",
- "count": 708,
+ "count": 770,
  "pets": [
   {
    "name": "圣光迪莫",
@@ -2100,9 +2100,9 @@
    "pet_id_u": "3070",
    "pet_id": 3070,
    "no": "047",
-   "season": 0,
+   "season": 6,
    "stage": 1,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": true,
    "groups": [
     "动物组"
@@ -2138,9 +2138,9 @@
    "pet_id_u": "3071",
    "pet_id": 3071,
    "no": "048",
-   "season": 0,
+   "season": 6,
    "stage": 2,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": true,
    "groups": [
     "动物组"
@@ -2193,9 +2193,9 @@
    "pet_id_u": "5018",
    "pet_id": 5018,
    "no": "048",
-   "season": 0,
+   "season": 6,
    "stage": 4,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": true,
    "groups": [
     "动物组"
@@ -3365,9 +3365,9 @@
    "pet_id_u": "3175",
    "pet_id": 3175,
    "no": "096",
-   "season": 0,
+   "season": 6,
    "stage": 1,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "天空组"
@@ -3385,9 +3385,9 @@
    "pet_id_u": "3176",
    "pet_id": 3176,
    "no": "097",
-   "season": 0,
+   "season": 6,
    "stage": 2,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "天空组"
@@ -3405,9 +3405,9 @@
    "pet_id_u": "3177",
    "pet_id": 3177,
    "no": "098",
-   "season": 0,
+   "season": 6,
    "stage": 3,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "天空组"
@@ -8039,9 +8039,9 @@
    "pet_id_u": "3078",
    "pet_id": 3078,
    "no": "376",
-   "season": 0,
+   "season": 6,
    "stage": 1,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "天空组",
@@ -8060,9 +8060,9 @@
    "pet_id_u": "3079",
    "pet_id": 3079,
    "no": "377",
-   "season": 0,
+   "season": 6,
    "stage": 2,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "天空组",
@@ -8081,9 +8081,9 @@
    "pet_id_u": "3080",
    "pet_id": 3080,
    "no": "378",
-   "season": 0,
+   "season": 6,
    "stage": 3,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "天空组",
@@ -8225,9 +8225,9 @@
    "pet_id_u": "3351",
    "pet_id": 3351,
    "no": "387",
-   "season": 0,
+   "season": 6,
    "stage": 1,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "巨灵组",
@@ -8245,9 +8245,9 @@
    "pet_id_u": "3352",
    "pet_id": 3352,
    "no": "388",
-   "season": 0,
+   "season": 6,
    "stage": 2,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "巨灵组",
@@ -8265,9 +8265,9 @@
    "pet_id_u": "3353",
    "pet_id": 3353,
    "no": "389",
-   "season": 0,
+   "season": 6,
    "stage": 3,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "巨灵组",
@@ -8285,9 +8285,9 @@
    "pet_id_u": "3341",
    "pet_id": 3341,
    "no": "390",
-   "season": 0,
+   "season": 6,
    "stage": 1,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "动物组"
@@ -8304,9 +8304,9 @@
    "pet_id_u": "3342",
    "pet_id": 3342,
    "no": "391",
-   "season": 0,
+   "season": 6,
    "stage": 2,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "动物组"
@@ -8323,9 +8323,9 @@
    "pet_id_u": "3343",
    "pet_id": 3343,
    "no": "392",
-   "season": 0,
+   "season": 6,
    "stage": 3,
-   "has_shiny": false,
+   "has_shiny": true,
    "ride": false,
    "groups": [
     "动物组"
@@ -13974,6 +13974,1384 @@
    "quality": 2,
    "height": "0.4 - 0.6",
    "weight": "4 - 8"
+  },
+  {
+   "name": "罗达械",
+   "pet_id_u": "3793",
+   "pet_id": 3793,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "no": "498",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "机械"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.55 - 0.7",
+   "weight": "35 - 59"
+  },
+  {
+   "name": "罗达战车",
+   "pet_id_u": "3794",
+   "pet_id": 3794,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "no": "499",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "机械"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1 - 1.45",
+   "weight": "75 - 110"
+  },
+  {
+   "name": "罗卡德",
+   "pet_id_u": "3795",
+   "pet_id": 3795,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "no": "500",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "机械"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.98 - 2.4",
+   "weight": "500 - 950"
+  },
+  {
+   "name": "鹭灯",
+   "pet_id_u": "3825",
+   "pet_id": 3825,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "no": "501",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "光"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.3 - 0.44",
+   "weight": "2.5 - 4.1"
+  },
+  {
+   "name": "光怪鹭",
+   "pet_id_u": "3826",
+   "pet_id": 3826,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "no": "502",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "光"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1 - 1.35",
+   "weight": "16.4 - 29.5"
+  },
+  {
+   "name": "失光迷鹭",
+   "pet_id_u": "5070",
+   "pet_id": 5070,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "no": "502",
+   "stage": 4,
+   "ride": true,
+   "types": [
+    "光"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "2.4 - 3.5",
+   "weight": "136 - 240"
+  },
+  {
+   "name": "藻龙骨",
+   "pet_id_u": "3849",
+   "pet_id": 3849,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "no": "503",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "幽",
+    "草"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.37 - 0.44",
+   "weight": "6.5 - 9.3"
+  },
+  {
+   "name": "藻目舟",
+   "pet_id_u": "3850",
+   "pet_id": 3850,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "no": "504",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幽",
+    "草"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.05 - 1.42",
+   "weight": "85 - 120"
+  },
+  {
+   "name": "朽木船",
+   "pet_id_u": "3851",
+   "pet_id": 3851,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "no": "505",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幽",
+    "草"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.3 - 1.7",
+   "weight": "100 - 215"
+  },
+  {
+   "name": "蔷薇茧",
+   "pet_id_u": "3688",
+   "pet_id": 3688,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "no": "506",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "武"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.5 - 0.67",
+   "weight": "2.65 - 4.37"
+  },
+  {
+   "name": "具足秘剑",
+   "pet_id_u": "3689",
+   "pet_id": 3689,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "no": "507",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "武"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.97 - 1.34",
+   "weight": "23 - 43.6"
+  },
+  {
+   "name": "菌宝",
+   "pet_id_u": "3640",
+   "pet_id": 3640,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "508",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "普通"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.18 - 0.29",
+   "weight": "0.9 - 1.8"
+  },
+  {
+   "name": "竹笙仔",
+   "pet_id_u": "3641",
+   "pet_id": 3641,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "509",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "草"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.45 - 0.67",
+   "weight": "2.1 - 3.3"
+  },
+  {
+   "name": "鬼笔伯爵",
+   "pet_id_u": "3642",
+   "pet_id": 3642,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "510",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "草"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.28 - 1.5",
+   "weight": "13 - 27.3"
+  },
+  {
+   "name": "小红侍",
+   "pet_id_u": "3647",
+   "pet_id": 3647,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "511",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幽"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.32 - 0.41",
+   "weight": "2.75 - 4.1"
+  },
+  {
+   "name": "绯纱魅影",
+   "pet_id_u": "3648",
+   "pet_id": 3648,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "512",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "幽"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.65 - 1.95",
+   "weight": "31 - 57.3"
+  },
+  {
+   "name": "骨朵鸟",
+   "pet_id_u": "3731",
+   "pet_id": 3731,
+   "has_shiny": true,
+   "groups": [
+    "天空组"
+   ],
+   "no": "513",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "翼",
+    "毒"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.4 - 0.55",
+   "weight": "1.9 - 3.62"
+  },
+  {
+   "name": "紫花雀",
+   "pet_id_u": "3732",
+   "pet_id": 3732,
+   "has_shiny": true,
+   "groups": [
+    "天空组"
+   ],
+   "no": "514",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "翼",
+    "毒"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.97 - 1.3",
+   "weight": "18 - 28.05"
+  },
+  {
+   "name": "啄墓鸟",
+   "pet_id_u": "3702",
+   "pet_id": 3702,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "no": "515",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "毒",
+    "翼"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.5 - 0.68",
+   "weight": "2.7 - 4.3"
+  },
+  {
+   "name": "除病鸟",
+   "pet_id_u": "3703",
+   "pet_id": 3703,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "no": "516",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "毒",
+    "翼"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.25 - 1.6",
+   "weight": "46 - 74"
+  },
+  {
+   "name": "火榴粒",
+   "pet_id_u": "3845",
+   "pet_id": 3845,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "拟人组"
+   ],
+   "no": "517",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "火"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.28 - 0.45",
+   "weight": "1.8 - 3.65"
+  },
+  {
+   "name": "猩红榴火",
+   "pet_id_u": "3846",
+   "pet_id": 3846,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "拟人组"
+   ],
+   "no": "518",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "火",
+    "恶"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.4 - 1.67",
+   "weight": "18.4 - 34.5"
+  },
+  {
+   "name": "小钻鼠",
+   "pet_id_u": "3781",
+   "pet_id": 3781,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "no": "519",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "地"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.45 - 0.65",
+   "weight": "5.2 - 7.9"
+  },
+  {
+   "name": "钻钻鼠",
+   "pet_id_u": "3782",
+   "pet_id": 3782,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "no": "520",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "地"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.72 - 0.9",
+   "weight": "12 - 21.3"
+  },
+  {
+   "name": "霹雳旋风鼠",
+   "pet_id_u": "3783",
+   "pet_id": 3783,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "no": "521",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "地"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.61 - 1.94",
+   "weight": "76 - 98"
+  },
+  {
+   "name": "泡芙狸",
+   "pet_id_u": "3861",
+   "pet_id": 3861,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "522",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "萌"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.65 - 0.9",
+   "weight": "6.9 - 9.7"
+  },
+  {
+   "name": "闪电泡狐",
+   "pet_id_u": "3862",
+   "pet_id": 3862,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "523",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "萌"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.55 - 1.95",
+   "weight": "30.5 - 50.2"
+  },
+  {
+   "name": "乌头蝇",
+   "pet_id_u": "3769",
+   "pet_id": 3769,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "524",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "虫",
+    "恶"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.41 - 0.6",
+   "weight": "3.2 - 5.7"
+  },
+  {
+   "name": "乌蝇飞贼",
+   "pet_id_u": "3770",
+   "pet_id": 3770,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "525",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "虫",
+    "恶"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.45 - 1.76",
+   "weight": "30.5 - 54"
+  },
+  {
+   "name": "钨思猴",
+   "pet_id_u": "3827",
+   "pet_id": 3827,
+   "has_shiny": false,
+   "groups": [
+    "动物组",
+    "拟人组"
+   ],
+   "no": "526",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "光",
+    "电"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.39 - 0.55",
+   "weight": "2.05 - 3.6"
+  },
+  {
+   "name": "狐光大师",
+   "pet_id_u": "3828",
+   "pet_id": 3828,
+   "has_shiny": false,
+   "groups": [
+    "动物组",
+    "拟人组"
+   ],
+   "no": "527",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "光",
+    "电"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.86 - 1.13",
+   "weight": "12.4 - 20"
+  },
+  {
+   "name": "小螂",
+   "pet_id_u": "3133",
+   "pet_id": 3133,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "no": "528",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "虫",
+    "武"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.55 - 0.78",
+   "weight": "2.8 - 4.7"
+  },
+  {
+   "name": "兵螂",
+   "pet_id_u": "3134",
+   "pet_id": 3134,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "no": "529",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "虫",
+    "武"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.95 - 1.1",
+   "weight": "21.6 - 37.1"
+  },
+  {
+   "name": "飞天刀螂",
+   "pet_id_u": "3135",
+   "pet_id": 3135,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "no": "530",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "虫",
+    "武"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.28 - 1.6",
+   "weight": "45 - 66"
+  },
+  {
+   "name": "冰虎宝",
+   "pet_id_u": "3338",
+   "pet_id": 3338,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "531",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "冰"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.6 - 0.83",
+   "weight": "6.6 - 10.5"
+  },
+  {
+   "name": "冰晶虎",
+   "pet_id_u": "3339",
+   "pet_id": 3339,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "532",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "冰"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.88 - 1.05",
+   "weight": "18.5 - 31.7"
+  },
+  {
+   "name": "冰晶古齿虎",
+   "pet_id_u": "3340",
+   "pet_id": 3340,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "533",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "冰"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.55 - 1.95",
+   "weight": "85 - 115"
+  },
+  {
+   "name": "梦残卷",
+   "pet_id_u": "3586",
+   "pet_id": 3586,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "no": "534",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "幻"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.05 - 0.15",
+   "weight": "0.01 - 0.16"
+  },
+  {
+   "name": "曲率龙卷",
+   "pet_id_u": "3587",
+   "pet_id": 3587,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "no": "535",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幻",
+    "龙"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.9 - 1.2",
+   "weight": "0.3 - 0.6"
+  },
+  {
+   "name": "曲率飞鱼",
+   "pet_id_u": "3588",
+   "pet_id": 3588,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "no": "536",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幻",
+    "水"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.75 - 1.1",
+   "weight": "0.55 - 0.95"
+  },
+  {
+   "name": "堇楹苞",
+   "pet_id_u": "3562",
+   "pet_id": 3562,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "537",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "毒"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.59 - 0.75",
+   "weight": "6.3 - 10.2"
+  },
+  {
+   "name": "蔓羽兽",
+   "pet_id_u": "3563",
+   "pet_id": 3563,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "538",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "毒"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.25 - 1.5",
+   "weight": "25.1 - 42"
+  },
+  {
+   "name": "厉毒鸩兽",
+   "pet_id_u": "3564",
+   "pet_id": 3564,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "539",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "毒"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "2.2 - 2.6",
+   "weight": "125 - 207"
+  },
+  {
+   "name": "红顶剑龙",
+   "pet_id_u": "3863",
+   "pet_id": 3863,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "540",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "萌",
+    "龙"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.41 - 0.59",
+   "weight": "9.3 - 13.6"
+  },
+  {
+   "name": "赤顶翼龙",
+   "pet_id_u": "3864",
+   "pet_id": 3864,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "541",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "萌",
+    "龙"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.65 - 0.76",
+   "weight": "18 - 35.7"
+  },
+  {
+   "name": "幻晶龙炎",
+   "pet_id_u": "3865",
+   "pet_id": 3865,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "542",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "萌",
+    "龙"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.8 - 2.3",
+   "weight": "92 - 165"
+  },
+  {
+   "name": "削削猬",
+   "pet_id_u": "3832",
+   "pet_id": 3832,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "543",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "普通"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.41 - 0.61",
+   "weight": "1.65 - 2.9"
+  },
+  {
+   "name": "彩尖猬",
+   "pet_id_u": "3833",
+   "pet_id": 3833,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "544",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "普通"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.35 - 1.71",
+   "weight": "3 - 6"
+  },
+  {
+   "name": "小皮擦",
+   "pet_id_u": "3866",
+   "pet_id": 3866,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "545",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "幻"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.26 - 0.38",
+   "weight": "1.85 - 3.7"
+  },
+  {
+   "name": "抹抹擦",
+   "pet_id_u": "3867",
+   "pet_id": 3867,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "546",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幻"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.21 - 1.45",
+   "weight": "19.5 - 32.2"
+  },
+  {
+   "name": "晃晃驹",
+   "pet_id_u": "3834",
+   "pet_id": 3834,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "547",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "普通"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.67 - 0.89",
+   "weight": "7.5 - 13.6"
+  },
+  {
+   "name": "不倒奇驹",
+   "pet_id_u": "3835",
+   "pet_id": 3835,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "548",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "普通"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.76 - 2.15",
+   "weight": "21 - 43"
+  },
+  {
+   "name": "弹珠猪",
+   "pet_id_u": "3837",
+   "pet_id": 3837,
+   "has_shiny": true,
+   "groups": [
+    "妖精组"
+   ],
+   "no": "549",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "光",
+    "萌"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.2 - 0.42",
+   "weight": "0.3 - 1"
+  },
+  {
+   "name": "七珠猪",
+   "pet_id_u": "3838",
+   "pet_id": 3838,
+   "has_shiny": true,
+   "groups": [
+    "妖精组"
+   ],
+   "no": "550",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "光",
+    "萌"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.2 - 1.44",
+   "weight": "2.1 - 7"
+  },
+  {
+   "name": "风信舟",
+   "pet_id_u": "3839",
+   "pet_id": 3839,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "海洋组"
+   ],
+   "no": "551",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "幽"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.2 - 0.35",
+   "weight": "0.05 - 0.2"
+  },
+  {
+   "name": "寄远舟",
+   "pet_id_u": "3840",
+   "pet_id": 3840,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "海洋组"
+   ],
+   "no": "552",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幽"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.65 - 0.94",
+   "weight": "0.21 - 0.45"
+  },
+  {
+   "name": "沙燕儿",
+   "pet_id_u": "3841",
+   "pet_id": 3841,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "天空组"
+   ],
+   "no": "553",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "翼"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.5 - 0.7",
+   "weight": "0.2 - 0.4"
+  },
+  {
+   "name": "纸鸢儿",
+   "pet_id_u": "3842",
+   "pet_id": 3842,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "天空组"
+   ],
+   "no": "554",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "翼"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.45 - 2",
+   "weight": "0.65 - 1.7"
+  },
+  {
+   "name": "爱米鼠",
+   "pet_id_u": "3847",
+   "pet_id": 3847,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "555",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "火"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.45 - 0.65",
+   "weight": "2.45 - 4.7"
+  },
+  {
+   "name": "爆米栗鼠",
+   "pet_id_u": "3848",
+   "pet_id": 3848,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "556",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "火"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.5 - 1.86",
+   "weight": "30.5 - 56"
+  },
+  {
+   "name": "褓宝豆",
+   "pet_id_u": "3852",
+   "pet_id": 3852,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "植物组"
+   ],
+   "no": "557",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "草",
+    "普通"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.65 - 0.82",
+   "weight": "3.95 - 5.4"
+  },
+  {
+   "name": "轮滑豆",
+   "pet_id_u": "3853",
+   "pet_id": 3853,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "植物组"
+   ],
+   "no": "558",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "草",
+    "普通"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "1.49 - 1.7",
+   "weight": "18.05 - 33"
+  },
+  {
+   "name": "毛线虫",
+   "pet_id_u": "3694",
+   "pet_id": 3694,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "559",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "萌"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.3 - 0.41",
+   "weight": "1.1 - 2.3"
+  },
+  {
+   "name": "梭织团团",
+   "pet_id_u": "3695",
+   "pet_id": 3695,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "560",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "萌"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.68 - 0.94",
+   "weight": "3 - 4.7"
+  },
+  {
+   "name": "针织哼哼",
+   "pet_id_u": "3696",
+   "pet_id": 3696,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "561",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "萌",
+    "武"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.95 - 1.3",
+   "weight": "25 - 41"
+  },
+  {
+   "name": "小糖罐",
+   "pet_id_u": "3859",
+   "pet_id": 3859,
+   "has_shiny": true,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "562",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "虫"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.3 - 0.46",
+   "weight": "2.8 - 3.7"
+  },
+  {
+   "name": "蜜糖砂翁",
+   "pet_id_u": "3860",
+   "pet_id": 3860,
+   "has_shiny": true,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "563",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "虫"
+   ],
+   "season": 6,
+   "quality": 2,
+   "height": "0.95 - 1.3",
+   "weight": "39 - 50.5"
+  },
+  {
+   "name": "星云羔",
+   "pet_id_u": "3868",
+   "pet_id": 3868,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "564",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "幻"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "0.62 - 0.85",
+   "weight": "15 - 24"
+  },
+  {
+   "name": "银汉牧羊",
+   "pet_id_u": "3869",
+   "pet_id": 3869,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "565",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幻"
+   ],
+   "season": 0,
+   "quality": 2,
+   "height": "1.86 - 2.25",
+   "weight": "90 - 185"
   }
  ],
  "rocoMerged": "2026-11-07"

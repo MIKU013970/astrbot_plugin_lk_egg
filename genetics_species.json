@@ -4,10 +4,10 @@
    "proj": "C:\\Users\\29401\\Downloads\\lock_skill_manager\\lock_skill_manager",
    "xlsx": "C:\\Users\\29401\\Downloads\\异色迭代对照表完整版 .xlsx"
   },
-  "count": 720,
-  "shiny_count": 238,
-  "with_height": 92,
-  "with_weight": 676,
+  "count": 780,
+  "shiny_count": 284,
+  "with_height": 157,
+  "with_weight": 686,
   "egg_weight_display_note": "蛋重显示到 0.001 kg：档数 = 蛋区间(g)+1，顶档 p 门槛 = w_egg_top_p_min；真 p 达到它才显示 100%",
   "rules": {
    "small_medal_max_weight_pct": 2.0,
@@ -87,7 +87,17 @@
    "黑化加尔",
    "龙头金",
    "龙嵴金脉",
-   "龙息帕尔"
+   "龙息帕尔",
+   "堇楹苞",
+   "蔓羽兽",
+   "厉毒鸩兽",
+   "红顶剑龙",
+   "赤顶翼龙",
+   "幻晶龙炎",
+   "削削猬",
+   "彩尖猬",
+   "小皮擦",
+   "抹抹擦"
   ],
   "egg_unknown": [],
   "base_fixed": "11 条二三阶段改用链首为 base（2026-11-22）"
@@ -3521,7 +3531,7 @@
    "egg": [
     "天空组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "咔咔羽毛",
    "src": [
     "species_weights",
@@ -3537,13 +3547,26 @@
     1.56
    ],
    "w_egg_slots": 644,
-   "w_egg_slot_pp": 0.156,
-   "w_egg_top_p_min": 99.844,
+   "w_egg_slot_pp": 0.1553,
+   "w_egg_top_p_min": 99.8447,
    "h_stage1": [
     0.62,
     0.89
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6,
+   "h_egg": [
+    0.26,
+    0.37
+   ],
+   "h_slots": 12,
+   "stage1_slots": 28,
+   "sum_min": 1.8333333333333333,
+   "sum_max": 0.16666666666666666,
+   "partner_hi_pct": 83.33333333333333,
+   "partner_lo_pct": 16.666666666666668,
+   "partner_hi_m": 0.85,
+   "partner_lo_m": 0.66
   },
   "咔咔雀": {
    "dex": "NO.097",
@@ -3551,7 +3574,7 @@
    "egg": [
     "天空组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "咔咔羽毛",
    "src": [
     "species_weights",
@@ -3573,7 +3596,8 @@
     0.66,
     0.95
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "咔咔鸟": {
    "dex": "NO.098",
@@ -3581,7 +3605,7 @@
    "egg": [
     "天空组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "咔咔羽毛",
    "src": [
     "species_weights",
@@ -3603,7 +3627,8 @@
     0.7,
     1.0
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "咕咕帽": {
    "dex": "NO.367",
@@ -7464,7 +7489,7 @@
    "egg": [
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "雪灵兽",
    "src": [
     "species_weights",
@@ -7486,7 +7511,8 @@
     0.66,
     0.91
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "幽冥眼": {
    "dex": "NO.056",
@@ -8201,7 +8227,7 @@
    "egg": [
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "护主犬",
    "src": [
     "species_weights",
@@ -8214,16 +8240,29 @@
    ],
    "w_egg": [
     4.76,
-    7.0
+    7
    ],
    "w_egg_slots": 2241,
-   "w_egg_slot_pp": 0.045,
-   "w_egg_top_p_min": 99.955,
+   "w_egg_slot_pp": 0.0446,
+   "w_egg_top_p_min": 99.9554,
    "h_stage1": [
     0.64,
     0.92
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6,
+   "h_egg": [
+    0.27,
+    0.38
+   ],
+   "h_slots": 12,
+   "stage1_slots": 29,
+   "sum_min": 1.8333333333333333,
+   "sum_max": 0.16666666666666666,
+   "partner_hi_pct": 83.33333333333333,
+   "partner_lo_pct": 16.666666666666668,
+   "partner_hi_m": 0.88,
+   "partner_lo_m": 0.68
   },
   "护主犬（看守麦田的样子）": {
    "dex": "NO.047",
@@ -12772,7 +12811,7 @@
     "天空组",
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "烈钻鸟",
    "src": [
     "species_weights",
@@ -12794,7 +12833,8 @@
     1.33,
     1.91
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "火花": {
    "dex": "NO.005",
@@ -13248,7 +13288,7 @@
     "天空组",
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "烈钻鸟",
    "src": [
     "species_weights",
@@ -13264,13 +13304,26 @@
     2.32
    ],
    "w_egg_slots": 676,
-   "w_egg_slot_pp": 0.148,
-   "w_egg_top_p_min": 99.852,
+   "w_egg_slot_pp": 0.1479,
+   "w_egg_top_p_min": 99.8521,
    "h_stage1": [
     0.67,
     0.95
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6,
+   "h_egg": [
+    0.28,
+    0.39
+   ],
+   "h_slots": 12,
+   "stage1_slots": 29,
+   "sum_min": 1.8333333333333333,
+   "sum_max": 0.16666666666666666,
+   "partner_hi_pct": 83.33333333333333,
+   "partner_lo_pct": 16.666666666666668,
+   "partner_hi_m": 0.91,
+   "partner_lo_m": 0.71
   },
   "烟花伯爵": {
    "dex": "NO.366",
@@ -19175,7 +19228,7 @@
     "天空组",
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "烈钻鸟",
    "src": [
     "species_weights",
@@ -19197,7 +19250,8 @@
     0.84,
     1.2
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "长江豚": {
    "dex": "NO.468",
@@ -19703,7 +19757,7 @@
    "egg": [
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "雪灵兽",
    "src": [
     "species_weights",
@@ -19719,13 +19773,26 @@
     2.76
    ],
    "w_egg_slots": 1011,
-   "w_egg_slot_pp": 0.099,
-   "w_egg_top_p_min": 99.901,
+   "w_egg_slot_pp": 0.0989,
+   "w_egg_top_p_min": 99.9011,
    "h_stage1": [
     0.47,
     0.59
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6,
+   "h_egg": [
+    0.2,
+    0.24
+   ],
+   "h_slots": 5,
+   "stage1_slots": 13,
+   "sum_min": 1.6,
+   "sum_max": 0.4,
+   "partner_hi_pct": 60.0,
+   "partner_lo_pct": 40.0,
+   "partner_hi_m": 0.55,
+   "partner_lo_m": 0.51
   },
   "雪绒鸟": {
    "dex": "NO.018",
@@ -19947,7 +20014,7 @@
     "巨灵组",
     "拟人组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "霹雳宝宝",
    "src": [
     "species_weights",
@@ -19969,7 +20036,8 @@
     1.44,
     1.73
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "雷鸣小子": {
    "dex": "NO.388",
@@ -19978,7 +20046,7 @@
     "巨灵组",
     "拟人组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "霹雳宝宝",
    "src": [
     "species_weights",
@@ -20000,7 +20068,8 @@
     0.85,
     1.1
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "霜翼领主": {
    "dex": "NO.020",
@@ -20129,7 +20198,7 @@
     "巨灵组",
     "拟人组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "霹雳宝宝",
    "src": [
     "species_weights",
@@ -20145,13 +20214,26 @@
     4.32
    ],
    "w_egg_slots": 1983,
-   "w_egg_slot_pp": 0.05,
-   "w_egg_top_p_min": 99.95,
+   "w_egg_slot_pp": 0.0504,
+   "w_egg_top_p_min": 99.9496,
    "h_stage1": [
     0.57,
     0.71
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6,
+   "h_egg": [
+    0.24,
+    0.29
+   ],
+   "h_slots": 6,
+   "stage1_slots": 15,
+   "sum_min": 1.6666666666666667,
+   "sum_max": 0.3333333333333333,
+   "partner_hi_pct": 66.66666666666666,
+   "partner_lo_pct": 33.333333333333336,
+   "partner_hi_m": 0.67,
+   "partner_lo_m": 0.61
   },
   "霹雳迪迪": {
    "dex": "NO.370",
@@ -20221,7 +20303,7 @@
    "egg": [
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "护主犬",
    "src": [
     "species_weights",
@@ -20243,7 +20325,8 @@
     1.13,
     1.62
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "音速犬（看守麦田的样子）": {
    "dex": "NO.048",
@@ -20281,7 +20364,7 @@
    "egg": [
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "护主犬",
    "src": [
     "species_weights",
@@ -20303,7 +20386,8 @@
     1.75,
     1.91
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "风暴战犬（看守麦田的样子）": {
    "dex": "NO.048",
@@ -20539,7 +20623,7 @@
    "egg": [
     "动物组"
    ],
-   "shiny": false,
+   "shiny": true,
    "base": "雪灵兽",
    "src": [
     "species_weights",
@@ -20561,7 +20645,8 @@
     1.45,
     1.9
    ],
-   "breedable": true
+   "breedable": true,
+   "season": 6
   },
   "香草甜甜": {
    "dex": "NO.235",
@@ -21669,6 +21754,2768 @@
     0.99
    ],
    "breedable": true
+  },
+  "罗达械": {
+   "dex": "NO.498",
+   "attr": "机械",
+   "egg": [
+    "巨灵组",
+    "机械组"
+   ],
+   "base": "罗达械",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.55,
+    0.7
+   ],
+   "w_mon": [
+    35.0,
+    59.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.23,
+    0.29
+   ],
+   "w_egg": [
+    12.25,
+    23.6
+   ],
+   "h_slots": 7,
+   "stage1_slots": 16,
+   "w_egg_slots": 11351,
+   "w_egg_slot_pp": 0.0088,
+   "w_egg_top_p_min": 99.9912,
+   "sum_min": 1.7142857142857144,
+   "sum_max": 0.2857142857142857,
+   "partner_hi_pct": 71.42857142857143,
+   "partner_lo_pct": 28.571428571428573,
+   "partner_hi_m": 0.66,
+   "partner_lo_m": 0.59
+  },
+  "罗达战车": {
+   "dex": "NO.499",
+   "attr": "机械",
+   "egg": [
+    "巨灵组",
+    "机械组"
+   ],
+   "base": "罗达械",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.0,
+    1.45
+   ],
+   "w_mon": [
+    75.0,
+    110.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.23,
+    0.29
+   ],
+   "w_egg": [
+    12.25,
+    23.6
+   ],
+   "h_slots": 7,
+   "stage1_slots": 46,
+   "w_egg_slots": 11351,
+   "w_egg_slot_pp": 0.0088,
+   "w_egg_top_p_min": 99.9912
+  },
+  "罗卡德": {
+   "dex": "NO.500",
+   "attr": "机械",
+   "egg": [
+    "巨灵组",
+    "机械组"
+   ],
+   "base": "罗达械",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.98,
+    2.4
+   ],
+   "w_mon": [
+    500.0,
+    950.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.23,
+    0.29
+   ],
+   "w_egg": [
+    12.25,
+    23.6
+   ],
+   "h_slots": 7,
+   "stage1_slots": 43,
+   "w_egg_slots": 11351,
+   "w_egg_slot_pp": 0.0088,
+   "w_egg_top_p_min": 99.9912
+  },
+  "鹭灯": {
+   "dex": "NO.501",
+   "attr": "光",
+   "egg": [
+    "天空组",
+    "巨灵组"
+   ],
+   "base": "鹭灯",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.3,
+    0.44
+   ],
+   "w_mon": [
+    2.5,
+    4.1
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.18
+   ],
+   "w_egg": [
+    0.875,
+    1.64
+   ],
+   "h_slots": 6,
+   "stage1_slots": 15,
+   "w_egg_slots": 766,
+   "w_egg_slot_pp": 0.1305,
+   "w_egg_top_p_min": 99.8695,
+   "sum_min": 1.6666666666666667,
+   "sum_max": 0.3333333333333333,
+   "partner_hi_pct": 66.66666666666666,
+   "partner_lo_pct": 33.333333333333336,
+   "partner_hi_m": 0.4,
+   "partner_lo_m": 0.34
+  },
+  "光怪鹭": {
+   "dex": "NO.502",
+   "attr": "光",
+   "egg": [
+    "天空组",
+    "巨灵组"
+   ],
+   "base": "鹭灯",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.0,
+    1.35
+   ],
+   "w_mon": [
+    16.4,
+    29.5
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.18
+   ],
+   "w_egg": [
+    0.875,
+    1.64
+   ],
+   "h_slots": 6,
+   "stage1_slots": 36,
+   "w_egg_slots": 766,
+   "w_egg_slot_pp": 0.1305,
+   "w_egg_top_p_min": 99.8695
+  },
+  "失光迷鹭": {
+   "dex": "NO.502",
+   "attr": "光",
+   "egg": [
+    "天空组",
+    "巨灵组"
+   ],
+   "base": "鹭灯",
+   "src": [
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    2.4,
+    3.5
+   ],
+   "w_mon": [
+    136,
+    240
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.18
+   ],
+   "w_egg": [
+    0.875,
+    1.64
+   ],
+   "h_slots": 6,
+   "stage1_slots": 111,
+   "w_egg_slots": 766,
+   "w_egg_slot_pp": 0.1305,
+   "w_egg_top_p_min": 99.8695
+  },
+  "藻龙骨": {
+   "dex": "NO.503",
+   "attr": "幽/草",
+   "egg": [
+    "巨灵组",
+    "植物组"
+   ],
+   "base": "藻龙骨",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.37,
+    0.44
+   ],
+   "w_mon": [
+    6.5,
+    9.3
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.16,
+    0.18
+   ],
+   "w_egg": [
+    2.275,
+    3.72
+   ],
+   "h_slots": 3,
+   "stage1_slots": 8,
+   "w_egg_slots": 1446,
+   "w_egg_slot_pp": 0.0692,
+   "w_egg_top_p_min": 99.9308,
+   "sum_min": 1.3333333333333335,
+   "sum_max": 0.6666666666666666,
+   "partner_hi_pct": 33.33333333333333,
+   "partner_lo_pct": 66.66666666666667,
+   "partner_hi_m": 0.4,
+   "partner_lo_m": 0.41
+  },
+  "藻目舟": {
+   "dex": "NO.504",
+   "attr": "幽/草",
+   "egg": [
+    "巨灵组",
+    "植物组"
+   ],
+   "base": "藻龙骨",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.05,
+    1.42
+   ],
+   "w_mon": [
+    85.0,
+    120.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.16,
+    0.18
+   ],
+   "w_egg": [
+    2.275,
+    3.72
+   ],
+   "h_slots": 3,
+   "stage1_slots": 38,
+   "w_egg_slots": 1446,
+   "w_egg_slot_pp": 0.0692,
+   "w_egg_top_p_min": 99.9308
+  },
+  "朽木船": {
+   "dex": "NO.505",
+   "attr": "幽/草",
+   "egg": [
+    "巨灵组",
+    "植物组"
+   ],
+   "base": "藻龙骨",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.3,
+    1.7
+   ],
+   "w_mon": [
+    100.0,
+    215.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.16,
+    0.18
+   ],
+   "w_egg": [
+    2.275,
+    3.72
+   ],
+   "h_slots": 3,
+   "stage1_slots": 41,
+   "w_egg_slots": 1446,
+   "w_egg_slot_pp": 0.0692,
+   "w_egg_top_p_min": 99.9308
+  },
+  "蔷薇茧": {
+   "dex": "NO.506",
+   "attr": "武",
+   "egg": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "base": "蔷薇茧",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.5,
+    0.67
+   ],
+   "w_mon": [
+    2.65,
+    4.37
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.21,
+    0.28
+   ],
+   "w_egg": [
+    0.928,
+    1.748
+   ],
+   "h_slots": 8,
+   "stage1_slots": 18,
+   "w_egg_slots": 821,
+   "w_egg_slot_pp": 0.1218,
+   "w_egg_top_p_min": 99.8782,
+   "sum_min": 1.75,
+   "sum_max": 0.25,
+   "partner_hi_pct": 75.0,
+   "partner_lo_pct": 25.0,
+   "partner_hi_m": 0.63,
+   "partner_lo_m": 0.54
+  },
+  "具足秘剑": {
+   "dex": "NO.507",
+   "attr": "武",
+   "egg": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "base": "蔷薇茧",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.97,
+    1.34
+   ],
+   "w_mon": [
+    23.0,
+    43.6
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.21,
+    0.28
+   ],
+   "w_egg": [
+    0.928,
+    1.748
+   ],
+   "h_slots": 8,
+   "stage1_slots": 38,
+   "w_egg_slots": 821,
+   "w_egg_slot_pp": 0.1218,
+   "w_egg_top_p_min": 99.8782
+  },
+  "菌宝": {
+   "dex": "NO.508",
+   "attr": "普通",
+   "egg": [
+    "植物组",
+    "巨龙组"
+   ],
+   "base": "菌宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.18,
+    0.29
+   ],
+   "w_mon": [
+    0.9,
+    1.8
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.08,
+    0.12
+   ],
+   "w_egg": [
+    0.315,
+    0.72
+   ],
+   "h_slots": 5,
+   "stage1_slots": 12,
+   "w_egg_slots": 406,
+   "w_egg_slot_pp": 0.2463,
+   "w_egg_top_p_min": 99.7537,
+   "sum_min": 1.6,
+   "sum_max": 0.4,
+   "partner_hi_pct": 60.0,
+   "partner_lo_pct": 40.0,
+   "partner_hi_m": 0.25,
+   "partner_lo_m": 0.22
+  },
+  "竹笙仔": {
+   "dex": "NO.509",
+   "attr": "草",
+   "egg": [
+    "植物组",
+    "巨龙组"
+   ],
+   "base": "菌宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.45,
+    0.67
+   ],
+   "w_mon": [
+    2.1,
+    3.3
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.08,
+    0.12
+   ],
+   "w_egg": [
+    0.315,
+    0.72
+   ],
+   "h_slots": 5,
+   "stage1_slots": 23,
+   "w_egg_slots": 406,
+   "w_egg_slot_pp": 0.2463,
+   "w_egg_top_p_min": 99.7537
+  },
+  "鬼笔伯爵": {
+   "dex": "NO.510",
+   "attr": "草",
+   "egg": [
+    "植物组",
+    "巨龙组"
+   ],
+   "base": "菌宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.28,
+    1.5
+   ],
+   "w_mon": [
+    13.0,
+    27.3
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.08,
+    0.12
+   ],
+   "w_egg": [
+    0.315,
+    0.72
+   ],
+   "h_slots": 5,
+   "stage1_slots": 23,
+   "w_egg_slots": 406,
+   "w_egg_slot_pp": 0.2463,
+   "w_egg_top_p_min": 99.7537
+  },
+  "小红侍": {
+   "dex": "NO.511",
+   "attr": "幽",
+   "egg": [
+    "植物组",
+    "巨龙组"
+   ],
+   "base": "菌宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.32,
+    0.41
+   ],
+   "w_mon": [
+    2.75,
+    4.1
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.08,
+    0.12
+   ],
+   "w_egg": [
+    0.315,
+    0.72
+   ],
+   "h_slots": 5,
+   "stage1_slots": 10,
+   "w_egg_slots": 406,
+   "w_egg_slot_pp": 0.2463,
+   "w_egg_top_p_min": 99.7537
+  },
+  "绯纱魅影": {
+   "dex": "NO.512",
+   "attr": "幽",
+   "egg": [
+    "植物组",
+    "巨龙组"
+   ],
+   "base": "菌宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.65,
+    1.95
+   ],
+   "w_mon": [
+    31.0,
+    57.3
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.08,
+    0.12
+   ],
+   "w_egg": [
+    0.315,
+    0.72
+   ],
+   "h_slots": 5,
+   "stage1_slots": 31,
+   "w_egg_slots": 406,
+   "w_egg_slot_pp": 0.2463,
+   "w_egg_top_p_min": 99.7537
+  },
+  "骨朵鸟": {
+   "dex": "NO.513",
+   "attr": "翼/毒",
+   "egg": [
+    "天空组"
+   ],
+   "base": "骨朵鸟",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.4,
+    0.55
+   ],
+   "w_mon": [
+    1.9,
+    3.62
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.17,
+    0.23
+   ],
+   "w_egg": [
+    0.665,
+    1.448
+   ],
+   "h_slots": 7,
+   "stage1_slots": 16,
+   "w_egg_slots": 784,
+   "w_egg_slot_pp": 0.1276,
+   "w_egg_top_p_min": 99.8724,
+   "sum_min": 1.7142857142857144,
+   "sum_max": 0.2857142857142857,
+   "partner_hi_pct": 71.42857142857143,
+   "partner_lo_pct": 28.571428571428573,
+   "partner_hi_m": 0.51,
+   "partner_lo_m": 0.44
+  },
+  "紫花雀": {
+   "dex": "NO.514",
+   "attr": "翼/毒",
+   "egg": [
+    "天空组"
+   ],
+   "base": "骨朵鸟",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.97,
+    1.3
+   ],
+   "w_mon": [
+    18.0,
+    28.05
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.17,
+    0.23
+   ],
+   "w_egg": [
+    0.665,
+    1.448
+   ],
+   "h_slots": 7,
+   "stage1_slots": 34,
+   "w_egg_slots": 784,
+   "w_egg_slot_pp": 0.1276,
+   "w_egg_top_p_min": 99.8724
+  },
+  "啄墓鸟": {
+   "dex": "NO.515",
+   "attr": "毒/翼",
+   "egg": [
+    "天空组",
+    "动物组"
+   ],
+   "base": "啄墓鸟",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.5,
+    0.68
+   ],
+   "w_mon": [
+    2.7,
+    4.3
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.21,
+    0.28
+   ],
+   "w_egg": [
+    0.945,
+    1.72
+   ],
+   "h_slots": 8,
+   "stage1_slots": 19,
+   "w_egg_slots": 776,
+   "w_egg_slot_pp": 0.1289,
+   "w_egg_top_p_min": 99.8711,
+   "sum_min": 1.75,
+   "sum_max": 0.25,
+   "partner_hi_pct": 75.0,
+   "partner_lo_pct": 25.0,
+   "partner_hi_m": 0.64,
+   "partner_lo_m": 0.54
+  },
+  "除病鸟": {
+   "dex": "NO.516",
+   "attr": "毒/翼",
+   "egg": [
+    "天空组",
+    "动物组"
+   ],
+   "base": "啄墓鸟",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.25,
+    1.6
+   ],
+   "w_mon": [
+    46.0,
+    74.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.21,
+    0.28
+   ],
+   "w_egg": [
+    0.945,
+    1.72
+   ],
+   "h_slots": 8,
+   "stage1_slots": 36,
+   "w_egg_slots": 776,
+   "w_egg_slot_pp": 0.1289,
+   "w_egg_top_p_min": 99.8711
+  },
+  "火榴粒": {
+   "dex": "NO.517",
+   "attr": "火",
+   "egg": [
+    "植物组",
+    "拟人组"
+   ],
+   "base": "火榴粒",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.28,
+    0.45
+   ],
+   "w_mon": [
+    1.8,
+    3.65
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.12,
+    0.19
+   ],
+   "w_egg": [
+    0.63,
+    1.46
+   ],
+   "h_slots": 8,
+   "stage1_slots": 18,
+   "w_egg_slots": 831,
+   "w_egg_slot_pp": 0.1203,
+   "w_egg_top_p_min": 99.8797,
+   "sum_min": 1.75,
+   "sum_max": 0.25,
+   "partner_hi_pct": 75.0,
+   "partner_lo_pct": 25.0,
+   "partner_hi_m": 0.41,
+   "partner_lo_m": 0.32
+  },
+  "猩红榴火": {
+   "dex": "NO.518",
+   "attr": "火/恶",
+   "egg": [
+    "植物组",
+    "拟人组"
+   ],
+   "base": "火榴粒",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.4,
+    1.67
+   ],
+   "w_mon": [
+    18.4,
+    34.5
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.12,
+    0.19
+   ],
+   "w_egg": [
+    0.63,
+    1.46
+   ],
+   "h_slots": 8,
+   "stage1_slots": 28,
+   "w_egg_slots": 831,
+   "w_egg_slot_pp": 0.1203,
+   "w_egg_top_p_min": 99.8797
+  },
+  "小钻鼠": {
+   "dex": "NO.519",
+   "attr": "地",
+   "egg": [
+    "巨灵组",
+    "动物组"
+   ],
+   "base": "小钻鼠",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.45,
+    0.65
+   ],
+   "w_mon": [
+    5.2,
+    7.9
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.19,
+    0.27
+   ],
+   "w_egg": [
+    1.82,
+    3.16
+   ],
+   "h_slots": 9,
+   "stage1_slots": 21,
+   "w_egg_slots": 1341,
+   "w_egg_slot_pp": 0.0746,
+   "w_egg_top_p_min": 99.9254,
+   "sum_min": 1.7777777777777777,
+   "sum_max": 0.2222222222222222,
+   "partner_hi_pct": 77.77777777777777,
+   "partner_lo_pct": 22.22222222222222,
+   "partner_hi_m": 0.61,
+   "partner_lo_m": 0.49
+  },
+  "钻钻鼠": {
+   "dex": "NO.520",
+   "attr": "地",
+   "egg": [
+    "巨灵组",
+    "动物组"
+   ],
+   "base": "小钻鼠",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.72,
+    0.9
+   ],
+   "w_mon": [
+    12.0,
+    21.3
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.19,
+    0.27
+   ],
+   "w_egg": [
+    1.82,
+    3.16
+   ],
+   "h_slots": 9,
+   "stage1_slots": 19,
+   "w_egg_slots": 1341,
+   "w_egg_slot_pp": 0.0746,
+   "w_egg_top_p_min": 99.9254
+  },
+  "霹雳旋风鼠": {
+   "dex": "NO.521",
+   "attr": "地",
+   "egg": [
+    "巨灵组",
+    "动物组"
+   ],
+   "base": "小钻鼠",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.61,
+    1.94
+   ],
+   "w_mon": [
+    76.0,
+    98.0
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.19,
+    0.27
+   ],
+   "w_egg": [
+    1.82,
+    3.16
+   ],
+   "h_slots": 9,
+   "stage1_slots": 34,
+   "w_egg_slots": 1341,
+   "w_egg_slot_pp": 0.0746,
+   "w_egg_top_p_min": 99.9254
+  },
+  "泡芙狸": {
+   "dex": "NO.522",
+   "attr": "萌",
+   "egg": [
+    "动物组"
+   ],
+   "base": "泡芙狸",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.65,
+    0.9
+   ],
+   "w_mon": [
+    6.9,
+    9.7
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.28,
+    0.37
+   ],
+   "w_egg": [
+    2.415,
+    3.88
+   ],
+   "h_slots": 10,
+   "stage1_slots": 26,
+   "w_egg_slots": 1466,
+   "w_egg_slot_pp": 0.0682,
+   "w_egg_top_p_min": 99.9318,
+   "sum_min": 1.8,
+   "sum_max": 0.2,
+   "partner_hi_pct": 80.0,
+   "partner_lo_pct": 20.0,
+   "partner_hi_m": 0.85,
+   "partner_lo_m": 0.69
+  },
+  "闪电泡狐": {
+   "dex": "NO.523",
+   "attr": "萌",
+   "egg": [
+    "动物组"
+   ],
+   "base": "泡芙狸",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.55,
+    1.95
+   ],
+   "w_mon": [
+    30.5,
+    50.2
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.28,
+    0.37
+   ],
+   "w_egg": [
+    2.415,
+    3.88
+   ],
+   "h_slots": 10,
+   "stage1_slots": 41,
+   "w_egg_slots": 1466,
+   "w_egg_slot_pp": 0.0682,
+   "w_egg_top_p_min": 99.9318
+  },
+  "乌头蝇": {
+   "dex": "NO.524",
+   "attr": "虫/恶",
+   "egg": [
+    "昆虫组"
+   ],
+   "base": "乌头蝇",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.41,
+    0.6
+   ],
+   "w_mon": [
+    3.2,
+    5.7
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.17,
+    0.25
+   ],
+   "w_egg": [
+    1.12,
+    2.28
+   ],
+   "h_slots": 9,
+   "stage1_slots": 20,
+   "w_egg_slots": 1161,
+   "w_egg_slot_pp": 0.0861,
+   "w_egg_top_p_min": 99.9139,
+   "sum_min": 1.7777777777777777,
+   "sum_max": 0.2222222222222222,
+   "partner_hi_pct": 77.77777777777777,
+   "partner_lo_pct": 22.22222222222222,
+   "partner_hi_m": 0.56,
+   "partner_lo_m": 0.45
+  },
+  "乌蝇飞贼": {
+   "dex": "NO.525",
+   "attr": "虫/恶",
+   "egg": [
+    "昆虫组"
+   ],
+   "base": "乌头蝇",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.45,
+    1.76
+   ],
+   "w_mon": [
+    30.5,
+    54.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.17,
+    0.25
+   ],
+   "w_egg": [
+    1.12,
+    2.28
+   ],
+   "h_slots": 9,
+   "stage1_slots": 32,
+   "w_egg_slots": 1161,
+   "w_egg_slot_pp": 0.0861,
+   "w_egg_top_p_min": 99.9139
+  },
+  "钨思猴": {
+   "dex": "NO.526",
+   "attr": "光/电",
+   "egg": [
+    "动物组",
+    "拟人组"
+   ],
+   "base": "钨思猴",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.39,
+    0.55
+   ],
+   "w_mon": [
+    2.05,
+    3.6
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.17,
+    0.23
+   ],
+   "w_egg": [
+    0.718,
+    1.44
+   ],
+   "h_slots": 7,
+   "stage1_slots": 17,
+   "w_egg_slots": 723,
+   "w_egg_slot_pp": 0.1383,
+   "w_egg_top_p_min": 99.8617,
+   "sum_min": 1.7142857142857144,
+   "sum_max": 0.2857142857142857,
+   "partner_hi_pct": 71.42857142857143,
+   "partner_lo_pct": 28.571428571428573,
+   "partner_hi_m": 0.51,
+   "partner_lo_m": 0.43
+  },
+  "狐光大师": {
+   "dex": "NO.527",
+   "attr": "光/电",
+   "egg": [
+    "动物组",
+    "拟人组"
+   ],
+   "base": "钨思猴",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.86,
+    1.13
+   ],
+   "w_mon": [
+    12.4,
+    20.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.17,
+    0.23
+   ],
+   "w_egg": [
+    0.718,
+    1.44
+   ],
+   "h_slots": 7,
+   "stage1_slots": 28,
+   "w_egg_slots": 723,
+   "w_egg_slot_pp": 0.1383,
+   "w_egg_top_p_min": 99.8617
+  },
+  "小螂": {
+   "dex": "NO.528",
+   "attr": "虫/武",
+   "egg": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "base": "小螂",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.55,
+    0.78
+   ],
+   "w_mon": [
+    2.8,
+    4.7
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.23,
+    0.32
+   ],
+   "w_egg": [
+    0.98,
+    1.88
+   ],
+   "h_slots": 10,
+   "stage1_slots": 24,
+   "w_egg_slots": 901,
+   "w_egg_slot_pp": 0.111,
+   "w_egg_top_p_min": 99.889,
+   "sum_min": 1.8,
+   "sum_max": 0.2,
+   "partner_hi_pct": 80.0,
+   "partner_lo_pct": 20.0,
+   "partner_hi_m": 0.74,
+   "partner_lo_m": 0.59
+  },
+  "兵螂": {
+   "dex": "NO.529",
+   "attr": "虫/武",
+   "egg": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "base": "小螂",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.95,
+    1.1
+   ],
+   "w_mon": [
+    21.6,
+    37.1
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.23,
+    0.32
+   ],
+   "w_egg": [
+    0.98,
+    1.88
+   ],
+   "h_slots": 10,
+   "stage1_slots": 16,
+   "w_egg_slots": 901,
+   "w_egg_slot_pp": 0.111,
+   "w_egg_top_p_min": 99.889
+  },
+  "飞天刀螂": {
+   "dex": "NO.530",
+   "attr": "虫/武",
+   "egg": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "base": "小螂",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.28,
+    1.6
+   ],
+   "w_mon": [
+    45.0,
+    66.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.23,
+    0.32
+   ],
+   "w_egg": [
+    0.98,
+    1.88
+   ],
+   "h_slots": 10,
+   "stage1_slots": 33,
+   "w_egg_slots": 901,
+   "w_egg_slot_pp": 0.111,
+   "w_egg_top_p_min": 99.889
+  },
+  "冰虎宝": {
+   "dex": "NO.531",
+   "attr": "冰",
+   "egg": [
+    "动物组"
+   ],
+   "base": "冰虎宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.6,
+    0.83
+   ],
+   "w_mon": [
+    6.6,
+    10.5
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.26,
+    0.34
+   ],
+   "w_egg": [
+    2.31,
+    4.2
+   ],
+   "h_slots": 9,
+   "stage1_slots": 24,
+   "w_egg_slots": 1891,
+   "w_egg_slot_pp": 0.0529,
+   "w_egg_top_p_min": 99.9471,
+   "sum_min": 1.7777777777777777,
+   "sum_max": 0.2222222222222222,
+   "partner_hi_pct": 77.77777777777777,
+   "partner_lo_pct": 22.22222222222222,
+   "partner_hi_m": 0.78,
+   "partner_lo_m": 0.65
+  },
+  "冰晶虎": {
+   "dex": "NO.532",
+   "attr": "冰",
+   "egg": [
+    "动物组"
+   ],
+   "base": "冰虎宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.88,
+    1.05
+   ],
+   "w_mon": [
+    18.5,
+    31.7
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.26,
+    0.34
+   ],
+   "w_egg": [
+    2.31,
+    4.2
+   ],
+   "h_slots": 9,
+   "stage1_slots": 18,
+   "w_egg_slots": 1891,
+   "w_egg_slot_pp": 0.0529,
+   "w_egg_top_p_min": 99.9471
+  },
+  "冰晶古齿虎": {
+   "dex": "NO.533",
+   "attr": "冰",
+   "egg": [
+    "动物组"
+   ],
+   "base": "冰虎宝",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.55,
+    1.95
+   ],
+   "w_mon": [
+    85.0,
+    115.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.26,
+    0.34
+   ],
+   "w_egg": [
+    2.31,
+    4.2
+   ],
+   "h_slots": 9,
+   "stage1_slots": 41,
+   "w_egg_slots": 1891,
+   "w_egg_slot_pp": 0.0529,
+   "w_egg_top_p_min": 99.9471
+  },
+  "梦残卷": {
+   "dex": "NO.534",
+   "attr": "幻",
+   "egg": [
+    "天空组",
+    "妖精组"
+   ],
+   "base": "梦残卷",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.05,
+    0.15
+   ],
+   "w_mon": [
+    0.01,
+    0.16
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.02,
+    0.06
+   ],
+   "w_egg": [
+    0.004,
+    0.064
+   ],
+   "h_slots": 5,
+   "stage1_slots": 11,
+   "w_egg_slots": 61,
+   "w_egg_slot_pp": 1.6393,
+   "w_egg_top_p_min": 98.3607,
+   "sum_min": 1.6,
+   "sum_max": 0.4,
+   "partner_hi_pct": 60.0,
+   "partner_lo_pct": 40.0,
+   "partner_hi_m": 0.11,
+   "partner_lo_m": 0.08
+  },
+  "曲率龙卷": {
+   "dex": "NO.535",
+   "attr": "幻/龙",
+   "egg": [
+    "天空组",
+    "妖精组"
+   ],
+   "base": "梦残卷",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.9,
+    1.2
+   ],
+   "w_mon": [
+    0.3,
+    0.6
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.02,
+    0.06
+   ],
+   "w_egg": [
+    0.004,
+    0.064
+   ],
+   "h_slots": 5,
+   "stage1_slots": 31,
+   "w_egg_slots": 61,
+   "w_egg_slot_pp": 1.6393,
+   "w_egg_top_p_min": 98.3607
+  },
+  "曲率飞鱼": {
+   "dex": "NO.536",
+   "attr": "幻/水",
+   "egg": [
+    "天空组",
+    "妖精组"
+   ],
+   "base": "梦残卷",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.75,
+    1.1
+   ],
+   "w_mon": [
+    0.55,
+    0.95
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.02,
+    0.06
+   ],
+   "w_egg": [
+    0.004,
+    0.064
+   ],
+   "h_slots": 5,
+   "stage1_slots": 36,
+   "w_egg_slots": 61,
+   "w_egg_slot_pp": 1.6393,
+   "w_egg_top_p_min": 98.3607
+  },
+  "堇楹苞": {
+   "dex": "NO.537",
+   "attr": "毒",
+   "egg": [
+    "未发现"
+   ],
+   "base": "堇楹苞",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.59,
+    0.75
+   ],
+   "w_mon": [
+    6.3,
+    10.2
+   ],
+   "breedable": false,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.25,
+    0.31
+   ],
+   "w_egg": [
+    2.205,
+    4.08
+   ],
+   "h_slots": 7,
+   "stage1_slots": 17,
+   "w_egg_slots": 1876,
+   "w_egg_slot_pp": 0.0533,
+   "w_egg_top_p_min": 99.9467,
+   "sum_min": 1.7142857142857144,
+   "sum_max": 0.2857142857142857,
+   "partner_hi_pct": 71.42857142857143,
+   "partner_lo_pct": 28.571428571428573,
+   "partner_hi_m": 0.71,
+   "partner_lo_m": 0.63
+  },
+  "蔓羽兽": {
+   "dex": "NO.538",
+   "attr": "毒",
+   "egg": [
+    "未发现"
+   ],
+   "base": "堇楹苞",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.25,
+    1.5
+   ],
+   "w_mon": [
+    25.1,
+    42.0
+   ],
+   "breedable": false,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.25,
+    0.31
+   ],
+   "w_egg": [
+    2.205,
+    4.08
+   ],
+   "h_slots": 7,
+   "stage1_slots": 26,
+   "w_egg_slots": 1876,
+   "w_egg_slot_pp": 0.0533,
+   "w_egg_top_p_min": 99.9467
+  },
+  "厉毒鸩兽": {
+   "dex": "NO.539",
+   "attr": "毒",
+   "egg": [
+    "未发现"
+   ],
+   "base": "堇楹苞",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    2.2,
+    2.6
+   ],
+   "w_mon": [
+    125.0,
+    207.0
+   ],
+   "breedable": false,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.25,
+    0.31
+   ],
+   "w_egg": [
+    2.205,
+    4.08
+   ],
+   "h_slots": 7,
+   "stage1_slots": 41,
+   "w_egg_slots": 1876,
+   "w_egg_slot_pp": 0.0533,
+   "w_egg_top_p_min": 99.9467
+  },
+  "红顶剑龙": {
+   "dex": "NO.540",
+   "attr": "萌/龙",
+   "egg": [
+    "未发现"
+   ],
+   "base": "红顶剑龙",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.41,
+    0.59
+   ],
+   "w_mon": [
+    9.3,
+    13.6
+   ],
+   "breedable": false,
+   "season": 6,
+   "shiny": false,
+   "h_egg": [
+    0.19,
+    0.28
+   ],
+   "w_egg": [
+    3.255,
+    6.24
+   ],
+   "h_slots": 10,
+   "stage1_slots": 19,
+   "w_egg_slots": 2986,
+   "w_egg_slot_pp": 0.0335,
+   "w_egg_top_p_min": 99.9665,
+   "sum_min": 1.8,
+   "sum_max": 0.2,
+   "partner_hi_pct": 80.0,
+   "partner_lo_pct": 20.0,
+   "partner_hi_m": 0.56,
+   "partner_lo_m": 0.44
+  },
+  "赤顶翼龙": {
+   "dex": "NO.541",
+   "attr": "萌/龙",
+   "egg": [
+    "未发现"
+   ],
+   "base": "红顶剑龙",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.65,
+    0.76
+   ],
+   "w_mon": [
+    18.0,
+    35.7
+   ],
+   "breedable": false,
+   "season": 6,
+   "shiny": false,
+   "h_egg": [
+    0.19,
+    0.28
+   ],
+   "w_egg": [
+    3.255,
+    6.24
+   ],
+   "h_slots": 10,
+   "stage1_slots": 12,
+   "w_egg_slots": 2986,
+   "w_egg_slot_pp": 0.0335,
+   "w_egg_top_p_min": 99.9665
+  },
+  "幻晶龙炎": {
+   "dex": "NO.542",
+   "attr": "萌/龙",
+   "egg": [
+    "未发现"
+   ],
+   "base": "红顶剑龙",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.8,
+    2.3
+   ],
+   "w_mon": [
+    92.0,
+    165.0
+   ],
+   "breedable": false,
+   "season": 6,
+   "shiny": false,
+   "h_egg": [
+    0.19,
+    0.28
+   ],
+   "w_egg": [
+    3.255,
+    6.24
+   ],
+   "h_slots": 10,
+   "stage1_slots": 51,
+   "w_egg_slots": 2986,
+   "w_egg_slot_pp": 0.0335,
+   "w_egg_top_p_min": 99.9665
+  },
+  "削削猬": {
+   "dex": "NO.543",
+   "attr": "普通",
+   "egg": [
+    "未发现"
+   ],
+   "base": "削削猬",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.41,
+    0.61
+   ],
+   "w_mon": [
+    1.65,
+    2.9
+   ],
+   "breedable": false,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.17,
+    0.25
+   ],
+   "w_egg": [
+    0.578,
+    1.16
+   ],
+   "h_slots": 9,
+   "stage1_slots": 21,
+   "w_egg_slots": 583,
+   "w_egg_slot_pp": 0.1715,
+   "w_egg_top_p_min": 99.8285,
+   "sum_min": 1.7777777777777777,
+   "sum_max": 0.2222222222222222,
+   "partner_hi_pct": 77.77777777777777,
+   "partner_lo_pct": 22.22222222222222,
+   "partner_hi_m": 0.57,
+   "partner_lo_m": 0.45
+  },
+  "彩尖猬": {
+   "dex": "NO.544",
+   "attr": "普通",
+   "egg": [
+    "未发现"
+   ],
+   "base": "削削猬",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.35,
+    1.71
+   ],
+   "w_mon": [
+    3.0,
+    6.0
+   ],
+   "breedable": false,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.17,
+    0.25
+   ],
+   "w_egg": [
+    0.578,
+    1.16
+   ],
+   "h_slots": 9,
+   "stage1_slots": 37,
+   "w_egg_slots": 583,
+   "w_egg_slot_pp": 0.1715,
+   "w_egg_top_p_min": 99.8285
+  },
+  "小皮擦": {
+   "dex": "NO.545",
+   "attr": "幻",
+   "egg": [
+    "未发现"
+   ],
+   "base": "小皮擦",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.26,
+    0.38
+   ],
+   "w_mon": [
+    1.85,
+    3.7
+   ],
+   "breedable": false,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.11,
+    0.16
+   ],
+   "w_egg": [
+    0.648,
+    1.48
+   ],
+   "h_slots": 6,
+   "stage1_slots": 13,
+   "w_egg_slots": 833,
+   "w_egg_slot_pp": 0.12,
+   "w_egg_top_p_min": 99.88,
+   "sum_min": 1.6666666666666667,
+   "sum_max": 0.3333333333333333,
+   "partner_hi_pct": 66.66666666666666,
+   "partner_lo_pct": 33.333333333333336,
+   "partner_hi_m": 0.34,
+   "partner_lo_m": 0.29
+  },
+  "抹抹擦": {
+   "dex": "NO.546",
+   "attr": "幻",
+   "egg": [
+    "未发现"
+   ],
+   "base": "小皮擦",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.21,
+    1.45
+   ],
+   "w_mon": [
+    19.5,
+    32.2
+   ],
+   "breedable": false,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.11,
+    0.16
+   ],
+   "w_egg": [
+    0.648,
+    1.48
+   ],
+   "h_slots": 6,
+   "stage1_slots": 25,
+   "w_egg_slots": 833,
+   "w_egg_slot_pp": 0.12,
+   "w_egg_top_p_min": 99.88
+  },
+  "晃晃驹": {
+   "dex": "NO.547",
+   "attr": "普通",
+   "egg": [
+    "动物组",
+    "妖精组"
+   ],
+   "base": "晃晃驹",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.67,
+    0.89
+   ],
+   "w_mon": [
+    7.5,
+    13.6
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.28,
+    0.37
+   ],
+   "w_egg": [
+    2.625,
+    5.44
+   ],
+   "h_slots": 10,
+   "stage1_slots": 23,
+   "w_egg_slots": 2816,
+   "w_egg_slot_pp": 0.0355,
+   "w_egg_top_p_min": 99.9645,
+   "sum_min": 1.8,
+   "sum_max": 0.2,
+   "partner_hi_pct": 80.0,
+   "partner_lo_pct": 20.0,
+   "partner_hi_m": 0.85,
+   "partner_lo_m": 0.71
+  },
+  "不倒奇驹": {
+   "dex": "NO.548",
+   "attr": "普通",
+   "egg": [
+    "动物组",
+    "妖精组"
+   ],
+   "base": "晃晃驹",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.76,
+    2.15
+   ],
+   "w_mon": [
+    21.0,
+    43.0
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.28,
+    0.37
+   ],
+   "w_egg": [
+    2.625,
+    5.44
+   ],
+   "h_slots": 10,
+   "stage1_slots": 40,
+   "w_egg_slots": 2816,
+   "w_egg_slot_pp": 0.0355,
+   "w_egg_top_p_min": 99.9645
+  },
+  "弹珠猪": {
+   "dex": "NO.549",
+   "attr": "光/萌",
+   "egg": [
+    "妖精组"
+   ],
+   "base": "弹珠猪",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.2,
+    0.42
+   ],
+   "w_mon": [
+    0.3,
+    1.0
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.09,
+    0.17
+   ],
+   "w_egg": [
+    0.105,
+    0.4
+   ],
+   "h_slots": 9,
+   "stage1_slots": 23,
+   "w_egg_slots": 296,
+   "w_egg_slot_pp": 0.3378,
+   "w_egg_top_p_min": 99.6622,
+   "sum_min": 1.7777777777777777,
+   "sum_max": 0.2222222222222222,
+   "partner_hi_pct": 77.77777777777777,
+   "partner_lo_pct": 22.22222222222222,
+   "partner_hi_m": 0.38,
+   "partner_lo_m": 0.24
+  },
+  "七珠猪": {
+   "dex": "NO.550",
+   "attr": "光/萌",
+   "egg": [
+    "妖精组"
+   ],
+   "base": "弹珠猪",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.2,
+    1.44
+   ],
+   "w_mon": [
+    2.1,
+    7.0
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.09,
+    0.17
+   ],
+   "w_egg": [
+    0.105,
+    0.4
+   ],
+   "h_slots": 9,
+   "stage1_slots": 25,
+   "w_egg_slots": 296,
+   "w_egg_slot_pp": 0.3378,
+   "w_egg_top_p_min": 99.6622
+  },
+  "风信舟": {
+   "dex": "NO.551",
+   "attr": "幽",
+   "egg": [
+    "妖精组",
+    "海洋组"
+   ],
+   "base": "风信舟",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.2,
+    0.35
+   ],
+   "w_mon": [
+    0.05,
+    0.2
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.09,
+    0.15
+   ],
+   "w_egg": [
+    0.018,
+    0.08
+   ],
+   "h_slots": 7,
+   "stage1_slots": 16,
+   "w_egg_slots": 63,
+   "w_egg_slot_pp": 1.5873,
+   "w_egg_top_p_min": 98.4127,
+   "sum_min": 1.7142857142857144,
+   "sum_max": 0.2857142857142857,
+   "partner_hi_pct": 71.42857142857143,
+   "partner_lo_pct": 28.571428571428573,
+   "partner_hi_m": 0.31,
+   "partner_lo_m": 0.24
+  },
+  "寄远舟": {
+   "dex": "NO.552",
+   "attr": "幽",
+   "egg": [
+    "妖精组",
+    "海洋组"
+   ],
+   "base": "风信舟",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.65,
+    0.94
+   ],
+   "w_mon": [
+    0.21,
+    0.45
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.09,
+    0.15
+   ],
+   "w_egg": [
+    0.018,
+    0.08
+   ],
+   "h_slots": 7,
+   "stage1_slots": 30,
+   "w_egg_slots": 63,
+   "w_egg_slot_pp": 1.5873,
+   "w_egg_top_p_min": 98.4127
+  },
+  "沙燕儿": {
+   "dex": "NO.553",
+   "attr": "翼",
+   "egg": [
+    "妖精组",
+    "天空组"
+   ],
+   "base": "沙燕儿",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.5,
+    0.7
+   ],
+   "w_mon": [
+    0.2,
+    0.4
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.21,
+    0.29
+   ],
+   "w_egg": [
+    0.07,
+    0.16
+   ],
+   "h_slots": 9,
+   "stage1_slots": 21,
+   "w_egg_slots": 91,
+   "w_egg_slot_pp": 1.0989,
+   "w_egg_top_p_min": 98.9011,
+   "sum_min": 1.7777777777777777,
+   "sum_max": 0.2222222222222222,
+   "partner_hi_pct": 77.77777777777777,
+   "partner_lo_pct": 22.22222222222222,
+   "partner_hi_m": 0.66,
+   "partner_lo_m": 0.54
+  },
+  "纸鸢儿": {
+   "dex": "NO.554",
+   "attr": "翼",
+   "egg": [
+    "妖精组",
+    "天空组"
+   ],
+   "base": "沙燕儿",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.45,
+    2.0
+   ],
+   "w_mon": [
+    0.65,
+    1.7
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.21,
+    0.29
+   ],
+   "w_egg": [
+    0.07,
+    0.16
+   ],
+   "h_slots": 9,
+   "stage1_slots": 56,
+   "w_egg_slots": 91,
+   "w_egg_slot_pp": 1.0989,
+   "w_egg_top_p_min": 98.9011
+  },
+  "爱米鼠": {
+   "dex": "NO.555",
+   "attr": "火",
+   "egg": [
+    "动物组"
+   ],
+   "base": "爱米鼠",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.45,
+    0.65
+   ],
+   "w_mon": [
+    2.45,
+    4.7
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.19,
+    0.27
+   ],
+   "w_egg": [
+    0.858,
+    1.88
+   ],
+   "h_slots": 9,
+   "stage1_slots": 21,
+   "w_egg_slots": 1023,
+   "w_egg_slot_pp": 0.0978,
+   "w_egg_top_p_min": 99.9022,
+   "sum_min": 1.7777777777777777,
+   "sum_max": 0.2222222222222222,
+   "partner_hi_pct": 77.77777777777777,
+   "partner_lo_pct": 22.22222222222222,
+   "partner_hi_m": 0.61,
+   "partner_lo_m": 0.49
+  },
+  "爆米栗鼠": {
+   "dex": "NO.556",
+   "attr": "火",
+   "egg": [
+    "动物组"
+   ],
+   "base": "爱米鼠",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.5,
+    1.86
+   ],
+   "w_mon": [
+    30.5,
+    56.0
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.19,
+    0.27
+   ],
+   "w_egg": [
+    0.858,
+    1.88
+   ],
+   "h_slots": 9,
+   "stage1_slots": 37,
+   "w_egg_slots": 1023,
+   "w_egg_slot_pp": 0.0978,
+   "w_egg_top_p_min": 99.9022
+  },
+  "褓宝豆": {
+   "dex": "NO.557",
+   "attr": "草/普通",
+   "egg": [
+    "妖精组",
+    "植物组"
+   ],
+   "base": "褓宝豆",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.65,
+    0.82
+   ],
+   "w_mon": [
+    3.95,
+    5.4
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.28,
+    0.34
+   ],
+   "w_egg": [
+    1.382,
+    2.16
+   ],
+   "h_slots": 7,
+   "stage1_slots": 18,
+   "w_egg_slots": 779,
+   "w_egg_slot_pp": 0.1284,
+   "w_egg_top_p_min": 99.8716,
+   "sum_min": 1.7142857142857144,
+   "sum_max": 0.2857142857142857,
+   "partner_hi_pct": 71.42857142857143,
+   "partner_lo_pct": 28.571428571428573,
+   "partner_hi_m": 0.78,
+   "partner_lo_m": 0.69
+  },
+  "轮滑豆": {
+   "dex": "NO.558",
+   "attr": "草/普通",
+   "egg": [
+    "妖精组",
+    "植物组"
+   ],
+   "base": "褓宝豆",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.49,
+    1.7
+   ],
+   "w_mon": [
+    18.05,
+    33.0
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.28,
+    0.34
+   ],
+   "w_egg": [
+    1.382,
+    2.16
+   ],
+   "h_slots": 7,
+   "stage1_slots": 22,
+   "w_egg_slots": 779,
+   "w_egg_slot_pp": 0.1284,
+   "w_egg_top_p_min": 99.8716
+  },
+  "毛线虫": {
+   "dex": "NO.559",
+   "attr": "萌",
+   "egg": [
+    "动物组",
+    "妖精组"
+   ],
+   "base": "毛线虫",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.3,
+    0.41
+   ],
+   "w_mon": [
+    1.1,
+    2.3
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.17
+   ],
+   "w_egg": [
+    0.385,
+    0.92
+   ],
+   "h_slots": 5,
+   "stage1_slots": 12,
+   "w_egg_slots": 536,
+   "w_egg_slot_pp": 0.1866,
+   "w_egg_top_p_min": 99.8134,
+   "sum_min": 1.6,
+   "sum_max": 0.4,
+   "partner_hi_pct": 60.0,
+   "partner_lo_pct": 40.0,
+   "partner_hi_m": 0.37,
+   "partner_lo_m": 0.34
+  },
+  "梭织团团": {
+   "dex": "NO.560",
+   "attr": "萌",
+   "egg": [
+    "动物组",
+    "妖精组"
+   ],
+   "base": "毛线虫",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.68,
+    0.94
+   ],
+   "w_mon": [
+    3.0,
+    4.7
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.17
+   ],
+   "w_egg": [
+    0.385,
+    0.92
+   ],
+   "h_slots": 5,
+   "stage1_slots": 27,
+   "w_egg_slots": 536,
+   "w_egg_slot_pp": 0.1866,
+   "w_egg_top_p_min": 99.8134
+  },
+  "针织哼哼": {
+   "dex": "NO.561",
+   "attr": "萌/武",
+   "egg": [
+    "动物组",
+    "妖精组"
+   ],
+   "base": "毛线虫",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.95,
+    1.3
+   ],
+   "w_mon": [
+    25.0,
+    41.0
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.17
+   ],
+   "w_egg": [
+    0.385,
+    0.92
+   ],
+   "h_slots": 5,
+   "stage1_slots": 36,
+   "w_egg_slots": 536,
+   "w_egg_slot_pp": 0.1866,
+   "w_egg_top_p_min": 99.8134
+  },
+  "小糖罐": {
+   "dex": "NO.562",
+   "attr": "虫",
+   "egg": [
+    "昆虫组"
+   ],
+   "base": "小糖罐",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.3,
+    0.46
+   ],
+   "w_mon": [
+    2.8,
+    3.7
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.19
+   ],
+   "w_egg": [
+    0.98,
+    1.48
+   ],
+   "h_slots": 7,
+   "stage1_slots": 17,
+   "w_egg_slots": 501,
+   "w_egg_slot_pp": 0.1996,
+   "w_egg_top_p_min": 99.8004,
+   "sum_min": 1.7142857142857144,
+   "sum_max": 0.2857142857142857,
+   "partner_hi_pct": 71.42857142857143,
+   "partner_lo_pct": 28.571428571428573,
+   "partner_hi_m": 0.42,
+   "partner_lo_m": 0.34
+  },
+  "蜜糖砂翁": {
+   "dex": "NO.563",
+   "attr": "虫",
+   "egg": [
+    "昆虫组"
+   ],
+   "base": "小糖罐",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    0.95,
+    1.3
+   ],
+   "w_mon": [
+    39.0,
+    50.5
+   ],
+   "breedable": true,
+   "season": 6,
+   "shiny": true,
+   "h_egg": [
+    0.13,
+    0.19
+   ],
+   "w_egg": [
+    0.98,
+    1.48
+   ],
+   "h_slots": 7,
+   "stage1_slots": 36,
+   "w_egg_slots": 501,
+   "w_egg_slot_pp": 0.1996,
+   "w_egg_top_p_min": 99.8004
+  },
+  "星云羔": {
+   "dex": "NO.564",
+   "attr": "幻",
+   "egg": [
+    "动物组"
+   ],
+   "base": "星云羔",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": true,
+   "h_stage1": [
+    0.62,
+    0.85
+   ],
+   "w_mon": [
+    15.0,
+    24.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": true,
+   "h_egg": [
+    0.26,
+    0.35
+   ],
+   "w_egg": [
+    5.25,
+    9.6
+   ],
+   "h_slots": 10,
+   "stage1_slots": 24,
+   "w_egg_slots": 4351,
+   "w_egg_slot_pp": 0.023,
+   "w_egg_top_p_min": 99.977,
+   "sum_min": 1.8,
+   "sum_max": 0.2,
+   "partner_hi_pct": 80.0,
+   "partner_lo_pct": 20.0,
+   "partner_hi_m": 0.81,
+   "partner_lo_m": 0.66
+  },
+  "银汉牧羊": {
+   "dex": "NO.565",
+   "attr": "幻",
+   "egg": [
+    "动物组"
+   ],
+   "base": "星云羔",
+   "src": [
+    "S6 身高体重表",
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.86,
+    2.25
+   ],
+   "w_mon": [
+    90.0,
+    185.0
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": true,
+   "h_egg": [
+    0.26,
+    0.35
+   ],
+   "w_egg": [
+    5.25,
+    9.6
+   ],
+   "h_slots": 10,
+   "stage1_slots": 40,
+   "w_egg_slots": 4351,
+   "w_egg_slot_pp": 0.023,
+   "w_egg_top_p_min": 99.977
   }
  }
 }

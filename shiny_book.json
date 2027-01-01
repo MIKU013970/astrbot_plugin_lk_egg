@@ -38,6 +38,12 @@
    "pets": 23,
    "name": "圣龙宝藏",
    "eggs": 8
+  },
+  {
+   "id": "S6",
+   "pets": 44,
+   "name": "共绘祈愿",
+   "eggs": 18
   }
  ],
  "pets": [
@@ -2918,6 +2924,617 @@
    "form": "",
    "mark": "sp_3785",
    "title": "长江豚"
+  },
+  {
+   "name": "鹭灯",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "光"
+   ],
+   "number": "501",
+   "form": "",
+   "mark": "sp_3825",
+   "title": "鹭灯"
+  },
+  {
+   "name": "光怪鹭",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "光"
+   ],
+   "number": "502",
+   "form": "",
+   "mark": "sp_3826",
+   "title": "光怪鹭"
+  },
+  {
+   "name": "失光迷鹭",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 4,
+   "types": [
+    "光"
+   ],
+   "number": "502",
+   "form": "",
+   "mark": "sp_5070",
+   "title": "失光迷鹭"
+  },
+  {
+   "name": "骨朵鸟",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "翼",
+    "毒"
+   ],
+   "number": "513",
+   "form": "",
+   "mark": "sp_3731",
+   "title": "骨朵鸟"
+  },
+  {
+   "name": "紫花雀",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "翼",
+    "毒"
+   ],
+   "number": "514",
+   "form": "",
+   "mark": "sp_3732",
+   "title": "紫花雀"
+  },
+  {
+   "name": "小钻鼠",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "地"
+   ],
+   "number": "519",
+   "form": "",
+   "mark": "sp_3781",
+   "title": "小钻鼠"
+  },
+  {
+   "name": "钻钻鼠",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "地"
+   ],
+   "number": "520",
+   "form": "",
+   "mark": "sp_3782",
+   "title": "钻钻鼠"
+  },
+  {
+   "name": "霹雳旋风鼠",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 3,
+   "types": [
+    "地"
+   ],
+   "number": "521",
+   "form": "",
+   "mark": "sp_3783",
+   "title": "霹雳旋风鼠"
+  },
+  {
+   "name": "削削猬",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "普通"
+   ],
+   "number": "543",
+   "form": "",
+   "mark": "sp_3832",
+   "title": "削削猬"
+  },
+  {
+   "name": "彩尖猬",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "普通"
+   ],
+   "number": "544",
+   "form": "",
+   "mark": "sp_3833",
+   "title": "彩尖猬"
+  },
+  {
+   "name": "小皮擦",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "幻"
+   ],
+   "number": "545",
+   "form": "",
+   "mark": "sp_3866",
+   "title": "小皮擦"
+  },
+  {
+   "name": "抹抹擦",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "幻"
+   ],
+   "number": "546",
+   "form": "",
+   "mark": "sp_3867",
+   "title": "抹抹擦"
+  },
+  {
+   "name": "晃晃驹",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "普通"
+   ],
+   "number": "547",
+   "form": "",
+   "mark": "sp_3834",
+   "title": "晃晃驹"
+  },
+  {
+   "name": "不倒奇驹",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "普通"
+   ],
+   "number": "548",
+   "form": "",
+   "mark": "sp_3835",
+   "title": "不倒奇驹"
+  },
+  {
+   "name": "弹珠猪",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "光",
+    "萌"
+   ],
+   "number": "549",
+   "form": "",
+   "mark": "sp_3837",
+   "title": "弹珠猪"
+  },
+  {
+   "name": "七珠猪",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "光",
+    "萌"
+   ],
+   "number": "550",
+   "form": "",
+   "mark": "sp_3838",
+   "title": "七珠猪"
+  },
+  {
+   "name": "风信舟",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "幽"
+   ],
+   "number": "551",
+   "form": "",
+   "mark": "sp_3839",
+   "title": "风信舟"
+  },
+  {
+   "name": "寄远舟",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "幽"
+   ],
+   "number": "552",
+   "form": "",
+   "mark": "sp_3840",
+   "title": "寄远舟"
+  },
+  {
+   "name": "沙燕儿",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "翼"
+   ],
+   "number": "553",
+   "form": "",
+   "mark": "sp_3841",
+   "title": "沙燕儿"
+  },
+  {
+   "name": "纸鸢儿",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "翼"
+   ],
+   "number": "554",
+   "form": "",
+   "mark": "sp_3842",
+   "title": "纸鸢儿"
+  },
+  {
+   "name": "爱米鼠",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "火"
+   ],
+   "number": "555",
+   "form": "",
+   "mark": "sp_3847",
+   "title": "爱米鼠"
+  },
+  {
+   "name": "爆米栗鼠",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "火"
+   ],
+   "number": "556",
+   "form": "",
+   "mark": "sp_3848",
+   "title": "爆米栗鼠"
+  },
+  {
+   "name": "褓宝豆",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "草",
+    "普通"
+   ],
+   "number": "557",
+   "form": "",
+   "mark": "sp_3852",
+   "title": "褓宝豆"
+  },
+  {
+   "name": "轮滑豆",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "草",
+    "普通"
+   ],
+   "number": "558",
+   "form": "",
+   "mark": "sp_3853",
+   "title": "轮滑豆"
+  },
+  {
+   "name": "毛线虫",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "萌"
+   ],
+   "number": "559",
+   "form": "",
+   "mark": "sp_3694",
+   "title": "毛线虫"
+  },
+  {
+   "name": "梭织团团",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "萌"
+   ],
+   "number": "560",
+   "form": "",
+   "mark": "sp_3695",
+   "title": "梭织团团"
+  },
+  {
+   "name": "针织哼哼",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "萌",
+    "武"
+   ],
+   "number": "561",
+   "form": "",
+   "mark": "sp_3696",
+   "title": "针织哼哼"
+  },
+  {
+   "name": "小糖罐",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "虫"
+   ],
+   "number": "562",
+   "form": "",
+   "mark": "sp_3859",
+   "title": "小糖罐"
+  },
+  {
+   "name": "蜜糖砂翁",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "虫"
+   ],
+   "number": "563",
+   "form": "",
+   "mark": "sp_3860",
+   "title": "蜜糖砂翁"
+  },
+  {
+   "name": "星云羔",
+   "season": "none",
+   "season_name": "常驻",
+   "stage": 1,
+   "types": [
+    "幻"
+   ],
+   "number": "564",
+   "form": "",
+   "mark": "sp_3868",
+   "title": "星云羔"
+  },
+  {
+   "name": "银汉牧羊",
+   "season": "none",
+   "season_name": "常驻",
+   "stage": 2,
+   "types": [
+    "幻"
+   ],
+   "number": "565",
+   "form": "",
+   "mark": "sp_3869",
+   "title": "银汉牧羊"
+  },
+  {
+   "name": "护主犬",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "火"
+   ],
+   "number": "047",
+   "form": "本来的样子",
+   "mark": "sp_3070",
+   "title": "护主犬"
+  },
+  {
+   "name": "音速犬",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "火"
+   ],
+   "number": "048",
+   "form": "本来的样子",
+   "mark": "sp_3071",
+   "title": "音速犬"
+  },
+  {
+   "name": "风暴战犬",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 4,
+   "types": [
+    "火"
+   ],
+   "number": "048",
+   "form": "本来的样子",
+   "mark": "sp_5018",
+   "title": "风暴战犬"
+  },
+  {
+   "name": "烈钻鸟",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "火",
+    "翼"
+   ],
+   "number": "376",
+   "form": "",
+   "mark": "sp_3078",
+   "title": "烈钻鸟"
+  },
+  {
+   "name": "长尾火鸟",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "火",
+    "翼"
+   ],
+   "number": "377",
+   "form": "",
+   "mark": "sp_3079",
+   "title": "长尾火鸟"
+  },
+  {
+   "name": "火羽",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 3,
+   "types": [
+    "火",
+    "翼"
+   ],
+   "number": "378",
+   "form": "",
+   "mark": "sp_3080",
+   "title": "火羽"
+  },
+  {
+   "name": "咔咔羽毛",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "翼",
+    "普通"
+   ],
+   "number": "096",
+   "form": "",
+   "mark": "sp_3175",
+   "title": "咔咔羽毛"
+  },
+  {
+   "name": "咔咔雀",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "翼",
+    "普通"
+   ],
+   "number": "097",
+   "form": "",
+   "mark": "sp_3176",
+   "title": "咔咔雀"
+  },
+  {
+   "name": "咔咔鸟",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 3,
+   "types": [
+    "翼",
+    "普通"
+   ],
+   "number": "098",
+   "form": "",
+   "mark": "sp_3177",
+   "title": "咔咔鸟"
+  },
+  {
+   "name": "雪灵兽",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "冰"
+   ],
+   "number": "390",
+   "form": "",
+   "mark": "sp_3341",
+   "title": "雪灵兽"
+  },
+  {
+   "name": "幻雪兽",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "冰"
+   ],
+   "number": "391",
+   "form": "",
+   "mark": "sp_3342",
+   "title": "幻雪兽"
+  },
+  {
+   "name": "饮雪狂兽",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 3,
+   "types": [
+    "冰"
+   ],
+   "number": "392",
+   "form": "",
+   "mark": "sp_3343",
+   "title": "饮雪狂兽"
+  },
+  {
+   "name": "霹雳宝宝",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 1,
+   "types": [
+    "电"
+   ],
+   "number": "387",
+   "form": "",
+   "mark": "sp_3351",
+   "title": "霹雳宝宝"
+  },
+  {
+   "name": "雷鸣小子",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 2,
+   "types": [
+    "电"
+   ],
+   "number": "388",
+   "form": "",
+   "mark": "sp_3352",
+   "title": "雷鸣小子"
+  },
+  {
+   "name": "雷神之子",
+   "season": "S6",
+   "season_name": "共绘祈愿",
+   "stage": 3,
+   "types": [
+    "电"
+   ],
+   "number": "389",
+   "form": "",
+   "mark": "sp_3353",
+   "title": "雷神之子"
   }
  ]
 }

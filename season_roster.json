@@ -674,32 +674,6 @@
     "草"
    ]
   },
-  "护主犬": {
-   "pet_id": 3070,
-   "has_shiny": false,
-   "groups": [
-    "动物组"
-   ],
-   "no": "047",
-   "stage": 1,
-   "ride": true,
-   "types": [
-    "火"
-   ]
-  },
-  "音速犬": {
-   "pet_id": 3071,
-   "has_shiny": false,
-   "groups": [
-    "动物组"
-   ],
-   "no": "048",
-   "stage": 2,
-   "ride": true,
-   "types": [
-    "火"
-   ]
-  },
   "风暴战犬": {
    "pet_id": 4078,
    "has_shiny": false,
@@ -1221,48 +1195,6 @@
    "ride": true,
    "types": [
     "地"
-   ]
-  },
-  "咔咔羽毛": {
-   "pet_id": 3175,
-   "has_shiny": false,
-   "groups": [
-    "天空组"
-   ],
-   "no": "096",
-   "stage": 1,
-   "ride": false,
-   "types": [
-    "翼",
-    "普通"
-   ]
-  },
-  "咔咔雀": {
-   "pet_id": 3176,
-   "has_shiny": false,
-   "groups": [
-    "天空组"
-   ],
-   "no": "097",
-   "stage": 2,
-   "ride": false,
-   "types": [
-    "翼",
-    "普通"
-   ]
-  },
-  "咔咔鸟": {
-   "pet_id": 3177,
-   "has_shiny": false,
-   "groups": [
-    "天空组"
-   ],
-   "no": "098",
-   "stage": 3,
-   "ride": false,
-   "types": [
-    "翼",
-    "普通"
    ]
   },
   "绿翼鸟": {
@@ -3794,51 +3726,6 @@
     "武"
    ]
   },
-  "烈钻鸟": {
-   "pet_id": 3078,
-   "has_shiny": false,
-   "groups": [
-    "天空组",
-    "动物组"
-   ],
-   "no": "376",
-   "stage": 1,
-   "ride": false,
-   "types": [
-    "火",
-    "翼"
-   ]
-  },
-  "长尾火鸟": {
-   "pet_id": 3079,
-   "has_shiny": false,
-   "groups": [
-    "天空组",
-    "动物组"
-   ],
-   "no": "377",
-   "stage": 2,
-   "ride": false,
-   "types": [
-    "火",
-    "翼"
-   ]
-  },
-  "火羽": {
-   "pet_id": 3080,
-   "has_shiny": false,
-   "groups": [
-    "天空组",
-    "动物组"
-   ],
-   "no": "378",
-   "stage": 3,
-   "ride": false,
-   "types": [
-    "火",
-    "翼"
-   ]
-  },
   "碎晶蝎": {
    "pet_id": 3402,
    "has_shiny": false,
@@ -3924,87 +3811,6 @@
    "ride": true,
    "types": [
     "草"
-   ]
-  },
-  "霹雳宝宝": {
-   "pet_id": 3351,
-   "has_shiny": false,
-   "groups": [
-    "巨灵组",
-    "拟人组"
-   ],
-   "no": "387",
-   "stage": 1,
-   "ride": false,
-   "types": [
-    "电"
-   ]
-  },
-  "雷鸣小子": {
-   "pet_id": 3352,
-   "has_shiny": false,
-   "groups": [
-    "巨灵组",
-    "拟人组"
-   ],
-   "no": "388",
-   "stage": 2,
-   "ride": false,
-   "types": [
-    "电"
-   ]
-  },
-  "雷神之子": {
-   "pet_id": 3353,
-   "has_shiny": false,
-   "groups": [
-    "巨灵组",
-    "拟人组"
-   ],
-   "no": "389",
-   "stage": 3,
-   "ride": false,
-   "types": [
-    "电"
-   ]
-  },
-  "雪灵兽": {
-   "pet_id": 3341,
-   "has_shiny": false,
-   "groups": [
-    "动物组"
-   ],
-   "no": "390",
-   "stage": 1,
-   "ride": false,
-   "types": [
-    "冰"
-   ]
-  },
-  "幻雪兽": {
-   "pet_id": 3342,
-   "has_shiny": false,
-   "groups": [
-    "动物组"
-   ],
-   "no": "391",
-   "stage": 2,
-   "ride": false,
-   "types": [
-    "冰"
-   ]
-  },
-  "饮雪狂兽": {
-   "pet_id": 3343,
-   "has_shiny": false,
-   "groups": [
-    "动物组"
-   ],
-   "no": "392",
-   "stage": 3,
-   "ride": false,
-   "types": [
-    "冰"
    ]
   },
   "火豆丁": {
@@ -4386,6 +4192,527 @@
    "types": [
     "萌",
     "草"
+   ]
+  },
+  "罗达械": {
+   "pet_id": 3793,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "no": "498",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "机械"
+   ]
+  },
+  "罗达战车": {
+   "pet_id": 3794,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "no": "499",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "机械"
+   ]
+  },
+  "罗卡德": {
+   "pet_id": 3795,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "机械组"
+   ],
+   "no": "500",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "机械"
+   ]
+  },
+  "藻龙骨": {
+   "pet_id": 3849,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "no": "503",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "幽",
+    "草"
+   ]
+  },
+  "藻目舟": {
+   "pet_id": 3850,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "no": "504",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幽",
+    "草"
+   ]
+  },
+  "朽木船": {
+   "pet_id": 3851,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "植物组"
+   ],
+   "no": "505",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幽",
+    "草"
+   ]
+  },
+  "蔷薇茧": {
+   "pet_id": 3688,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "no": "506",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "武"
+   ]
+  },
+  "具足秘剑": {
+   "pet_id": 3689,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组",
+    "妖精组"
+   ],
+   "no": "507",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "武"
+   ]
+  },
+  "菌宝": {
+   "pet_id": 3640,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "508",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "普通"
+   ]
+  },
+  "竹笙仔": {
+   "pet_id": 3641,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "509",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "草"
+   ]
+  },
+  "鬼笔伯爵": {
+   "pet_id": 3642,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "510",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "草"
+   ]
+  },
+  "小红侍": {
+   "pet_id": 3647,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "511",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幽"
+   ]
+  },
+  "绯纱魅影": {
+   "pet_id": 3648,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "巨龙组"
+   ],
+   "no": "512",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "幽"
+   ]
+  },
+  "啄墓鸟": {
+   "pet_id": 3702,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "no": "515",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "毒",
+    "翼"
+   ]
+  },
+  "除病鸟": {
+   "pet_id": 3703,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "no": "516",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "毒",
+    "翼"
+   ]
+  },
+  "火榴粒": {
+   "pet_id": 3845,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "拟人组"
+   ],
+   "no": "517",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "火"
+   ]
+  },
+  "猩红榴火": {
+   "pet_id": 3846,
+   "has_shiny": false,
+   "groups": [
+    "植物组",
+    "拟人组"
+   ],
+   "no": "518",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "火",
+    "恶"
+   ]
+  },
+  "泡芙狸": {
+   "pet_id": 3861,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "522",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "萌"
+   ]
+  },
+  "闪电泡狐": {
+   "pet_id": 3862,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "523",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "萌"
+   ]
+  },
+  "乌头蝇": {
+   "pet_id": 3769,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "524",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "虫",
+    "恶"
+   ]
+  },
+  "乌蝇飞贼": {
+   "pet_id": 3770,
+   "has_shiny": false,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "525",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "虫",
+    "恶"
+   ]
+  },
+  "钨思猴": {
+   "pet_id": 3827,
+   "has_shiny": false,
+   "groups": [
+    "动物组",
+    "拟人组"
+   ],
+   "no": "526",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "光",
+    "电"
+   ]
+  },
+  "狐光大师": {
+   "pet_id": 3828,
+   "has_shiny": false,
+   "groups": [
+    "动物组",
+    "拟人组"
+   ],
+   "no": "527",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "光",
+    "电"
+   ]
+  },
+  "小螂": {
+   "pet_id": 3133,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "no": "528",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "虫",
+    "武"
+   ]
+  },
+  "兵螂": {
+   "pet_id": 3134,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "no": "529",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "虫",
+    "武"
+   ]
+  },
+  "飞天刀螂": {
+   "pet_id": 3135,
+   "has_shiny": false,
+   "groups": [
+    "巨灵组",
+    "昆虫组"
+   ],
+   "no": "530",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "虫",
+    "武"
+   ]
+  },
+  "冰虎宝": {
+   "pet_id": 3338,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "531",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "冰"
+   ]
+  },
+  "冰晶虎": {
+   "pet_id": 3339,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "532",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "冰"
+   ]
+  },
+  "冰晶古齿虎": {
+   "pet_id": 3340,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "533",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "冰"
+   ]
+  },
+  "梦残卷": {
+   "pet_id": 3586,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "no": "534",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "幻"
+   ]
+  },
+  "曲率龙卷": {
+   "pet_id": 3587,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "no": "535",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幻",
+    "龙"
+   ]
+  },
+  "曲率飞鱼": {
+   "pet_id": 3588,
+   "has_shiny": false,
+   "groups": [
+    "天空组",
+    "妖精组"
+   ],
+   "no": "536",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "幻",
+    "水"
+   ]
+  },
+  "堇楹苞": {
+   "pet_id": 3562,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "537",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "毒"
+   ]
+  },
+  "蔓羽兽": {
+   "pet_id": 3563,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "538",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "毒"
+   ]
+  },
+  "厉毒鸩兽": {
+   "pet_id": 3564,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "539",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "毒"
+   ]
+  },
+  "星云羔": {
+   "pet_id": 3868,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "564",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "幻"
+   ]
+  },
+  "银汉牧羊": {
+   "pet_id": 3869,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "565",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幻"
    ]
   }
  },
@@ -7672,6 +7999,658 @@
    "types": [
     "毒",
     "幻"
+   ]
+  }
+ },
+ "S6": {
+  "鹭灯": {
+   "pet_id": 3825,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "no": "501",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "光"
+   ]
+  },
+  "光怪鹭": {
+   "pet_id": 3826,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "no": "502",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "光"
+   ]
+  },
+  "失光迷鹭": {
+   "pet_id": 5070,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "巨灵组"
+   ],
+   "no": "502",
+   "stage": 4,
+   "ride": true,
+   "types": [
+    "光"
+   ]
+  },
+  "骨朵鸟": {
+   "pet_id": 3731,
+   "has_shiny": true,
+   "groups": [
+    "天空组"
+   ],
+   "no": "513",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "翼",
+    "毒"
+   ]
+  },
+  "紫花雀": {
+   "pet_id": 3732,
+   "has_shiny": true,
+   "groups": [
+    "天空组"
+   ],
+   "no": "514",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "翼",
+    "毒"
+   ]
+  },
+  "小钻鼠": {
+   "pet_id": 3781,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "no": "519",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "地"
+   ]
+  },
+  "钻钻鼠": {
+   "pet_id": 3782,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "no": "520",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "地"
+   ]
+  },
+  "霹雳旋风鼠": {
+   "pet_id": 3783,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "动物组"
+   ],
+   "no": "521",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "地"
+   ]
+  },
+  "红顶剑龙": {
+   "pet_id": 3863,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "540",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "萌",
+    "龙"
+   ]
+  },
+  "赤顶翼龙": {
+   "pet_id": 3864,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "541",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "萌",
+    "龙"
+   ]
+  },
+  "幻晶龙炎": {
+   "pet_id": 3865,
+   "has_shiny": false,
+   "groups": [
+    "未发现"
+   ],
+   "no": "542",
+   "stage": 3,
+   "ride": true,
+   "types": [
+    "萌",
+    "龙"
+   ]
+  },
+  "削削猬": {
+   "pet_id": 3832,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "543",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "普通"
+   ]
+  },
+  "彩尖猬": {
+   "pet_id": 3833,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "544",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "普通"
+   ]
+  },
+  "小皮擦": {
+   "pet_id": 3866,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "545",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "幻"
+   ]
+  },
+  "抹抹擦": {
+   "pet_id": 3867,
+   "has_shiny": true,
+   "groups": [
+    "未发现"
+   ],
+   "no": "546",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幻"
+   ]
+  },
+  "晃晃驹": {
+   "pet_id": 3834,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "547",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "普通"
+   ]
+  },
+  "不倒奇驹": {
+   "pet_id": 3835,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "548",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "普通"
+   ]
+  },
+  "弹珠猪": {
+   "pet_id": 3837,
+   "has_shiny": true,
+   "groups": [
+    "妖精组"
+   ],
+   "no": "549",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "光",
+    "萌"
+   ]
+  },
+  "七珠猪": {
+   "pet_id": 3838,
+   "has_shiny": true,
+   "groups": [
+    "妖精组"
+   ],
+   "no": "550",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "光",
+    "萌"
+   ]
+  },
+  "风信舟": {
+   "pet_id": 3839,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "海洋组"
+   ],
+   "no": "551",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "幽"
+   ]
+  },
+  "寄远舟": {
+   "pet_id": 3840,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "海洋组"
+   ],
+   "no": "552",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "幽"
+   ]
+  },
+  "沙燕儿": {
+   "pet_id": 3841,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "天空组"
+   ],
+   "no": "553",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "翼"
+   ]
+  },
+  "纸鸢儿": {
+   "pet_id": 3842,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "天空组"
+   ],
+   "no": "554",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "翼"
+   ]
+  },
+  "爱米鼠": {
+   "pet_id": 3847,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "555",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "火"
+   ]
+  },
+  "爆米栗鼠": {
+   "pet_id": 3848,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "556",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "火"
+   ]
+  },
+  "褓宝豆": {
+   "pet_id": 3852,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "植物组"
+   ],
+   "no": "557",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "草",
+    "普通"
+   ]
+  },
+  "轮滑豆": {
+   "pet_id": 3853,
+   "has_shiny": true,
+   "groups": [
+    "妖精组",
+    "植物组"
+   ],
+   "no": "558",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "草",
+    "普通"
+   ]
+  },
+  "毛线虫": {
+   "pet_id": 3694,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "559",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "萌"
+   ]
+  },
+  "梭织团团": {
+   "pet_id": 3695,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "560",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "萌"
+   ]
+  },
+  "针织哼哼": {
+   "pet_id": 3696,
+   "has_shiny": true,
+   "groups": [
+    "动物组",
+    "妖精组"
+   ],
+   "no": "561",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "萌",
+    "武"
+   ]
+  },
+  "小糖罐": {
+   "pet_id": 3859,
+   "has_shiny": true,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "562",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "虫"
+   ]
+  },
+  "蜜糖砂翁": {
+   "pet_id": 3860,
+   "has_shiny": true,
+   "groups": [
+    "昆虫组"
+   ],
+   "no": "563",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "虫"
+   ]
+  },
+  "护主犬": {
+   "pet_id": 3070,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "047",
+   "stage": 1,
+   "ride": true,
+   "types": [
+    "火"
+   ]
+  },
+  "音速犬": {
+   "pet_id": 3071,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "048",
+   "stage": 2,
+   "ride": true,
+   "types": [
+    "火"
+   ]
+  },
+  "风暴战犬": {
+   "pet_id": 5018,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "048",
+   "stage": 4,
+   "ride": true,
+   "types": [
+    "火"
+   ]
+  },
+  "烈钻鸟": {
+   "pet_id": 3078,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "no": "376",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "火",
+    "翼"
+   ]
+  },
+  "长尾火鸟": {
+   "pet_id": 3079,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "no": "377",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "火",
+    "翼"
+   ]
+  },
+  "火羽": {
+   "pet_id": 3080,
+   "has_shiny": true,
+   "groups": [
+    "天空组",
+    "动物组"
+   ],
+   "no": "378",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "火",
+    "翼"
+   ]
+  },
+  "咔咔羽毛": {
+   "pet_id": 3175,
+   "has_shiny": true,
+   "groups": [
+    "天空组"
+   ],
+   "no": "096",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "翼",
+    "普通"
+   ]
+  },
+  "咔咔雀": {
+   "pet_id": 3176,
+   "has_shiny": true,
+   "groups": [
+    "天空组"
+   ],
+   "no": "097",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "翼",
+    "普通"
+   ]
+  },
+  "咔咔鸟": {
+   "pet_id": 3177,
+   "has_shiny": true,
+   "groups": [
+    "天空组"
+   ],
+   "no": "098",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "翼",
+    "普通"
+   ]
+  },
+  "雪灵兽": {
+   "pet_id": 3341,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "390",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "冰"
+   ]
+  },
+  "幻雪兽": {
+   "pet_id": 3342,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "391",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "冰"
+   ]
+  },
+  "饮雪狂兽": {
+   "pet_id": 3343,
+   "has_shiny": true,
+   "groups": [
+    "动物组"
+   ],
+   "no": "392",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "冰"
+   ]
+  },
+  "霹雳宝宝": {
+   "pet_id": 3351,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "拟人组"
+   ],
+   "no": "387",
+   "stage": 1,
+   "ride": false,
+   "types": [
+    "电"
+   ]
+  },
+  "雷鸣小子": {
+   "pet_id": 3352,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "拟人组"
+   ],
+   "no": "388",
+   "stage": 2,
+   "ride": false,
+   "types": [
+    "电"
+   ]
+  },
+  "雷神之子": {
+   "pet_id": 3353,
+   "has_shiny": true,
+   "groups": [
+    "巨灵组",
+    "拟人组"
+   ],
+   "no": "389",
+   "stage": 3,
+   "ride": false,
+   "types": [
+    "电"
    ]
   }
  }

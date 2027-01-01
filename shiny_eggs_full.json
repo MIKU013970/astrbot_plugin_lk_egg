@@ -1069,5 +1069,131 @@
   "pet": "精灵",
   "desc": "蕴含着难以捉摸的魔力，必定孵化出“异色”外观、“了不起”天分的精灵。",
   "icon": "https://wegame.shallow.ink/api/v1/resources/wiki/assets/items/bag/600030.png"
+ },
+ "150939": {
+  "item_id": "150939",
+  "name": "鹭灯的蛋（异色）",
+  "pet": "鹭灯",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/4/4d/mhzp41ak53d1avajk8kwpvw9jiwt2c8.png"
+ },
+ "150937": {
+  "item_id": "150937",
+  "name": "骨朵鸟的蛋（异色）",
+  "pet": "骨朵鸟",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/0/03/gfmr9mjnjybkofc8kc0zh1hxo8jp6hm.png"
+ },
+ "150938": {
+  "item_id": "150938",
+  "name": "小钻鼠的蛋（异色）",
+  "pet": "小钻鼠",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/3/3a/kubdf5v5ij39v92cvkb0avfxxmugtov.png"
+ },
+ "150948": {
+  "item_id": "150948",
+  "name": "削削猬的蛋（异色）",
+  "pet": "削削猬",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/0/02/ost5vgbaed6s3zo5vlgu9oaij0wgrec.png"
+ },
+ "150949": {
+  "item_id": "150949",
+  "name": "小皮擦的蛋（异色）",
+  "pet": "小皮擦",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/b/be/d9ulrn4bj989xqfa4l26fsjlhtrdti2.png"
+ },
+ "150940": {
+  "item_id": "150940",
+  "name": "晃晃驹的蛋（异色）",
+  "pet": "晃晃驹",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/4/4b/nwh9lq1kcis8bl6a54v3zgcbclpd4vg.png"
+ },
+ "150941": {
+  "item_id": "150941",
+  "name": "弹珠猪的蛋（异色）",
+  "pet": "弹珠猪",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/2/2f/ff8j7rfbg8kka2incmterw8tukdx7h6.png"
+ },
+ "150942": {
+  "item_id": "150942",
+  "name": "风信舟的蛋（异色）",
+  "pet": "风信舟",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/8/8f/16dn6mw9yaik3gi06c6hxpxekkn3khn.png"
+ },
+ "150943": {
+  "item_id": "150943",
+  "name": "沙燕儿的蛋（异色）",
+  "pet": "沙燕儿",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/4/4e/0jbegjt708k684cpf17vpn99optri3p.png"
+ },
+ "150944": {
+  "item_id": "150944",
+  "name": "爱米鼠的蛋（异色）",
+  "pet": "爱米鼠",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/3/3a/k8keh569acnpghqjnbjk1gutn666k6n.png"
+ },
+ "150945": {
+  "item_id": "150945",
+  "name": "褓宝豆的蛋（异色）",
+  "pet": "褓宝豆",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/9/96/5fjxao1pqlyvicbqb2ixad1ueu5qntb.png"
+ },
+ "150936": {
+  "item_id": "150936",
+  "name": "毛线虫的蛋（异色）",
+  "pet": "毛线虫",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/a/af/f86r73wvp1lcriz5x64fb6fpubj2lx8.png"
+ },
+ "150946": {
+  "item_id": "150946",
+  "name": "小糖罐的蛋（异色）",
+  "pet": "小糖罐",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/8/80/6rxtyc56ss9ijz3aissgxepgv2pkg4t.png"
+ },
+ "150413": {
+  "item_id": "150413",
+  "name": "护主犬的蛋（异色）",
+  "pet": "护主犬",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/1/1a/eeylsreirgyb0i103wr7i0b45qrwik6.png"
+ },
+ "150932": {
+  "item_id": "150932",
+  "name": "烈钻鸟的蛋（异色）",
+  "pet": "烈钻鸟",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/4/45/ax4t1xq8lk162qgozkybhvjf30t04y0.png"
+ },
+ "150933": {
+  "item_id": "150933",
+  "name": "咔咔羽毛的蛋（异色）",
+  "pet": "咔咔羽毛",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/f/f0/plxj2fqk6ez86rr142bzuw72h15bfxs.png"
+ },
+ "150934": {
+  "item_id": "150934",
+  "name": "雪灵兽的蛋（异色）",
+  "pet": "雪灵兽",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/b/b3/9clv3rrbolgnmjgc5yz8ldx5soz5lrp.png"
+ },
+ "150935": {
+  "item_id": "150935",
+  "name": "霹雳宝宝的蛋（异色）",
+  "pet": "霹雳宝宝",
+  "desc": "",
+  "icon": "https://patchwiki.biligame.com/images/nrc/5/5a/0stg7042kxj77wbenzq760u4496u4e3.png"
  }
 }
