@@ -10,7 +10,7 @@ v2.6.0 起把「蛋神助手市集控制台」那一整套（购买推送 / 查�
     0.32 2.12 / 34/3.617  身高体重查蛋（本地匹配 + 公开孵蛋预测接口）
     治愈兔100%            遗传：单值身高 → 配偶自动按同体型补齐
     洛克 遗传 小夜 母 4.9  遗传：一只 + 体重看能配谁
-    异色 s5 [页] [文字]   异色名单（网格图 / 文字版）
+    异色 s6 [页] [文字]   异色名单（网格图 / 文字版）
     查询 拟人组 / 查询 组 / 查询 水系 / 查询 火花 技能
 
 联网只有两处，都是可关的：
@@ -1922,9 +1922,9 @@ class LkEggPlugin(Star):
         """名单行：**以官方全量表的 season_id + has_shiny 为准**，记录本只提供赛季名。
 
         之前直接信记录本的 "season"，结果把官方标成 S5 的精灵（锤头鹳 / 小翼龙 / 伊雷龙 …）
-        当成「常驻」，S1~S5 也出现过季节不符。现在：
+        当成「常驻」，S1~S6 也出现过季节不符。现在：
           · 常驻 = 官方 season_id 0 且有异色
-          · S1~S5 = 官方 season_id 对应且 has_shiny
+          · S1~S6 = 官方 season_id 对应且 has_shiny
           · 特殊精灵果实（云梦豚 / 火红尾 …）不算常驻
           · 记录本里有、官方表里没有的名字，才回退用记录本的赛季
         """
@@ -2049,15 +2049,15 @@ class LkEggPlugin(Star):
                     lines.append("  " + "、".join(items[half:]))
 
         dump("常驻（S0）", rows_res)
-        dump(f"奇遇（{season or 'S1~S5'}）", rows_enc)
+        dump(f"奇遇（{season or 'S1~S6'}）", rows_enc)
         lines.append("")
         lines.append("名单：官方异色记录本 · 图标：wiki")
-        lines.append("用法：异色 / 异色 s5 / s3 异色 / 异色 s5 2（翻页） / 异色 s5 文字")
+        lines.append("用法：异色 / 异色 s6 / s3 异色 / 异色 s6 2（翻页） / 异色 s6 文字")
         return "\n".join(lines)
 
     # ---------------------------------------------------------------- 网格图
     #: 赛季名（网格图大字旁边的副标题）。配置 grid_season_titles 可以逐行补
-    SEASON_TITLE = {"S0": "常驻", "S5": "圣龙宝藏"}
+    SEASON_TITLE = {"S0": "常驻", "S5": "圣龙宝藏", "S6": "共绘祈愿"}
 
     def _season_titles(self) -> Dict[str, str]:
         out = dict(self.SEASON_TITLE)
@@ -2138,7 +2138,7 @@ class LkEggPlugin(Star):
             chain = str(rec.get("进化链") or "").strip()
             if not chain:
                 continue
-            parts = [x.strip() for x in re.split(r"[→>]|/|、", chain) if x.strip()]
+            parts = rec.get("_chain") or [x.strip() for x in re.split(r"[→>]|/|、", chain) if x.strip()]
             if not parts:
                 continue
             head = re.sub(r"[（(].*?[)）]", "", parts[0]).strip() or nm
@@ -3042,6 +3042,7 @@ class LkEggPlugin(Star):
             # 图标库里的键有四种写法：异色XX的蛋 / 异色XX蛋 / 异色XX / XX的异色蛋，
             # 逐个试（只试前一种的话，大部分精灵都配不上异色蛋图）
             se = (c.icon_path("egg", f"异色{egg_name}")
+                  or c.icon_path("egg", f"异色{head}的蛋")
                   or c.icon_path("egg", f"异色{nm}的蛋")
                   or c.icon_path("egg", f"异色{nm}蛋")
                   or c.icon_path("egg", f"异色{nm}")
@@ -3672,8 +3673,8 @@ class LkEggPlugin(Star):
                 logger.warning(f"[网格图] 预生成蛋组「{grp}」失败: {type(e).__name__}: {e}")
             await asyncio.sleep(0)
 
-        # ② 异色：常驻 + S1~S5 + 全部
-        for season in ("S0", "S1", "S2", "S3", "S4", "S5", ""):
+        # ② 异色：常驻 + S1~S6 + 全部
+        for season in ("S0", "S1", "S2", "S3", "S4", "S5", "S6", ""):
             try:
                 c_res, c_enc = self._shiny_cards_pair(season)
                 pngs, _pages, _want, _total = await self._paginate_pngs(
@@ -3697,12 +3698,12 @@ class LkEggPlugin(Star):
         return res, enc
 
     def _shiny_args(self, raw: str):
-        """「异色 s5 2」→ (赛季, 页码, 是否强制文字)。"""
+        """「异色 s6 2」→ (赛季, 页码, 是否强制文字)。"""
         s = str(raw or "").lstrip("/#").strip()
         want_text = bool(re.search(r"(文字|文本|纯文字)", s))
         s = re.sub(r"(纯文字|文字|文本)", " ", s)
         season = ""
-        m = re.search(r"(?:[sS]\s*([1-5])|第?\s*([1-5一二三四五])\s*赛季?)", s)
+        m = re.search(r"(?:[sS]\s*([1-6])|第?\s*([1-6一二三四五六])\s*赛季?)", s)
         rest = s
         if m:
             g = m.group(1) or m.group(2)
@@ -3742,11 +3743,11 @@ class LkEggPlugin(Star):
                          else len(self._book_rows(""))))
 
     #: 中文数字 → 赛季号
-    CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5}
+    CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6}
 
-    @filter.regex(r"^\s*[/#]?\s*(?:(?:查询|查)\s*)?(?:异色|闪光)\s*(?:(?:[sS]\s*[1-5]|第?\s*[1-5一二三四五]\s*赛季?)|全部|所有)?\s*(?:(?:第\s*)?\d{1,3}\s*页?)?\s*(?:纯文字|文字|文本)?\s*$")
+    @filter.regex(r"^\s*[/#]?\s*(?:(?:查询|查)\s*)?(?:异色|闪光)\s*(?:(?:[sS]\s*[1-6]|第?\s*[1-6一二三四五六]\s*赛季?)|全部|所有)?\s*(?:(?:第\s*)?\d{1,3}\s*页?)?\s*(?:纯文字|文字|文本)?\s*$")
     async def on_shiny_by_season(self, event: AstrMessageEvent):
-        """异色 / 异色 s5 / 异色 s5 2 / 异色全部 3 —— 网格图看异色精灵（分页）"""
+        """异色 / 异色 s6 / 异色 s6 2 / 异色全部 3 —— 网格图看异色精灵（分页）"""
         raw = str(getattr(event, "message_str", "") or "")
         season, page, want_text = self._shiny_args(raw)
         if want_text:
@@ -3754,9 +3755,9 @@ class LkEggPlugin(Star):
             return
         yield await self._shiny_result(event, season, page)
 
-    @filter.regex(r"^\s*[/#]?\s*[sS]\s*[1-5]\s*(?:异色|闪光)\s*(?:(?:第\s*)?\d{1,3}\s*页?)?\s*(?:纯文字|文字|文本)?\s*$")
+    @filter.regex(r"^\s*[/#]?\s*[sS]\s*[1-6]\s*(?:异色|闪光)\s*(?:(?:第\s*)?\d{1,3}\s*页?)?\s*(?:纯文字|文字|文本)?\s*$")
     async def on_shiny_by_season2(self, event: AstrMessageEvent):
-        """s5 异色 / s5 异色 2（赛季写前面）"""
+        """s6 异色 / s6 异色 2（赛季写前面）"""
         raw = str(getattr(event, "message_str", "") or "")
         season, page, want_text = self._shiny_args(raw)
         if want_text:
@@ -3787,10 +3788,10 @@ class LkEggPlugin(Star):
     MENU_SHINY = (
         "—————— 异色名单（网格图）——————\n"
         "异色                     全部赛季的异色精灵\n"
-        "异色 s5                  只看 S5（头像=异色立绘，四角小图标=一阶段/蛋/异色蛋）\n"
-        "异色 s5 2                翻到第 2 页（一页 16 只）\n"
+        "异色 s6                  只看 S6（头像=异色立绘，四角小图标=一阶段/蛋/异色蛋）\n"
+        "异色 s6 2                翻到第 2 页（一页 16 只）\n"
         "异色全部 3               全部赛季的第 3 页\n"
-        "异色 s5 文字             强制发文字版名单\n"
+        "异色 s6 文字             强制发文字版名单\n"
         "（头像外圈颜色 = 蛋组；紫=异色 · 青=异色蛋 · 橙=首领化）"
     )
 
