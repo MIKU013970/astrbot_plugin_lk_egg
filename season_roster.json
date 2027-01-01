@@ -4714,6 +4714,20 @@
    "types": [
     "幻"
    ]
+  },
+  "古齿帝牙": {
+   "pet_id": 5069,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "533",
+   "stage": 4,
+   "ride": false,
+   "types": [
+    "冰"
+   ],
+   "leader": true
   }
  },
  "S1": {
@@ -8043,7 +8057,8 @@
    "ride": true,
    "types": [
     "光"
-   ]
+   ],
+   "leader": true
   },
   "骨朵鸟": {
    "pet_id": 3731,

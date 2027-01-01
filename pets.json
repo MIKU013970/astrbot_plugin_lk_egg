@@ -1,6 +1,6 @@
 {
  "source": "wegame.shallow.ink /wiki/pets",
- "count": 770,
+ "count": 771,
  "pets": [
   {
    "name": "圣光迪莫",
@@ -15352,6 +15352,26 @@
    "quality": 2,
    "height": "1.86 - 2.25",
    "weight": "90 - 185"
+  },
+  {
+   "name": "古齿帝牙",
+   "pet_id_u": "5069",
+   "pet_id": 5069,
+   "has_shiny": false,
+   "groups": [
+    "动物组"
+   ],
+   "no": "533",
+   "stage": 4,
+   "ride": false,
+   "types": [
+    "冰"
+   ],
+   "leader": true,
+   "season": 0,
+   "quality": 2,
+   "height": "1.7 - 2.3",
+   "weight": "200 - 430"
   }
  ],
  "rocoMerged": "2026-11-07"

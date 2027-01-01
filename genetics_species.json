@@ -4,10 +4,10 @@
    "proj": "C:\\Users\\29401\\Downloads\\lock_skill_manager\\lock_skill_manager",
    "xlsx": "C:\\Users\\29401\\Downloads\\异色迭代对照表完整版 .xlsx"
   },
-  "count": 780,
+  "count": 781,
   "shiny_count": 284,
-  "with_height": 152,
-  "with_weight": 686,
+  "with_height": 153,
+  "with_weight": 687,
   "egg_weight_display_note": "蛋重显示到 0.001 kg：档数 = 蛋区间(g)+1，顶档 p 门槛 = w_egg_top_p_min；真 p 达到它才显示 100%",
   "rules": {
    "small_medal_max_weight_pct": 2.0,
@@ -24456,6 +24456,42 @@
    "w_egg_slots": 4351,
    "w_egg_slot_pp": 0.023,
    "w_egg_top_p_min": 99.977
+  },
+  "古齿帝牙": {
+   "dex": "NO.533",
+   "attr": "冰",
+   "egg": [
+    "动物组"
+   ],
+   "base": "冰虎宝",
+   "src": [
+    "洛克魔法书"
+   ],
+   "lowest": false,
+   "h_stage1": [
+    1.7,
+    2.3
+   ],
+   "w_mon": [
+    200,
+    430
+   ],
+   "breedable": true,
+   "season": 0,
+   "shiny": false,
+   "h_egg": [
+    0.26,
+    0.34
+   ],
+   "w_egg": [
+    2.31,
+    4.2
+   ],
+   "h_slots": 9,
+   "stage1_slots": 61,
+   "w_egg_slots": 1891,
+   "w_egg_slot_pp": 0.0529,
+   "w_egg_top_p_min": 99.9471
   }
  }
 }

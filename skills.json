@@ -1,6 +1,6 @@
 {
  "source": "biligame nrc wiki · 精灵页技能面板",
- "count": 268,
+ "count": 269,
  "skills": {
   "一窝蜂": {
    "level": [
@@ -105685,6 +105685,366 @@
      "type": "机械系",
      "category": "状态",
      "power": -1,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "星云漩涡",
+     "type": "幻系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    }
+   ]
+  },
+  "古齿帝牙": {
+   "level": [
+    {
+     "name": "抓挠",
+     "type": "普通系",
+     "category": "物攻",
+     "power": 35,
+     "energy": 0,
+     "level": 1
+    },
+    {
+     "name": "冰锥",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 40,
+     "energy": 0,
+     "level": 1
+    },
+    {
+     "name": "防御",
+     "type": "普通系",
+     "category": "防御",
+     "power": -1,
+     "energy": 1,
+     "level": 1
+    },
+    {
+     "name": "落星",
+     "type": "普通系",
+     "category": "物攻",
+     "power": 45,
+     "energy": 0,
+     "level": 2
+    },
+    {
+     "name": "霜降",
+     "type": "冰系",
+     "category": "状态",
+     "power": -1,
+     "energy": 1,
+     "level": 9
+    },
+    {
+     "name": "雪球",
+     "type": "冰系",
+     "category": "状态",
+     "power": -1,
+     "energy": 1,
+     "level": 13
+    },
+    {
+     "name": "雪原狩猎",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 85,
+     "energy": 3,
+     "level": 16
+    },
+    {
+     "name": "瞬间零度",
+     "type": "冰系",
+     "category": "状态",
+     "power": -1,
+     "energy": 0,
+     "level": 22
+    },
+    {
+     "name": "冰之雾",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 140,
+     "energy": 5,
+     "level": 30
+    },
+    {
+     "name": "暴风雪",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 85,
+     "energy": 3,
+     "level": 38
+    },
+    {
+     "name": "扫尾",
+     "type": "普通系",
+     "category": "物攻",
+     "power": 90,
+     "energy": 2,
+     "level": 42
+    },
+    {
+     "name": "雪迷",
+     "type": "冰系",
+     "category": "状态",
+     "power": -1,
+     "energy": 1,
+     "level": 44
+    },
+    {
+     "name": "滚雪球",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 55,
+     "energy": 3,
+     "level": 47
+    }
+   ],
+   "machine": [
+    {
+     "name": "取念",
+     "type": "普通系",
+     "category": "状态",
+     "power": -1,
+     "energy": 0,
+     "level": 999
+    },
+    {
+     "name": "飞踢",
+     "type": "普通系",
+     "category": "物攻",
+     "power": 110,
+     "energy": 3,
+     "level": 999
+    },
+    {
+     "name": "全力撞击",
+     "type": "普通系",
+     "category": "物攻",
+     "power": 65,
+     "energy": 2,
+     "level": 999
+    },
+    {
+     "name": "崩拳",
+     "type": "武系",
+     "category": "物攻",
+     "power": 65,
+     "energy": 2,
+     "level": 999
+    },
+    {
+     "name": "力量增效",
+     "type": "普通系",
+     "category": "状态",
+     "power": -1,
+     "energy": 1,
+     "level": 999
+    },
+    {
+     "name": "影袭",
+     "type": "武系",
+     "category": "物攻",
+     "power": 100,
+     "energy": 3,
+     "level": 999
+    },
+    {
+     "name": "冰晶坠",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 90,
+     "energy": 4,
+     "level": 999
+    },
+    {
+     "name": "冷凝",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 95,
+     "energy": 4,
+     "level": 999
+    },
+    {
+     "name": "斩断",
+     "type": "武系",
+     "category": "物攻",
+     "power": 70,
+     "energy": 2,
+     "level": 999
+    },
+    {
+     "name": "下注",
+     "type": "恶系",
+     "category": "物攻",
+     "power": 75,
+     "energy": 3,
+     "level": 999
+    },
+    {
+     "name": "贪婪",
+     "type": "恶系",
+     "category": "状态",
+     "power": -1,
+     "energy": 2,
+     "level": 999
+    },
+    {
+     "name": "清洗",
+     "type": "水系",
+     "category": "状态",
+     "power": -1,
+     "energy": 0,
+     "level": 999
+    },
+    {
+     "name": "潮涌",
+     "type": "水系",
+     "category": "物攻",
+     "power": 80,
+     "energy": 2,
+     "level": 999
+    }
+   ],
+   "blood": [
+    {
+     "name": "猛烈撞击",
+     "type": "普通系",
+     "category": "物攻",
+     "power": 65,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "荆棘爪",
+     "type": "草系",
+     "category": "物攻",
+     "power": 80,
+     "energy": 2,
+     "level": 15
+    },
+    {
+     "name": "火焰冲锋",
+     "type": "火系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "泡沫",
+     "type": "水系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "透射",
+     "type": "光系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "扬沙",
+     "type": "地系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "冰爪",
+     "type": "冰系",
+     "category": "物攻",
+     "power": 80,
+     "energy": 2,
+     "level": 15
+    },
+    {
+     "name": "升龙咆哮",
+     "type": "龙系",
+     "category": "魔攻",
+     "power": 200,
+     "energy": 3,
+     "level": 15
+    },
+    {
+     "name": "球状闪电",
+     "type": "电系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "溃烂触碰",
+     "type": "毒系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "噬心",
+     "type": "虫系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "缠丝劲",
+     "type": "武系",
+     "category": "物攻",
+     "power": 25,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "鹰爪",
+     "type": "翼系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "碰爪",
+     "type": "萌系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "幻象",
+     "type": "幽系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "恶能量",
+     "type": "恶系",
+     "category": "物攻",
+     "power": 60,
+     "energy": 1,
+     "level": 15
+    },
+    {
+     "name": "械斗",
+     "type": "机械系",
+     "category": "物攻",
+     "power": 45,
      "energy": 1,
      "level": 15
     },
