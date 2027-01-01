@@ -6,7 +6,7 @@
   },
   "count": 780,
   "shiny_count": 284,
-  "with_height": 157,
+  "with_height": 152,
   "with_weight": 686,
   "egg_weight_display_note": "蛋重显示到 0.001 kg：档数 = 蛋区间(g)+1，顶档 p 门槛 = w_egg_top_p_min；真 p 达到它才显示 100%",
   "rules": {
@@ -3547,26 +3547,14 @@
     1.56
    ],
    "w_egg_slots": 644,
-   "w_egg_slot_pp": 0.1553,
-   "w_egg_top_p_min": 99.8447,
+   "w_egg_slot_pp": 0.156,
+   "w_egg_top_p_min": 99.844,
    "h_stage1": [
     0.62,
     0.89
    ],
    "breedable": true,
-   "season": 6,
-   "h_egg": [
-    0.26,
-    0.37
-   ],
-   "h_slots": 12,
-   "stage1_slots": 28,
-   "sum_min": 1.8333333333333333,
-   "sum_max": 0.16666666666666666,
-   "partner_hi_pct": 83.33333333333333,
-   "partner_lo_pct": 16.666666666666668,
-   "partner_hi_m": 0.85,
-   "partner_lo_m": 0.66
+   "season": 6
   },
   "咔咔雀": {
    "dex": "NO.097",
@@ -8240,29 +8228,17 @@
    ],
    "w_egg": [
     4.76,
-    7
+    7.0
    ],
    "w_egg_slots": 2241,
-   "w_egg_slot_pp": 0.0446,
-   "w_egg_top_p_min": 99.9554,
+   "w_egg_slot_pp": 0.045,
+   "w_egg_top_p_min": 99.955,
    "h_stage1": [
     0.64,
     0.92
    ],
    "breedable": true,
-   "season": 6,
-   "h_egg": [
-    0.27,
-    0.38
-   ],
-   "h_slots": 12,
-   "stage1_slots": 29,
-   "sum_min": 1.8333333333333333,
-   "sum_max": 0.16666666666666666,
-   "partner_hi_pct": 83.33333333333333,
-   "partner_lo_pct": 16.666666666666668,
-   "partner_hi_m": 0.88,
-   "partner_lo_m": 0.68
+   "season": 6
   },
   "护主犬（看守麦田的样子）": {
    "dex": "NO.047",
@@ -13304,26 +13280,14 @@
     2.32
    ],
    "w_egg_slots": 676,
-   "w_egg_slot_pp": 0.1479,
-   "w_egg_top_p_min": 99.8521,
+   "w_egg_slot_pp": 0.148,
+   "w_egg_top_p_min": 99.852,
    "h_stage1": [
     0.67,
     0.95
    ],
    "breedable": true,
-   "season": 6,
-   "h_egg": [
-    0.28,
-    0.39
-   ],
-   "h_slots": 12,
-   "stage1_slots": 29,
-   "sum_min": 1.8333333333333333,
-   "sum_max": 0.16666666666666666,
-   "partner_hi_pct": 83.33333333333333,
-   "partner_lo_pct": 16.666666666666668,
-   "partner_hi_m": 0.91,
-   "partner_lo_m": 0.71
+   "season": 6
   },
   "烟花伯爵": {
    "dex": "NO.366",
@@ -19773,26 +19737,14 @@
     2.76
    ],
    "w_egg_slots": 1011,
-   "w_egg_slot_pp": 0.0989,
-   "w_egg_top_p_min": 99.9011,
+   "w_egg_slot_pp": 0.099,
+   "w_egg_top_p_min": 99.901,
    "h_stage1": [
     0.47,
     0.59
    ],
    "breedable": true,
-   "season": 6,
-   "h_egg": [
-    0.2,
-    0.24
-   ],
-   "h_slots": 5,
-   "stage1_slots": 13,
-   "sum_min": 1.6,
-   "sum_max": 0.4,
-   "partner_hi_pct": 60.0,
-   "partner_lo_pct": 40.0,
-   "partner_hi_m": 0.55,
-   "partner_lo_m": 0.51
+   "season": 6
   },
   "雪绒鸟": {
    "dex": "NO.018",
@@ -20214,26 +20166,14 @@
     4.32
    ],
    "w_egg_slots": 1983,
-   "w_egg_slot_pp": 0.0504,
-   "w_egg_top_p_min": 99.9496,
+   "w_egg_slot_pp": 0.05,
+   "w_egg_top_p_min": 99.95,
    "h_stage1": [
     0.57,
     0.71
    ],
    "breedable": true,
-   "season": 6,
-   "h_egg": [
-    0.24,
-    0.29
-   ],
-   "h_slots": 6,
-   "stage1_slots": 15,
-   "sum_min": 1.6666666666666667,
-   "sum_max": 0.3333333333333333,
-   "partner_hi_pct": 66.66666666666666,
-   "partner_lo_pct": 33.333333333333336,
-   "partner_hi_m": 0.67,
-   "partner_lo_m": 0.61
+   "season": 6
   },
   "霹雳迪迪": {
    "dex": "NO.370",
