@@ -173,8 +173,8 @@
   "asset_url": {
     "description": "图标素材包直链",
     "type": "string",
-    "default": "https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v1/icons.zip",
-    "hint": "留空自动下载 GitHub icons-v1 图标包。可填写自定义 ZIP 直链，填 off 仅使用本地素材。发送「洛克素材 更新」可重新下载。"
+    "default": "https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v2/icons.zip",
+    "hint": "留空自动下载 GitHub icons-v2 图标包。可填写自定义 ZIP 直链，填 off 仅使用本地素材。发送「洛克素材 更新」可重新下载。"
   },
   "genetics_predict_enabled": {
     "description": "显示子代预测（多代推演）",

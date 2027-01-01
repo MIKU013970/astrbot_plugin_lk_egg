@@ -13,8 +13,9 @@ from typing import Any, Dict, List, Optional
 
 #: 包内只保留这个文件（名字 → slug 的映射）
 INDEX_NAME = "index.json"
-DEFAULT_ASSET_URL = "https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v1/icons.zip"
-DEFAULT_SHA256 = "b08833c627abeff554858503a00ccf8bd673090200fbc76200441e58ba2faf90"
+LEGACY_ASSET_URL = "https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v1/icons.zip"
+DEFAULT_ASSET_URL = "https://github.com/MIKU013970/astrbot_plugin_lk_egg/releases/download/icons-v2/icons.zip"
+DEFAULT_SHA256 = "6b3c58d306de866a6724820581c420b4e9652762aa5bd99bd68d4c62c1e14e01"
 
 #: 图标三大类
 KINDS = ("pet", "egg", "shiny")
@@ -52,7 +53,9 @@ class AssetStore:
                  logger: Any = None) -> None:
         self.data_root = Path(data_root)          # 一般是插件 data/ 目录
         self.plugin_dir = Path(plugin_dir)        # 插件安装目录（包内 icons/index.json 在这）
-        self.asset_url = (asset_url or "").strip() or DEFAULT_ASSET_URL
+        # AstrBot 会将旧版默认值保存在用户配置中，随版本迁移该地址。
+        configured = (asset_url or "").strip()
+        self.asset_url = DEFAULT_ASSET_URL if configured in ("", LEGACY_ASSET_URL) else configured
         self.timeout = float(timeout)
         self.logger = logger
         self._lock = asyncio.Lock()
